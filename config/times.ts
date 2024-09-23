@@ -1,0 +1,1 @@
+export const UpdateAuthorizedTime = 300_000 // in millisecond

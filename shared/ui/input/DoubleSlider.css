@@ -1,0 +1,49 @@
+.double-slider {
+    position: relative;
+    width: 100%;
+    height: 20px;
+    display: flex;
+    align-items: center;
+}
+
+.slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    position: absolute;
+    pointer-events: none;
+    width: 100%;
+    height: 12px;
+    background: transparent;
+    border-radius: 1000px;
+}
+
+
+.slider-thumb::-webkit-slider-thumb {
+    pointer-events: all;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: #bfbfbf;
+    border: white solid 1px;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.slider-thumb-left::-webkit-slider-thumb {
+    z-index: 3;
+}
+
+.slider-thumb-right::-webkit-slider-thumb {
+    z-index: 4;
+}
+
+.slider-thumb::-moz-range-thumb {
+    pointer-events: all;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: red;
+    cursor: pointer;
+    appearance: none;
+}
