@@ -1,0 +1,51 @@
+# Добавьте в файл свои значения: branch_name, app_name, имя SSH-ключа на GitHub из предыдущего шага, если изменено, ip-адрес сервера, имя пользователя, порт и путь к Node сервера (используя 'which pm2' на сервере для получения пути)
+ 
+name: Deploy Next.js App
+ 
+on:
+  push:
+    branches:
+      - main
+ 
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+ 
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+ 
+      - name: Check Node.js version
+        run: node -v
+ 
+      - name: Set up SSH
+        uses: webfactory/ssh-agent@v0.5.1
+        with:
+          ssh-private-key: ${{ secrets.SSH_KEY }}
+ 
+      - name: Deploy to my server
+        env:
+          HOST: 212.60.21.96
+          USERNAME: root
+          TARGET_DIR: ~/front-registrator
+          APP_NAME: front-registrator
+          PORT: 3002
+          #если требуется несколько развертываний из разных веток
+          #TARGET_DIR: ${{ github.ref == 'refs/heads/deploytest' && '/var/www/folder_name' || github.ref == 'refs/heads/deployprod' && '/var/www/another-location' }}
+          #APP_NAME: ${{ github.ref == 'refs/heads/deploytest' && 'folder_name' || github.ref == 'refs/heads/deployprod' && 'folder_name_2' }}
+          #PORT: ${{ github.ref == 'refs/heads/deploytest' && '3000' || github.ref == 'refs/heads/deployprod' && '3001' }}
+        run: |
+          ssh -o StrictHostKeyChecking=no $USERNAME@$HOST << EOF
+            export PATH=/root/.nvm/versions/node/v20.12.0/bin:$PATH #'which pm2' command on terminal will give the right path
+            cd $TARGET_DIR
+            git pull origin ${GITHUB_REF#refs/heads/}
+            npm install
+            npm run build
+            echo "Restarting application: $APP_NAME"
+            pm2 restart $APP_NAME  
+            pm2 save
+          EOF
