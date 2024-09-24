@@ -12,5 +12,5 @@ type Story = StoryObj<typeof meta>;
 
 export const Story: Story = {
 	name: "Default",
-	args: {setRange: e => console.log(e)}
+	args: {setRange: e => console.log(e), defaultValue: [undefined, undefined]}
 };

@@ -17,7 +17,7 @@ export function SimpleObjectCard({setValue, ...other}: ISimpleObjectCardProps) {
 	const [isEditMode, setIsEditMode] = useState(false);
 	if (!isEditMode) return (
 		<div className="SimpleObjectCard w-full sm:w-max flex flex-col">
-			<SimpleObjectInfo {...other}/>
+			{/*todo <SimpleObjectInfo {...other}/>*/}
 			<CButton size="sm" className="w-[300px] mx-5" onClick={() => setIsEditMode(true)}>Изменить</CButton>
 		</div>
 	)

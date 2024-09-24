@@ -30,14 +30,4 @@ export const CardStory: Story = {
 	}
 };
 
-export const SimpleInfoCardStory: Story = {
-	name: "SimpleInfoCardStory",
-	args: {
-		variant: 'SimpleInfoCard',
-		params: [
-			{name: '1 имя', value: '1 значение'},
-			{name: '2 имя', value: '2 значение'},
-			{name: '3 имя длинное', value: '3 значение подлиннее'},
-		]
-	}
-};
+
