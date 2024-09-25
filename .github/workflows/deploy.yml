@@ -40,7 +40,6 @@ jobs:
             cd ~
             python3 scripts/pull.py
             cd $TARGET_DIR
-            git pull origin ${GITHUB_REF#refs/heads/}
             npm install
             npm run build
             echo "Restarting application: $APP_NAME"
