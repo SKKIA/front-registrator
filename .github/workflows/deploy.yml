@@ -34,13 +34,11 @@ jobs:
           TARGET_DIR: ~/front-registrator
           APP_NAME: front-registrator
           PORT: 3002
-          #если требуется несколько развертываний из разных веток
-          #TARGET_DIR: ${{ github.ref == 'refs/heads/deploytest' && '/var/www/folder_name' || github.ref == 'refs/heads/deployprod' && '/var/www/another-location' }}
-          #APP_NAME: ${{ github.ref == 'refs/heads/deploytest' && 'folder_name' || github.ref == 'refs/heads/deployprod' && 'folder_name_2' }}
-          #PORT: ${{ github.ref == 'refs/heads/deploytest' && '3000' || github.ref == 'refs/heads/deployprod' && '3001' }}
         run: |
           ssh -o StrictHostKeyChecking=no $USERNAME@$HOST << EOF
             export PATH=/root/.nvm/versions/node/v20.12.0/bin:$PATH #'which pm2' command on terminal will give the right path
+            cd ~
+            python3 scripts/pull.py
             cd $TARGET_DIR
             git pull origin ${GITHUB_REF#refs/heads/}
             npm install
