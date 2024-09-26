@@ -22,7 +22,7 @@ export default function Home() {
 		})
 	}, [])
 
-	async function Update(object: IObject){
+	async function Update(object: IObject) {
 		setObject(object)
 		await objectsStore.updateObject(object);
 	}

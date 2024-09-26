@@ -82,7 +82,7 @@ export async function UpdateObjectApi(object: IObject) {
 	const res = await postApi(
 		"set_checker_config", {
 			id: object.id,
-			name: object.name,
+			type: object.name,
 			coefficient: object.ratio.toString(),
 			frequency: object.periodCollectDate.toString(),
 			address: object.comment,

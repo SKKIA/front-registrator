@@ -4,6 +4,7 @@ import {RegistratorStateToString} from "@/types/registrator/state";
 import {useState} from "react";
 import Image from "next/image"
 import {TextInput} from "@/shared/ui/input";
+import SimpleLoader from "@/shared/ui/loader/Simple";
 
 function DataRowRead({label, value}: { label: string, value: string }) {
 	return (
@@ -14,37 +15,49 @@ function DataRowRead({label, value}: { label: string, value: string }) {
 	)
 }
 
-function DataRowEdit({label, value, setNewValue}: {
+function DataRowEdit({label, value, setNewValueCallback}: {
 	label: string,
 	value: string,
-	setNewValue: (value: string) => void
+	setNewValueCallback: (value: string) => Promise<void>
 }) {
-	const [isEdit, setIsEdit] = useState(false);
-	const [newValue, setNewtValue] = useState("");
+	const [status, setStatus] = useState<"edit" | "read" | "loading">("read");
+	const [newValue, setNewValue] = useState("");
 
+	const saveClick = async () => {
+		setStatus("loading");
+		await setNewValueCallback(newValue)
+		setStatus("read");
+	}
+
+
+	if (status == "read") {
+		return (
+			<div className="DataRow flex h-8 items-center gap-1">
+				<Typography size={'p'} bold>{label}:</Typography>
+				<Typography size={'p'}>{value}</Typography>
+				<Image className="cursor-pointer" src={"/icons/PencilSquare.svg"} alt={"toEdit"}
+							 width={20} height={20} onClick={() => setStatus("edit")}
+				/>
+			</div>
+		)
+	}
+	if (status == "edit") {
+		return (
+			<div className="DataRow flex h-8 items-center gap-1">
+				<Typography size={'p'} bold>{label}:</Typography>
+				<TextInput className="w-[150px]" onChange={e => setNewValue(e.target.value)} placeholder={value}/>
+				<Image className="cursor-pointer" src={"/icons/CheckSquare.svg"} alt={"toRead"}
+							 width={20} height={20}
+							 onClick={saveClick}
+				/>
+			</div>
+		)
+	}
 	return (
 		<div className="DataRow flex h-8 items-center gap-1">
 			<Typography size={'p'} bold>{label}:</Typography>
-
-			{isEdit ?
-				<>
-					<TextInput className="w-[150px]" onChange={e => setNewtValue(e.target.value)} placeholder={value}/>
-					<Image className="cursor-pointer" src={"/icons/CheckSquare.svg"} alt={"toRead"}
-								 width={20} height={20}
-								 onClick={() => {
-									 setIsEdit(false);
-									 setNewValue(newValue)
-								 }}
-					/>
-				</>
-				:
-				<>
-					<Typography size={'p'}>{value}</Typography>
-					<Image className="cursor-pointer" src={"/icons/PencilSquare.svg"} alt={"toEdit"}
-								 width={20} height={20} onClick={() => setIsEdit(true)}
-					/>
-				</>
-			}
+			<TextInput className="w-[150px]" onChange={e => setNewValue(e.target.value)} placeholder={value}/>
+			<SimpleLoader width={20} height={20}/>
 		</div>
 	)
 }
@@ -60,7 +73,7 @@ export function DeviceParameters({object, setObject}: {
 		const newObject: any = {};
 		Object.assign(newObject, object);
 		newObject[label] = value;
-		await setObject(newObject);//todo load
+		await setObject(newObject);
 	}
 
 	return (
@@ -71,11 +84,11 @@ export function DeviceParameters({object, setObject}: {
 			<DataRowEdit
 				label={IObjectKeyToRussianLabel.name}
 				value={object.name}
-				setNewValue={v => updateParameters("name", v)}/>
+				setNewValueCallback={v => updateParameters("name", v)}/>
 			<DataRowEdit
 				label={IObjectKeyToRussianLabel.type}
 				value={object.type}
-				setNewValue={v => updateParameters("type", v)}/>
+				setNewValueCallback={v => updateParameters("type", v)}/>
 			<DataRowRead
 				label={IObjectKeyToRussianLabel.state}
 				value={RegistratorStateToString(object.state)}/>
@@ -87,21 +100,21 @@ export function DeviceParameters({object, setObject}: {
 			<DataRowEdit
 				label={IObjectKeyToRussianLabel.periodCollectDate}
 				value={object.periodCollectDate.toString()}
-				setNewValue={v => updateParameters("periodCollectDate", parseInt(v))}/>
+				setNewValueCallback={v => updateParameters("periodCollectDate", parseInt(v))}/>
 			<DataRowEdit
 				label={IObjectKeyToRussianLabel.ratio}
 				value={object.ratio.toString()}
-				setNewValue={v => updateParameters("ratio", parseInt(v))}/>
+				setNewValueCallback={v => updateParameters("ratio", parseInt(v))}/>
 
 			<Typography size={"h4"} style={HeaderStyle}>Настройка графика</Typography>
 			<DataRowEdit
 				label={IObjectKeyToRussianLabel.measurementUnit}
 				value={object.measurementUnit}
-				setNewValue={v => updateParameters("measurementUnit", v)}/>
+				setNewValueCallback={v => updateParameters("measurementUnit", v)}/>
 			<DataRowEdit
 				label={IObjectKeyToRussianLabel.graphUpdateFrequency}
 				value={object.graphUpdateFrequency.toString()}
-				setNewValue={v => updateParameters("graphUpdateFrequency", parseInt(v))}/>
+				setNewValueCallback={v => updateParameters("graphUpdateFrequency", parseInt(v))}/>
 		</div>
 	)
 }
