@@ -24,7 +24,7 @@ export function Typography(props: ITypographyProps) {
 
 	switch (props.size) {
 		case 'h1':
-			return <h1 className='font-extrabold text-4xl' {...other}>{children}</h1>
+			return <h1 className='font-bold text-4xl' {...other}>{children}</h1>
 		case 'h2':
 			return <h2 className='font-bold text-3xl' {...other}>{children}</h2>
 		case 'h3':

@@ -35,13 +35,16 @@ export default function Home() {
 				<Link href={"/270"}>270 - настройки графика 2</Link>
 			</div>
 			<div className={"py-2 w-full border rounded-full flex justify-center items-center"}>
+				<Link href={"/272"}>272 - Шапка</Link>
+			</div>
+			<div className={"py-2 w-full border rounded-full flex justify-center items-center"}>
+				<Link href={"/273"}>273 - Авторизация</Link>
+			</div>
+			<div className={"py-2 w-full border rounded-full flex justify-center items-center"}>
 				<Link href={"/284"}>284 - хранить пользователя</Link>
 			</div>
 			<div className={"py-2 w-full border rounded-full flex justify-center items-center"}>
 				<Link href={"/285"}>285 - хранить объекты</Link>
-			</div>
-			<div className={"py-2 w-full border rounded-full flex justify-center items-center"}>
-				<Link href={"/272"}>272 - Шапка</Link>
 			</div>
 		</div>
 	)

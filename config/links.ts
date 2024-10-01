@@ -7,3 +7,4 @@ export const OBJECTS_SITE = "/objects"
 export const STATISTICS_SITE = "/statistics"
 
 export const AUTHORIZATION_SITE = "/login"
+export const REGISTRATION_SITE = "/register"
