@@ -8,3 +8,4 @@ export const STATISTICS_SITE = "/statistics"
 
 export const AUTHORIZATION_SITE = "/login"
 export const REGISTRATION_SITE = "/register"
+export const FROM_AUTH_REDIRECT = OBJECTS_SITE
