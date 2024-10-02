@@ -1,10 +1,13 @@
 'use client'
-import {useState} from "react";
+import {useEffect, useState} from "react";
 import {Typography} from "@/shared/ui/typography";
 import {PasswordInput, TextInput} from "@/shared/ui/input";
 import {CButton} from "@/shared/ui/button";
 import Link from "next/link";
-import {REGISTRATION_SITE} from "@/config/links";
+import {AUTHORIZATION_SITE, FROM_AUTH_REDIRECT, REGISTRATION_SITE} from "@/config/links";
+import {redirect} from "next/navigation";
+import {registerUser} from "@/helpers/registerUser";
+import ErrorMessage from "@/shared/message/error";
 
 export default function RegisterWidget() {
 
@@ -12,13 +15,31 @@ export default function RegisterWidget() {
 	const [password, setPassword] = useState("");
 	const [passwordConfirm, setPasswordConfirm] = useState("");
 	const [firstObjectId, setFirstObjectId] = useState("");
+	const [errorText, setErrorText] = useState<string>();
+	const [doRedirect, setDoRedirect] = useState(false);
+
+	useEffect(() => {
+		doRedirect && redirect(FROM_AUTH_REDIRECT)
+	}, [doRedirect])
 
 	const onSubmit = async () => {
 		if (passwordConfirm != password) {
 			alert("Пароли не совпадают")
 			return
 		}
+		const state = await registerUser(username, password, firstObjectId)
+		if (state != "ok") {
+			if (state == "RegisterApi: registration failed with an error: creation of a new user failed") {
+				setErrorText("Произошла ошибка, вероятно логин занят");
+				return
+			}
+			setErrorText("Произошла ошибка, смотри консоль");
+			console.error("login error: " + state)
+		}
+		setErrorText(undefined)
+		setDoRedirect(true)
 	}
+
 
 	return (
 		<form className={"w-[300px] flex flex-col text-center gap-5"}>
@@ -33,9 +54,10 @@ export default function RegisterWidget() {
 				<TextInput labelText="ID устройства" className=" "
 									 onChange={e => setFirstObjectId(e.target.value)}/>
 			</div>
+			{errorText && <ErrorMessage text={errorText}/>}
 			<div className={"flex flex-col gap-2"}>
 				<CButton onClick={onSubmit}>Регистрация</CButton>
-				<Link href={REGISTRATION_SITE}>
+				<Link href={AUTHORIZATION_SITE}>
 					<Typography size='p'>Вход</Typography>
 				</Link>
 			</div>
