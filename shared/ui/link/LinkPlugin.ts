@@ -4,7 +4,6 @@ import {GlobalColorsConfig} from "../../../config/colors";
 const components = {
 	'.cLink': {
 		textAlign: 'center',
-		fontFamily: 'Open Sans',
 		fontSize: '1.125rem',
 		fontStyle: 'normal',
 		fontWeight: '400',
