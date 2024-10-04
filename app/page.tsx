@@ -50,6 +50,9 @@ export default function Home() {
 			<div className={"py-2 w-full border rounded-full flex justify-center items-center"}>
 				<Link href={"/register"}>279 - регистрация</Link>
 			</div>
+			<div className={"py-2 w-full border rounded-full flex justify-center items-center"}>
+				<Link href={"/login"}>280 - вход</Link>
+			</div>
 		</div>
 	)
 }
