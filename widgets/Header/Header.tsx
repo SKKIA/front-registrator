@@ -31,7 +31,12 @@ function HeaderLogin() {
 	)
 }
 
-export default function Header() {
+export default function Header({isAuthenticated}: { isAuthenticated?: boolean | undefined }) {
+	if (isAuthenticated !== undefined) {
+		return isAuthenticated
+			? <HeaderLogin/>
+			: <HeaderUnlogin/>
+	}
 	return userStore.isAuthenticated
 		? <HeaderLogin/>
 		: <HeaderUnlogin/>
