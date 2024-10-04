@@ -3,7 +3,6 @@ import {GlobalColorsConfig} from "../../../config/colors";
 
 const components = {
 	'.cBtn': {
-		fontFamily: 'Open Sans',
 		wordWrap: 'break-word',
 		borderRadius: '0.25rem',
 		display: 'flex',
