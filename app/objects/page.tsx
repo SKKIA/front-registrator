@@ -39,7 +39,6 @@ export default function Page() {
 
 	const updateObject = async (object: IObject) => {
 		setSelectedObject(object);
-		console.log(object);
 		const res = await objectsStore.updateObject(object);
 		if (res == "Not authenticated" || res == "unlogin") {
 			setToLogin(true);

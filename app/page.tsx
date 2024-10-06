@@ -56,6 +56,9 @@ export default function Home() {
 			<div className={"py-2 w-full border rounded-full flex justify-center items-center"}>
 				<Link href={"/objects"}>281 - объекты</Link>
 			</div>
+			<div className={"py-2 w-full border rounded-full flex justify-center items-center"}>
+				<Link href={"/profile"}>283 - объекты</Link>
+			</div>
 		</div>
 	)
 }
