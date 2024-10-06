@@ -85,7 +85,6 @@ export async function UpdateObjectApi(object: IObject) {
 			type: object.name,
 			coefficient: object.ratio.toString(),
 			frequency: object.periodCollectDate.toString(),
-			address: object.comment,
 		}
 	);
 	return {status: res.status, message: res.message}

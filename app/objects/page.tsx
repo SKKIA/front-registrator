@@ -37,6 +37,16 @@ export default function Page() {
 		setSelectedObject(objectsStore.objects.find(t => t.id == selectedId)?.data);
 	}
 
+	const updateObject = async (object: IObject) => {
+		setSelectedObject(object);
+		console.log(object);
+		const res = await objectsStore.updateObject(object);
+		if (res == "Not authenticated" || res == "unlogin") {
+			setToLogin(true);
+			return
+		}
+	}
+
 	useEffect(() => {
 		loadObjects()
 	}, [])
@@ -68,7 +78,7 @@ export default function Page() {
           <div className="mt-10">
               <DeviceParameters
                   object={selectedObject}
-                  setObject={async t => setSelectedObject(t)}
+                  setObject={updateObject}
               />
           </div>
 			}
