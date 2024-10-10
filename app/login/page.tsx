@@ -6,8 +6,8 @@ export default function Page() {
 		<div className="flex justify-center items-center sm:mx-10">
 			<LoginWidget />
 		</div>
-		<div className={'image invisible w-0 sm:visible sm:m-[50px] sm:w-auto'}>
-			<Image src="/login-reg-image.svg" alt="image placeholder" width={800} height={5000}/>
+		<div className={'image invisible w-0 sm:visible sm:w-auto'}>
+			<Image src="/login-reg-image.svg" alt="image placeholder" width={1000} height={5000}/>
 		</div>
 	</main>
 }
