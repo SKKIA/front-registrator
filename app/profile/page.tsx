@@ -31,9 +31,11 @@ export default function Page() {
 				<Link href="https://skkia.ru/" className="w-full">
 					<CButton className="w-full" size="md" variant="link">Перейти к оплате</CButton>
 				</Link>
-				<CButton className="w-full" size="md" variant="primary" onClick={() => alert("Ещё не сделано")}>
-					Сменить пароль
-				</CButton>
+				<Link href="/profile/ChangePassword" className="w-full">
+					<CButton className="w-full" size="md" variant="primary">
+						Сменить пароль
+					</CButton>
+				</Link>
 				<CButton className="w-full" size="md" variant="danger" onClick={LogOut}>
 					Выход
 				</CButton>
