@@ -4,11 +4,21 @@ import {userStore} from "@/stores";
 import {CButton} from "@/shared/ui/button";
 import Link from "next/link";
 import {LogOutApi} from "@/shared/api/login";
+import {useState} from "react";
+import {redirect} from "next/navigation";
+import {AUTHORIZATION_SITE} from "@/config/links";
 
 export default function Page() {
 
-	const LogOut = async ()=>{
-		await LogOutApi();
+	const [redirectToLogin, setRedirectToLogin] = useState(false);
+
+	const LogOut = async () => {
+		await LogOutApi();//ещё не сделано на back
+		setRedirectToLogin(true);
+	}
+
+	if (redirectToLogin) {
+		return redirect(AUTHORIZATION_SITE)
 	}
 
 	return (
