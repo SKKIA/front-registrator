@@ -1,4 +1,4 @@
-export const INFO_SITE = "https://skkia.ru/checker.php"
+export const INFO_SITE = "https://skkia.ru/predictor.php"
 export const pay_site = "https://skkia.ru/"
 export const BACK_API_SITE = 'https://registrator-mic-back.venom56.ru/'
 
