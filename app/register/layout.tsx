@@ -2,6 +2,7 @@ import type {Metadata} from 'next'
 import React from "react";
 import Header from "@/widgets/Header/Header";
 import {Footer} from "@/entities/footer/Footer";
+import {PAGE_DESCRIPTION} from "@/config/text";
 
 
 export const metadata: Metadata = {
