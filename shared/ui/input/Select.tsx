@@ -1,4 +1,4 @@
-import React, {HTMLAttributes, useState} from "react";
+import React, {HTMLAttributes, useEffect, useState} from "react";
 import Image from "next/image";
 
 export interface ISelectOption {
@@ -47,6 +47,12 @@ const SelectInput = ({
 		}
 		onChange(option)
 	};
+
+	useEffect(() => {
+		if (options.filter(t => t.value == value?.value).length == 0) {
+			setValue(options[0]);
+		}
+	}, [options]);
 
 	return (
 		<div className={className + " relative w-full"} {...other}>

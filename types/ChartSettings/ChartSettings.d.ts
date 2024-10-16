@@ -4,9 +4,9 @@ export type IAutoupdate = { autoupdate: boolean, timeout: number }
 
 export type INowBarSettings = {
 	chanel: number;
-	intervals: string
+	intervalsOptionsKey: string
 	autoupdate: IAutoupdate
-	showIntervals: [number, number]
+	showIntervals?: [number, number]
 }
 
 export type IStatisticsLineSettings = {
