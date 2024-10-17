@@ -19,7 +19,7 @@ export function ObjectSelectWithStatisticsLink({objects, onSelect}: IObjectSelec
 
 	const [selectedObject, setSelectedObject] = useState(objects[0])
 	return (
-		<div className={"w-full sm:w-[600px] flex flex-col sm:flex-row justify-center items-center"}>
+		<div className={"w-full max-w-[600px] flex flex-col sm:flex-row justify-center items-center"}>
 			<ObjectSelect objects={objects} onSelect={o => {
 				setSelectedObject(o);
 				onSelect(o);

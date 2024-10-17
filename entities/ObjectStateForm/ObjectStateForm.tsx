@@ -9,7 +9,7 @@ export function ObjectStateForm({state}: { state: string }) {
 	const [newState, setNewState] = useState("");
 	return (
 		<div className="max-w-[600px] flex justify-center align-middle pt-12">
-			<form className={"w-max flex flex-col"}>
+			<form className={"w-max flex flex-col gap-3"}>
 				<ParamRow label={"Текущее состояние"}>
 					<p className={"sm:w-[300px] mt-3 text-right"}>{state}</p>
 				</ParamRow>

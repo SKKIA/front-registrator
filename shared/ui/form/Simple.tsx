@@ -2,7 +2,7 @@ import {ReactNode} from "react";
 import {Typography} from "@/shared/ui/typography";
 
 export const ParamName = ({children}: { children: ReactNode }) =>
-	<Typography className="mt-3 font-semibold text-lg">{children} </Typography>
+	<Typography className="font-semibold text-lg">{children} </Typography>
 
 export const ParamRow = ({label, children}: { label: string, children: ReactNode }) =>
 	<div className={`SimpleObjectEdit_${label} sm:inline-flex h-max w-max items-center gap-5 justify-end`}>
