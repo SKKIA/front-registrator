@@ -2,11 +2,11 @@ import React, {useState} from "react";
 import Image from "next/image";
 import {DataRange, ISelectOption} from "@/shared/ui/input";
 import {Autoupdate, ChannelsSelect, IntervalsTemp, IntervalsSelect, ShowIntervals} from "@/features/ChartSettings/global";
-import {INowBarSettings, IStatisticsLineSettings} from "@/types/ChartSettings/ChartSettings";
+import {IStatisticsLineSettings} from "@/types/ChartSettings/ChartSettings";
 
 
 export const StatisticsLineSettings = ({UpdateData, channelsCnt, intervalsOptions}: {
-	defaultSettings: INowBarSettings;
+	defaultSettings: IStatisticsLineSettings;
 	UpdateData: (settings: IStatisticsLineSettings) => Promise<void>,
 	channelsCnt: number,
 	intervalsOptions: ISelectOption[]

@@ -1,14 +1,14 @@
 'use client'
 
 import {IStatisticsLineSettings} from "@/types/ChartSettings/ChartSettings";
-import SelectInput, {ISelectOption} from "@/shared/ui/input/Select";
+import SelectInput from "@/shared/ui/input/Select";
 import {useState} from "react";
 import {StatisticsLineSettings} from "@/features/ChartSettings/StatisticsLineSettings";
 
 type ITypeConfig = {
 	channelsCnt: number,
 	defaultSettings: IStatisticsLineSettings
-	intervalsOptions: ISelectOption[]
+	intervalsOptions: { intervalsCnt: number, key: string, label: string }[]
 }
 
 const fftSettings: ITypeConfig = {
@@ -21,10 +21,10 @@ const fftSettings: ITypeConfig = {
 		dateInterval: [new Date(), new Date()]
 	},
 	intervalsOptions: [
-		{value: "16iv", label: "16 интервалов"},
-		{value: "32iv", label: "32 интервалов"},
-		{value: "64iv", label: "64 интервалов"},
-		{value: "128iv", label: "128 интервалов"}
+		{intervalsCnt: 16, key: "16iv", label: "16 интервалов"},
+		{intervalsCnt: 32, key: "32iv", label: "32 интервалов"},
+		{intervalsCnt: 64, key: "64iv", label: "64 интервалов"},
+		{intervalsCnt: 128, key: "128iv", label: "128 интервалов"},
 	]
 }
 
@@ -38,10 +38,10 @@ const fft3chSettings: ITypeConfig = {
 		dateInterval: [new Date(), new Date()]
 	},
 	intervalsOptions: [
-		{value: "16iv", label: "16 интервалов"},
-		{value: "32iv", label: "32 интервалов"},
-		{value: "64iv", label: "64 интервалов"},
-		{value: "128iv", label: "128 интервалов"}
+		{intervalsCnt: 16, key: "16iv", label: "16 интервалов"},
+		{intervalsCnt: 32, key: "32iv", label: "32 интервалов"},
+		{intervalsCnt: 64, key: "64iv", label: "64 интервалов"},
+		{intervalsCnt: 128, key: "128iv", label: "128 интервалов"},
 	]
 }
 
@@ -56,9 +56,9 @@ const Checker3chSettings: ITypeConfig = {
 		dateInterval: [new Date(), new Date()]
 	},
 	intervalsOptions: [
-		{value: "signalRms", label: "среднеквадратичное значение сигнала"},
-		{value: "intervalRms", label: "среднеквадратичное значение интервала"},
-		{value: "intervalQuantile", label: "квантиль интервала"},
+		{intervalsCnt: 1, key: "signalRms", label: "среднеквадратичное значение сигнала"},
+		{intervalsCnt: 40, key: "intervalRms", label: "среднеквадратичное значение интервала"},
+		{intervalsCnt: 41, key: "intervalQuantile", label: "квантиль интервала"},
 	]
 }
 
@@ -72,7 +72,7 @@ const WaveletSettings: ITypeConfig = {
 		dateInterval: [new Date(), new Date()]
 	},
 	intervalsOptions: [
-		{value: "7iv", label: "7 интервалов"}
+		{intervalsCnt: 7, key: "7iv", label: "7 интервалов"}
 	]
 }
 
@@ -106,7 +106,9 @@ export default function Home() {
 				UpdateData={UpdateData}
 				defaultSettings={settings.defaultSettings}
 				channelsCnt={settings.channelsCnt}
-				intervalsOptions={settings.intervalsOptions}
+				intervalsOptions={chartSettingsDict[type].intervalsOptions.map(t => {
+					return {value: t.key, label: t.label}
+				})}
 			/>
 		</main>
 	)
