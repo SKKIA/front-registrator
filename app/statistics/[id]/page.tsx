@@ -10,6 +10,7 @@ import {FullObjectInfoCard} from "@/entities/ObjectInfoCards";
 import {IObject} from "@/types/registrator/Object";
 import {ObjectStateForm} from "@/entities/ObjectStateForm/ObjectStateForm";
 import {get_checker_state, update_checker_state} from "@/shared/api/object_state";
+import LastUpdateChart from "@/widgets/LastUpdateChart";
 
 export default function Page() {
 
@@ -94,7 +95,9 @@ export default function Page() {
               memoryResource={object.memoryResource}
           />}
 				</div>
-
+			</section>
+			<section className="pt-20 w-full px-10 md:px-[150px]">
+				<LastUpdateChart objectId={objectId} />
 			</section>
 		</main>
 	)

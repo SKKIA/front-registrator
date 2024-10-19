@@ -17,7 +17,6 @@ export const get_checker_state: IGetObjectStateApi = async (id) => {
 	const res = await getApi<IGetAllObjectsApiResponse>(
 		"get_checker_state", {id: id, time: new Date().toISOString()}
 	);
-	console.log(res)
 	if (!res.data) {
 		return {status: res.status, message: res.message, state: {title: ""}}
 	}

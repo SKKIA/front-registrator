@@ -33,7 +33,7 @@ export const NowBarSettings = ({UpdateData, channelsCnt, defaultSettings, interv
 	}
 
 	return (
-		<div className={"NowBarSettings flex flex-col gap-2.5"}>
+		<div className={"NowBarSettings flex flex-col gap-2.5 w-full"}>
 			<div className={"NowBarSettingsBasic w-full px-10 flex flex-row justify-between"}>
 				<div className="flex flex-row gap-2.5 ">
 					{channelsCnt != 1 &&
