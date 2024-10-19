@@ -14,7 +14,7 @@ export default function RootLayout({children}: {
 	children: React.ReactNode
 }) {
 	return (
-		<div className="md:h-screen flex flex-col justify-between">
+		<div className="flex flex-col justify-between">
 			<Header/>
 			{children}
 			<Footer/>
