@@ -9,7 +9,7 @@ import {AUTHORIZATION_SITE} from "@/config/links";
 import {FullObjectInfoCard} from "@/entities/ObjectInfoCards";
 import {IObject} from "@/types/registrator/Object";
 import {ObjectStateForm} from "@/entities/ObjectStateForm/ObjectStateForm";
-import {get_checker_state} from "@/shared/api/object_state";
+import {get_checker_state, update_checker_state} from "@/shared/api/object_state";
 
 export default function Page() {
 
@@ -45,14 +45,22 @@ export default function Page() {
 		}
 		setObject(objectsStore.objects.find(t => t.id == objectId)?.data);
 	}
+
 	const loadState = async () => {
 		const res = await get_checker_state(objectId);
-		console.log(res)
 		if (res.status == "unlogin") {
 			setToLogin(true);
 			return
 		}
 		setObjectState(res.state.title);
+	}
+	const updateState = async (newSate: string) => {
+		setObjectState(newSate);
+		const res = await update_checker_state(objectId, {title: newSate});
+		if (res.status == "unlogin") {
+			setToLogin(true);
+			return
+		}
 	}
 
 	if (toLogin) {
@@ -74,7 +82,7 @@ export default function Page() {
 						<ObjectSelectWithStatisticsLink objects={objectIds} onSelect={() => void 0}/>
 					</div>
 					{objectState &&
-              <ObjectStateForm state={objectState}/>
+              <ObjectStateForm state={objectState} ObjectStateFormSubmit={updateState}/>
 					}
 				</div>
 				<div>

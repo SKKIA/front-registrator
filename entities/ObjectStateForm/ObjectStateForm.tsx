@@ -1,11 +1,12 @@
-'use client'
 import {ParamRow} from "@/shared/ui/form/Simple";
 import {TextInput} from "@/shared/ui/input";
 import {CButton} from "@/shared/ui/button";
-import {ObjectStateFormSubmit} from "@/entities/ObjectStateForm/ObjectStateFormSubmit";
 import {useState} from "react";
 
-export function ObjectStateForm({state}: { state: string }) {
+export function ObjectStateForm({state, ObjectStateFormSubmit}: {
+	state: string,
+	ObjectStateFormSubmit: (newState: string) => void
+}) {
 	const [newState, setNewState] = useState("");
 	return (
 		<div className="max-w-[600px] flex justify-center align-middle pt-12">
