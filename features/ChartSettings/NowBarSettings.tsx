@@ -28,7 +28,12 @@ export const NowBarSettings = ({UpdateData, channelsCnt, defaultSettings, interv
 
 	const updateData = async () => {
 		setLoadingData(true);
-		await UpdateData({chanel, intervalsOptionsKey, showIntervals, autoupdate});
+		await UpdateData({
+			chanel: chanel,
+			intervalsOptionsKey: intervalsOptionsKey,
+			showIntervals: showIntervals,
+			autoupdate: autoupdate
+		});
 		setLoadingData(false);
 	}
 

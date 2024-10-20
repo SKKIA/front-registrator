@@ -3,8 +3,8 @@ import {INowBarSettings} from "@/types/ChartSettings/ChartSettings";
 type ILastUpdateChartObjectConfig = {
 	channelsCnt: number,
 	defaultSettings: INowBarSettings,
-	intervalsOptions: { intervalsCnt: number, key: string, label: string }[],
-	columnLabels?: { [intervalsOptionsKey: string]: string[] }
+	intervalsOptions: readonly { intervalsCnt: number, key: string, label: string }[],
+	columnLabels?: { readonly [intervalsOptionsKey: string]: string[] }
 }
 
 const fftSettings: ILastUpdateChartObjectConfig = {

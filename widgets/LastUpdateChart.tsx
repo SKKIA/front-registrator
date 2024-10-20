@@ -8,7 +8,6 @@ import React, {useEffect, useState} from "react";
 import {NowBar} from "@/entities/Chart";
 import {GetLastUpdateDataApi} from "@/shared/api/lastUpdateChartData";
 
-const typesConfig = LastUpdateChartObjectConfigsDict;
 
 export default function LastUpdateChart({objectId}: { objectId: string }) {
 
@@ -17,7 +16,7 @@ export default function LastUpdateChart({objectId}: { objectId: string }) {
 		return (<Typography size={"h1"}>Объект не загружен - ошибка</Typography>)
 	}
 
-	const [settings, setSettings] = useState<INowBarSettings>(typesConfig[object.data.type].defaultSettings);
+	const [settings, setSettings] = useState<INowBarSettings>(LastUpdateChartObjectConfigsDict[object.data.type].defaultSettings);
 	const [columnsData, setColumnsData] = useState<number[]>([]);
 	const [updateInterval, setUpdateInterval] = useState<NodeJS.Timeout>()
 
@@ -25,8 +24,9 @@ export default function LastUpdateChart({objectId}: { objectId: string }) {
 		if (!object.data)
 			return
 
-		const num_intervals = typesConfig[object.data.type].intervalsOptions
-			.find(t => t.key = _settings.intervalsOptionsKey)!.intervalsCnt;
+
+		const num_intervals = LastUpdateChartObjectConfigsDict[object.data.type].intervalsOptions
+			.find(t => t.key == _settings.intervalsOptionsKey)!.intervalsCnt;
 
 		const res = await GetLastUpdateDataApi(object.data, num_intervals);
 		if (res.status !== "ok" || !res.data) return
@@ -35,12 +35,14 @@ export default function LastUpdateChart({objectId}: { objectId: string }) {
 	}
 
 	const UpdateSettings = async (_settings: INowBarSettings) => {
+		_settings = Object.assign(_settings)
 		setSettings(_settings)
-		if (updateInterval) {
-			clearInterval(updateInterval);
-		}
-		const newUpdateInterval = setInterval(() => console.log("update"), _settings.autoupdate.timeout);
-		setUpdateInterval(newUpdateInterval)
+		//if (updateInterval) {
+		//	clearInterval(updateInterval);
+		//}
+		//const newUpdateInterval = setInterval(() => console.log("update"), _settings.autoupdate.timeout);
+		//todo
+		//setUpdateInterval(newUpdateInterval)
 		await loadData(_settings);
 	}
 
@@ -48,8 +50,8 @@ export default function LastUpdateChart({objectId}: { objectId: string }) {
 		loadData(settings)
 	}, [])
 
-	const columnLabels = typesConfig[object.data.type].columnLabels != undefined
-		? typesConfig[object.data.type].columnLabels![settings.intervalsOptionsKey]
+	const columnLabels = LastUpdateChartObjectConfigsDict[object.data.type].columnLabels != undefined
+		? LastUpdateChartObjectConfigsDict[object.data.type].columnLabels![settings.intervalsOptionsKey]
 		: undefined;
 
 	return (
@@ -58,8 +60,8 @@ export default function LastUpdateChart({objectId}: { objectId: string }) {
 			<NowBarSettings
 				UpdateData={UpdateSettings}
 				defaultSettings={settings}
-				channelsCnt={typesConfig[object.data.type].channelsCnt}
-				intervalsOptions={typesConfig[object.data.type].intervalsOptions.map(t => {
+				channelsCnt={LastUpdateChartObjectConfigsDict[object.data.type].channelsCnt}
+				intervalsOptions={LastUpdateChartObjectConfigsDict[object.data.type].intervalsOptions.map(t => {
 					return {value: t.key, label: t.label}
 				})}
 			/>
