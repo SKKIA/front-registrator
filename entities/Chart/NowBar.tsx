@@ -21,9 +21,10 @@ const barLabel = (props: Props) => {
 type INowBarProps = {
 	readonly data: number[];
 	readonly measurementUnit: string;
+	readonly columnLabels?: string[];
 }
 
-function useData(data: number[]): [IColumn[], IColumnsConfig[]] {
+function useData(data: number[], columnLabels?: string[]): [IColumn[], IColumnsConfig[]] {
 	const [dataState, setDataState] = useState<IColumn[]>([]);
 	const [itemState, setItemState] = useState<IColumnsConfig[]>([]);
 
@@ -34,7 +35,12 @@ function useData(data: number[]): [IColumn[], IColumnsConfig[]] {
 		for (let i = 0; i < data.length; i++) {
 			const bar = {} as { [keys: string]: number }
 			bar["data"] = data[i];
-			_data.push({name: `${i + 1} интервал`, values: bar})
+			if (columnLabels) {
+				_data.push({name: columnLabels[i], values: bar})
+			}
+			else{
+				_data.push({name: `${i + 1} интервал`, values: bar})
+			}
 		}
 
 		setDataState(_data);
@@ -44,9 +50,9 @@ function useData(data: number[]): [IColumn[], IColumnsConfig[]] {
 	return [dataState, itemState];
 }
 
-export function NowBar({data, measurementUnit}: INowBarProps) {
+export function NowBar({data, measurementUnit, columnLabels}: INowBarProps) {
 
-	const [dataColumn, config] = useData(data);
+	const [dataColumn, config] = useData(data, columnLabels);
 
 	return (
 		<BarChart data={dataColumn} config={config} size={{width: '100%', height: 450}}

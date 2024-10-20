@@ -18,38 +18,56 @@ export default function LastUpdateChart({objectId}: { objectId: string }) {
 	}
 
 	const [settings, setSettings] = useState<INowBarSettings>(typesConfig[object.data.type].defaultSettings);
+	const [columnsData, setColumnsData] = useState<number[]>([]);
+	const [updateInterval, setUpdateInterval] = useState<NodeJS.Timeout>()
 
-	const loadData = async () => {
+	const loadData = async (_settings: INowBarSettings) => {
 		if (!object.data)
 			return
 
 		const num_intervals = typesConfig[object.data.type].intervalsOptions
-			.find(t => t.key = settings.intervalsOptionsKey)!.intervalsCnt;
+			.find(t => t.key = _settings.intervalsOptionsKey)!.intervalsCnt;
 
 		const res = await GetLastUpdateDataApi(object.data, num_intervals);
+		if (res.status !== "ok" || !res.data) return
+
+		setColumnsData(res.data)
 	}
 
-	const UpdateData = async (_settings: INowBarSettings) => {
-		console.log(_settings)
+	const UpdateSettings = async (_settings: INowBarSettings) => {
 		setSettings(_settings)
+		if (updateInterval) {
+			clearInterval(updateInterval);
+		}
+		const newUpdateInterval = setInterval(() => console.log("update"), _settings.autoupdate.timeout);
+		setUpdateInterval(newUpdateInterval)
+		await loadData(_settings);
 	}
 
 	useEffect(() => {
-		loadData()
-	}, [settings])
+		loadData(settings)
+	}, [])
+
+	const columnLabels = typesConfig[object.data.type].columnLabels != undefined
+		? typesConfig[object.data.type].columnLabels![settings.intervalsOptionsKey]
+		: undefined;
 
 	return (
 		<div className={"LastUpdateChart flex flex-col items-center w-full gap-7"}>
 			<Typography size={"h2"}>Спектр сигнала с датчика (последнее измерение)</Typography>
 			<NowBarSettings
-				UpdateData={UpdateData}
+				UpdateData={UpdateSettings}
 				defaultSettings={settings}
 				channelsCnt={typesConfig[object.data.type].channelsCnt}
 				intervalsOptions={typesConfig[object.data.type].intervalsOptions.map(t => {
 					return {value: t.key, label: t.label}
 				})}
 			/>
-			<NowBar data={[123, 123]} measurementUnit={object.data.measurementUnit}/>
+			<NowBar
+				data={columnsData}
+				measurementUnit={object.data.measurementUnit}
+				columnLabels={columnLabels}
+			/>
 		</div>
 	)
 }

@@ -2,8 +2,9 @@ import {INowBarSettings} from "@/types/ChartSettings/ChartSettings";
 
 type ILastUpdateChartObjectConfig = {
 	channelsCnt: number,
-	defaultSettings: INowBarSettings
-	intervalsOptions: { intervalsCnt: number, key: string, label: string }[]
+	defaultSettings: INowBarSettings,
+	intervalsOptions: { intervalsCnt: number, key: string, label: string }[],
+	columnLabels?: { [intervalsOptionsKey: string]: string[] }
 }
 
 const fftSettings: ILastUpdateChartObjectConfig = {
@@ -64,7 +65,20 @@ const WaveletSettings: ILastUpdateChartObjectConfig = {
 	},
 	intervalsOptions: [
 		{intervalsCnt: 7, key: "7iv", label: "7 интервалов"}
-	]
+	],
+	columnLabels: {
+		"7iv": [
+			'СКЗ Общего уровня',
+			'СКЗ a7',
+			'СКЗ d7',
+			'СКЗ d6',
+			'СКЗ d5',
+			'СКЗ d4',
+			'СКЗ d3',
+			'СКЗ d2',
+			'СКЗ d1',
+		]
+	}
 }
 
 export const LastUpdateChartObjectConfigsDict = {
