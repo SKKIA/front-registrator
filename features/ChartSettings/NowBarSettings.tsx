@@ -26,6 +26,10 @@ export const NowBarSettings = ({UpdateData, channelsCnt, defaultSettings, interv
 		setAutoupdate(defaultSettings.autoupdate);
 	}, [defaultSettings])
 
+	useEffect(() => {
+		updateData()
+	}, [chanel, intervalsOptionsKey, showIntervals, autoupdate]);
+
 	const updateData = async () => {
 		setLoadingData(true);
 		await UpdateData({

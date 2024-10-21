@@ -24,7 +24,6 @@ export default function LastUpdateChart({objectId}: { objectId: string }) {
 		if (!object.data)
 			return
 
-
 		const num_intervals = LastUpdateChartObjectConfigsDict[object.data.type].intervalsOptions
 			.find(t => t.key == _settings.intervalsOptionsKey)!.intervalsCnt;
 
@@ -34,20 +33,27 @@ export default function LastUpdateChart({objectId}: { objectId: string }) {
 		setColumnsData(res.data)
 	}
 
+	const UpdateAutoupdate = (_settings: INowBarSettings) => {
+		if (updateInterval) {
+			clearInterval(updateInterval);
+		}
+		if (!_settings.autoupdate.autoupdate || _settings.autoupdate.timeout < 2) {
+			return
+		}
+		const newUpdateInterval = setInterval(() => loadData(settings), _settings.autoupdate.timeout * 1000);
+		setUpdateInterval(newUpdateInterval)
+	}
+
 	const UpdateSettings = async (_settings: INowBarSettings) => {
 		_settings = Object.assign(_settings)
 		setSettings(_settings)
-		//if (updateInterval) {
-		//	clearInterval(updateInterval);
-		//}
-		//const newUpdateInterval = setInterval(() => console.log("update"), _settings.autoupdate.timeout);
-		//todo
-		//setUpdateInterval(newUpdateInterval)
+		UpdateAutoupdate(_settings)
 		await loadData(_settings);
 	}
 
 	useEffect(() => {
 		loadData(settings)
+		UpdateAutoupdate(settings);
 	}, [])
 
 	const columnLabels = LastUpdateChartObjectConfigsDict[object.data.type].columnLabels != undefined
