@@ -30,7 +30,8 @@ export default function LastUpdateChart({objectId}: { objectId: string }) {
 		const res = await GetLastUpdateDataApi(object.data, num_intervals);
 		if (res.status !== "ok" || !res.data) return
 
-		setColumnsData(res.data)
+		const dataWithRatio = res.data.map(t => t * object.data!.ratio)
+		setColumnsData(dataWithRatio)
 	}
 
 	const UpdateAutoupdate = (_settings: INowBarSettings) => {
