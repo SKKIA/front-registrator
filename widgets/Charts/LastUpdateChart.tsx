@@ -58,7 +58,6 @@ export default function LastUpdateChart({objectId}: { objectId: string }) {
 	}
 
 	useEffect(() => {
-		loadData(settings)
 		UpdateAutoupdate(settings);
 	}, [])
 
