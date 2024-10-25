@@ -78,12 +78,29 @@ export const Autoupdate = ({autoupdate, setAutoupdate}: {
 	autoupdate: IAutoupdate,
 	setAutoupdate: (autoupdate: IAutoupdate) => void
 }) => {
-	return (<div className={"Autoupdate w-full px-10 flex flex-row gap-4 h-max items-center"}>
+	const [value, setValue] = useState(autoupdate.timeout);
+	const [timeoutToUpdate, setLastUpdateVal] = useState<NodeJS.Timeout>()
+
+	const update = () =>
+		setAutoupdate({...autoupdate, timeout: value})
+
+
+	useEffect(
+		() => {
+			timeoutToUpdate && clearTimeout(timeoutToUpdate);
+			setLastUpdateVal(setTimeout(update, 500))
+		},
+		[value]);
+
+	return <div className={"Autoupdate w-full px-10 flex flex-row gap-4 h-max items-center"}>
 		Автоматическое обновление
 		<Toggle defaultState={true} onToggle={e => setAutoupdate({...autoupdate, autoupdate: e})}/>
 		каждые
-		<TextInput className="w-[60px] mt-0" type={"number"} defaultValue={autoupdate.timeout}
-							 onChange={e => setAutoupdate({...autoupdate, timeout: parseInt(e.target.value)})}/>
+		<TextInput
+			className="w-[60px] mt-0 minv" type={"number"} defaultValue={autoupdate.timeout}
+			onChange={e => setValue(parseInt(e.target.value || "0"))}
+		/>
 		сек.
-	</div>)
+	</div>
+
 }

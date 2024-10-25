@@ -7,6 +7,7 @@ import {INowBarSettings} from "@/types/ChartSettings/ChartSettings";
 import React, {useEffect, useState} from "react";
 import {NowBar} from "@/entities/Chart";
 import {GetLastUpdateDataApi} from "@/shared/api/lastUpdateChartData";
+import ErrorMessage from "@/shared/message/error";
 
 
 export default function LastUpdateChart({objectId}: { objectId: string }) {
@@ -19,6 +20,7 @@ export default function LastUpdateChart({objectId}: { objectId: string }) {
 	const [settings, setSettings] = useState<INowBarSettings>(LastUpdateChartObjectConfigsDict[object.data.type].defaultSettings);
 	const [columnsData, setColumnsData] = useState<number[]>([]);
 	const [updateInterval, setUpdateInterval] = useState<NodeJS.Timeout>()
+	const [errorMessage, setErrorMessage] = useState<string>()
 
 	const loadData = async (_settings: INowBarSettings) => {
 		if (!object.data)
@@ -38,9 +40,12 @@ export default function LastUpdateChart({objectId}: { objectId: string }) {
 		if (updateInterval) {
 			clearInterval(updateInterval);
 		}
-		if (!_settings.autoupdate.autoupdate || _settings.autoupdate.timeout < 2) {
+		if (!_settings.autoupdate.autoupdate || _settings.autoupdate.timeout < 5) {
+			setErrorMessage("Автоматическое обновление не может быть меньше чем в 5 секунд")
+			console.log(_settings.autoupdate.timeout)
 			return
 		}
+		setErrorMessage(undefined)
 		const newUpdateInterval = setInterval(() => loadData(settings), _settings.autoupdate.timeout * 1000);
 		setUpdateInterval(newUpdateInterval)
 	}
@@ -72,6 +77,7 @@ export default function LastUpdateChart({objectId}: { objectId: string }) {
 					return {value: t.key, label: t.label}
 				})}
 			/>
+			{errorMessage && <ErrorMessage text={errorMessage}/>}
 			<NowBar
 				data={columnsData}
 				measurementUnit={object.data.measurementUnit}
