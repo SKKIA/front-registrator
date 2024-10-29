@@ -20,7 +20,27 @@ const fftSettings: ILastUpdateChartObjectConfig = {
 		{intervalsCnt: 32, key: "32iv", label: "32 интервалов"},
 		{intervalsCnt: 64, key: "64iv", label: "64 интервалов"},
 		{intervalsCnt: 128, key: "128iv", label: "128 интервалов"},
-	]
+	],
+	columnLabels:{
+		"16iv":[
+			"0-1кГц",
+			"1-2кГц",
+			"2-3кГц",
+			"3-4кГц",
+			"4-5кГц",
+			"5-6кГц",
+			"6-7кГц",
+			"7-8кГц",
+			"8-9кГц",
+			"9-10кГц",
+			"10-11кГц",
+			"11-12кГц",
+			"12-13кГц",
+			"13-14кГц",
+			"14-15кГц",
+			"15-16кГц",
+		]
+	}
 }
 
 const fft3chSettings: ILastUpdateChartObjectConfig = {
