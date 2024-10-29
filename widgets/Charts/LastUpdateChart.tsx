@@ -40,9 +40,11 @@ export default function LastUpdateChart({objectId}: { objectId: string }) {
 		if (updateInterval) {
 			clearInterval(updateInterval);
 		}
-		if (!_settings.autoupdate.autoupdate || _settings.autoupdate.timeout < 5) {
+		if (!_settings.autoupdate.autoupdate) {
+			return
+		}
+		if (_settings.autoupdate.timeout < 5) {
 			setErrorMessage("Автоматическое обновление не может быть меньше чем в 5 секунд")
-			console.log(_settings.autoupdate.timeout)
 			return
 		}
 		setErrorMessage(undefined)
