@@ -88,13 +88,7 @@ export default function Page() {
 					}
 				</div>
 				<div>
-					{object && <FullObjectInfoCard
-              id={object.id}
-              name={object.name}
-              state={object.state}
-              ratio={object.ratio}
-              memoryResource={object.memoryResource}
-          />}
+					{object && <FullObjectInfoCard object={object}/>}
 				</div>
 			</section>
 			<section className="pt-20 w-full px-10 md:px-[150px]">

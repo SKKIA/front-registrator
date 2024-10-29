@@ -1,4 +1,3 @@
-'use client'
 import {IObjectSelectProps, ObjectSelect} from "@/features/ObjectSelect/ObjectSelect";
 import {useState} from "react";
 import {StatisticsLinkButton} from "@/features/ObjectSelect/StatisticsLinkButton";
