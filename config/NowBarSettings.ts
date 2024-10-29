@@ -12,7 +12,7 @@ const fftSettings: ILastUpdateChartObjectConfig = {
 	defaultSettings: {
 		chanel: 0,
 		intervalsOptionsKey: "16iv",
-		autoupdate: {autoupdate: true, timeout: 60},
+		autoupdate: {autoupdate: true, timeout: 10},
 		showIntervals: [0, 16],
 	},
 	intervalsOptions: [
