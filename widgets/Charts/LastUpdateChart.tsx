@@ -31,7 +31,6 @@ export default function LastUpdateChart({objectId}: { objectId: string }) {
 	);
 
 	const loadData = async (_settings: INowBarSettings) => {
-		console.log("123123")
 		if (!object.data) return;
 
 		const num_intervals = LastUpdateChartObjectConfigsDict[object.data.type].intervalsOptions
