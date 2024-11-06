@@ -95,6 +95,21 @@ const Checker3chSettings: ILastUpdateChartObjectConfig = {
 	]
 }
 
+const CheckerSettings: ILastUpdateChartObjectConfig = {
+	channelsCnt: 1,
+	defaultSettings: {
+		chanel: 0,
+		intervalsOptionsKey: "signalRms",
+		autoupdate: {autoupdate: true, timeout: 60},
+		showIntervals: undefined,
+	},
+	intervalsOptions: [
+		{intervalsCnt: 1, key: "signalRms", label: "среднеквадратичное значение сигнала"},
+		{intervalsCnt: 40, key: "intervalRms", label: "среднеквадратичное значение интервала"},
+		{intervalsCnt: 41, key: "intervalQuantile", label: "квантиль интервала"},
+	]
+}
+
 const WaveletSettings: ILastUpdateChartObjectConfig = {
 	channelsCnt: 1,
 	defaultSettings: {
@@ -124,7 +139,7 @@ const WaveletSettings: ILastUpdateChartObjectConfig = {
 export const LastUpdateChartObjectConfigsDict = {
 	"fft": fftSettings,
 	"fft-3ch": fft3chSettings,
-	"FFT_Checker": fft3chSettings,
+	"FFT_Checker": CheckerSettings,
 	"Checker-3ch": Checker3chSettings,
 	"wavelet": WaveletSettings
 } as { [key: string]: ILastUpdateChartObjectConfig };
