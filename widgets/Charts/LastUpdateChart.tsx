@@ -31,6 +31,7 @@ export default function LastUpdateChart({objectId}: { objectId: string }) {
 	);
 
 	const loadData = async (_settings: INowBarSettings) => {
+		console.log("123123")
 		if (!object.data) return;
 
 		const num_intervals = LastUpdateChartObjectConfigsDict[object.data.type].intervalsOptions
@@ -39,8 +40,10 @@ export default function LastUpdateChart({objectId}: { objectId: string }) {
 		const res = await GetLastUpdateDataApi(object.data, num_intervals, _settings.chanel);
 		if (res.status !== "ok" || !res.data) return;
 
-		const dataWithRatio = res.data.map(t => t * object.data!.ratio);
-		setColumnsData(dataWithRatio);
+		let data = res.data.map(t => t * object.data!.ratio); // with ratio
+		if (_settings.showIntervals)
+			data = data.slice(_settings.showIntervals[0], _settings.showIntervals[1]); // with showIntervals slice
+		setColumnsData(data);
 	};
 
 
@@ -70,7 +73,10 @@ export default function LastUpdateChart({objectId}: { objectId: string }) {
 	}, [])
 
 	const columnLabels = LastUpdateChartObjectConfigsDict[object.data.type].columnLabels != undefined
-		? LastUpdateChartObjectConfigsDict[object.data.type].columnLabels![settings.intervalsOptionsKey]
+		? settings.showIntervals
+			? LastUpdateChartObjectConfigsDict[object.data.type].columnLabels![settings.intervalsOptionsKey]
+				.slice(settings.showIntervals[0], settings.showIntervals[1])
+			: LastUpdateChartObjectConfigsDict[object.data.type].columnLabels![settings.intervalsOptionsKey]
 		: undefined;
 
 	return (
