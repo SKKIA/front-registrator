@@ -124,6 +124,7 @@ const WaveletSettings: ILastUpdateChartObjectConfig = {
 export const LastUpdateChartObjectConfigsDict = {
 	"fft": fftSettings,
 	"fft-3ch": fft3chSettings,
+	"FFT_Checker": fft3chSettings,
 	"Checker-3ch": Checker3chSettings,
 	"wavelet": WaveletSettings
 } as { [key: string]: ILastUpdateChartObjectConfig };

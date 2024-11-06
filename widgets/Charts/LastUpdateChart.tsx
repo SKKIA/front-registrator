@@ -17,6 +17,9 @@ export default function LastUpdateChart({objectId}: { objectId: string }) {
 	if (!object || !object.data) {
 		return (<Typography size={"h1"}>Объект не загружен - ошибка</Typography>)
 	}
+	if (!(object.data.type in LastUpdateChartObjectConfigsDict)) {
+		return (<Typography size={"h1"}>Тип объекта - {object.data.type} - не найден в конфигурации</Typography>)
+	}
 
 	const defaultSettings = LastUpdateChartObjectConfigsDict[object.data.type].defaultSettings;
 	const [settings, setSettings] = useState<INowBarSettings>(defaultSettings);
@@ -33,7 +36,7 @@ export default function LastUpdateChart({objectId}: { objectId: string }) {
 		const num_intervals = LastUpdateChartObjectConfigsDict[object.data.type].intervalsOptions
 			.find(t => t.key === _settings.intervalsOptionsKey)!.intervalsCnt;
 
-		const res = await GetLastUpdateDataApi(object.data, num_intervals);
+		const res = await GetLastUpdateDataApi(object.data, num_intervals, _settings.chanel);
 		if (res.status !== "ok" || !res.data) return;
 
 		const dataWithRatio = res.data.map(t => t * object.data!.ratio);

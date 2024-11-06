@@ -7,8 +7,8 @@ import {IAutoupdate} from "@/types/ChartSettings/ChartSettings";
 
 const Channels = (chCnt: number) => {
 	let channels: ISelectOption[] = [];
-	for (let i = 1; i <= chCnt; i++) {
-		channels.push({value: i.toString(), label: `${i} канал`})
+	for (let i = 0; i < chCnt; i++) {
+		channels.push({value: i.toString(), label: `${i + 1} канал`})
 	}
 	return channels;
 }
