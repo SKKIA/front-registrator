@@ -24,7 +24,7 @@ const getOptions = (objects: IIdsArray) => {
 export function ObjectSelect({objects, onSelect}: IObjectSelectProps) {
 	return (
 		<SelectInput
-			className={"max-w-[90%]"}
+			className={"max-w-[270px]"}
 			autoSetOnSelect
 			autoCloseInSelect
 			options={getOptions(objects)}

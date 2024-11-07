@@ -58,10 +58,10 @@ const SelectInput = ({
 		<div className={className + " relative w-full"} {...other}>
 			<div
 				onClick={() => setSelectIsOpen(!selectIsOpen)}
-				className="w-full h-8 bg-gray-50 rounded-lg border-solid border border-gray-300 cursor-pointer flex hover:bg-gray-100 hover:border-gray-300"
+				className="w-full min-h-8 h-max  bg-gray-50 rounded-lg border-solid border border-gray-300 cursor-pointer flex items-center hover:bg-gray-100 hover:border-gray-300"
 			>
 				<p
-					className="flex items-center text-gray-900 h-full pl-2 w-full">
+					className="flex items-center text-gray-900 h-max pl-2 w-full">
 					{value.label}
 				</p>
 				<div className="flex p-2">
