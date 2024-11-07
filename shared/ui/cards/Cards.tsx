@@ -1,5 +1,4 @@
 import {ReactNode} from "react";
-import {Typography} from "../typography";
 
 type IInfoCardParam = { name: string, value: string }
 type IInfoCardProps = {
@@ -10,7 +9,7 @@ type IInfoCardProps = {
 function InfoCard(props: IInfoCardProps) {
 	return (
 		<section
-			className='w-full sm:w-max h-max px-12 py-5 bg-white rounded-xl shadow-md flex-col justify-start items-center gap-4 inline-flex'>
+			className=' max-w-max h-max px-2 md:px-12 py-5 bg-white rounded-xl shadow-md flex-col justify-start items-center gap-4 inline-flex'>
 			<h6 className='h-max text-center text-black text-2xl font-bold'>{props.title}</h6>
 			{props.params.map((param, index) =>
 				<p key={index} className='flex flex-col sm:flex-row w-full justify-between'>

@@ -73,14 +73,14 @@ export default function Page() {
 	}
 
 	return (
-		<main className="flex flex-col w-full h-full">
+		<main className="flex flex-col w-full">
 			<section
-				className="top-section flex flex-row justify-between items-end border-b border-main/30 pb-12 px-10 md:px-[150px]">
-				<div className="flex flex-col">
+				className="top-section flex flex-wrap flex-row justify-between items-end border-b border-main/30 pb-12 px-5 md:px-[150px]">
+				<div className="flex flex-col w-max">
 					<div className="mt-12 text-center sm:text-left">
 						<Typography size="h1">Данные</Typography>
 					</div>
-					<div className="mt-14 w-[550px]">
+					<div className="mt-14 max-w-[550px]">
 						<ObjectSelectWithStatisticsLink objects={objectIds} onSelect={() => void 0}/>
 					</div>
 					{objectState &&
