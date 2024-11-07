@@ -13,13 +13,6 @@ const Channels = (chCnt: number) => {
 	return channels;
 }
 
-export const IntervalsTemp: ISelectOption[] = [
-	{value: "16iv", label: "16 интервалов"},
-	{value: "32iv", label: "32 интервалов"},
-	{value: "64iv", label: "64 интервалов"},
-	{value: "128iv", label: "128 интервалов"}
-]
-
 export const ChannelsSelect = ({onChange, ChannelsCnt, chanelDefault}: {
 	onChange: (option: number) => void,
 	ChannelsCnt: number,
