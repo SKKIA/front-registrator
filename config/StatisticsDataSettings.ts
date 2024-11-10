@@ -1,4 +1,13 @@
-import {IStatisticsLineSettings} from "@/types/ChartSettings/ChartSettings";
+import {IStatisticsLineSettings, IStatisticsLineSettingsDTO} from "@/types/ChartSettings/ChartSettings";
+import {Moment} from "moment";
+import {convertRelativeDateToMoment} from "@/types/RelativeDate/RelativeDate";
+
+export type IStatisticsLineChartObjectConfigDTO = {
+	channelsCnt: number,
+	defaultSettings: IStatisticsLineSettingsDTO,
+	intervalsOptions: readonly { intervalsCnt: number, key: string, label: string }[],
+	partitionLabels: { readonly [intervalsCategoryOptionsKey: string]: { key: string, label: string }[] }
+}
 
 export type IStatisticsLineChartObjectConfig = {
 	channelsCnt: number,
@@ -7,13 +16,14 @@ export type IStatisticsLineChartObjectConfig = {
 	partitionLabels: { readonly [intervalsCategoryOptionsKey: string]: { key: string, label: string }[] }
 }
 
-const WaveletSettings: IStatisticsLineChartObjectConfig = {
+
+const WaveletSettingsDTO: IStatisticsLineChartObjectConfigDTO = {
 	channelsCnt: 1,
 	defaultSettings: {
 		chanel: 0,
 		intervalsCategoryOptionsKey: "7iv",
 		intervalsOptionsKey: "СКЗ Общего уровня",
-		dateInterval: [undefined, undefined],//todo
+		dateInterval: ["one_week_ago", "now"],
 	},
 	intervalsOptions: [
 		{intervalsCnt: 7, key: "7iv", label: "7 интервалов"}
@@ -33,6 +43,17 @@ const WaveletSettings: IStatisticsLineChartObjectConfig = {
 	}
 }
 
+function convertWaveletSettingsDTO(dto: IStatisticsLineChartObjectConfigDTO) {
+	return {
+		...dto,
+		defaultSettings: {
+			...dto.defaultSettings,
+			dateInterval: dto.defaultSettings.dateInterval.map(convertRelativeDateToMoment) as [Moment, Moment]
+		}
+	};
+}
+
+const WaveletSettings = convertWaveletSettingsDTO(WaveletSettingsDTO);
 
 export const StatisticsLineChartObjectConfigsDict = {
 	"wavelet": WaveletSettings,

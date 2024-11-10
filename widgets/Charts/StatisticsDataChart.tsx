@@ -5,7 +5,6 @@ import {getPartitionLabelsForStatisticsLine, StatisticsLineChartObjectConfigsDic
 import {IStatisticsLineSettings} from "@/types/ChartSettings/ChartSettings";
 import {IColumn} from "@/shared/ui/chart";
 import {GetStatisticsLineDataApi} from "@/shared/api/statisticLineChartData";
-import moment from "moment";
 import {StatisticsLineSettings} from "@/features/ChartSettings/StatisticsLineSettings";
 import {StatisticsLine} from "@/entities/Chart/StatisticsLine";
 
@@ -27,7 +26,7 @@ export default function StatisticsDataChart({objectId}: { objectId: string }) {
 		const res = await GetStatisticsLineDataApi(
 			object.data,
 			_settings.intervalsCategoryOptionsKey, _settings.intervalsOptionsKey,
-			_settings.chanel, [moment(_settings.dateInterval[0]!), moment(_settings.dateInterval[1]!)])
+			_settings.chanel, [_settings.dateInterval[0], _settings.dateInterval[1]])
 		if (res.status !== "ok" || !res.data) return;
 
 		let data = res.data.map(t => ({...t, value: t.value * object.data!.ratio})); // with ratio

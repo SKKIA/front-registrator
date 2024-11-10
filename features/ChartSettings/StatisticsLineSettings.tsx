@@ -2,6 +2,7 @@ import React, {useEffect, useState} from "react";
 import {DataRange, ISelectOption} from "@/shared/ui/input";
 import {ChannelsSelect, IntervalsCategorySelect, IntervalsSelect} from "@/features/ChartSettings/global";
 import {IStatisticsLineSettings} from "@/types/ChartSettings/ChartSettings";
+import moment from "moment";
 
 
 export const StatisticsLineSettings = (
@@ -20,7 +21,9 @@ export const StatisticsLineSettings = (
 	const [chanel, setChanel] = useState(defaultSettings.chanel);
 	const [intervalsCategoryOptionsKey, setIntervalsCategoryOptionsKey] = useState(defaultSettings.intervalsCategoryOptionsKey);
 	const [intervalsOptionsKey, setIntervalsOptionsKey] = useState(defaultSettings.intervalsOptionsKey);
-	const [dateInterval, setDateInterval] = useState<[Date | undefined, Date | undefined]>([new Date(), new Date()])
+	const [dateInterval, setDateInterval] = useState<[Date | undefined, Date | undefined]>(
+		[defaultSettings.dateInterval[0].toDate(), defaultSettings.dateInterval[1].toDate()]
+	)
 
 	const updateData = async () => {
 		setLoadingData(true);
@@ -28,7 +31,7 @@ export const StatisticsLineSettings = (
 			chanel: chanel,
 			intervalsOptionsKey: intervalsOptionsKey,
 			intervalsCategoryOptionsKey: intervalsCategoryOptionsKey,
-			dateInterval: dateInterval
+			dateInterval: [moment(dateInterval[0]), moment(dateInterval[1])]
 		});
 		setLoadingData(false);
 	}

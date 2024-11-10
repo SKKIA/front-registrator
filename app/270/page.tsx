@@ -5,6 +5,7 @@ import SelectInput from "@/shared/ui/input/Select";
 import {useState} from "react";
 import {StatisticsLineSettings} from "@/features/ChartSettings/StatisticsLineSettings";
 import {getPartitionLabelsForStatisticsLine, IStatisticsLineChartObjectConfig} from "@/config/StatisticsDataSettings";
+import moment from "moment";
 
 
 const WaveletSettings: IStatisticsLineChartObjectConfig = {
@@ -13,7 +14,7 @@ const WaveletSettings: IStatisticsLineChartObjectConfig = {
 		chanel: 0,
 		intervalsCategoryOptionsKey: "7iv",
 		intervalsOptionsKey: "СКЗ Общего уровня",
-		dateInterval: [undefined, undefined],//todo
+		dateInterval: [moment().subtract(1, 'day'), moment()],
 	},
 	intervalsOptions: [
 		{intervalsCnt: 7, key: "7iv", label: "7 интервалов"}
