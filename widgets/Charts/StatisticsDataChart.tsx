@@ -1,13 +1,13 @@
 import {objectsStore} from "@/stores";
 import {Typography} from "@/shared/ui/typography";
 import React, {useState} from "react";
-import {StatisticsLineSettings} from "@/features/ChartSettings/StatisticsLineSettings";
-import {StatisticsLineChartObjectConfigsDict} from "@/config/StatisticsDataSettings";
+import {getPartitionLabelsForStatisticsLine, StatisticsLineChartObjectConfigsDict} from "@/config/StatisticsDataSettings";
 import {IStatisticsLineSettings} from "@/types/ChartSettings/ChartSettings";
-import {StatisticsLine} from "@/entities/Chart/StatisticsLine";
 import {IColumn} from "@/shared/ui/chart";
 import {GetStatisticsLineDataApi} from "@/shared/api/statisticLineChartData";
 import moment from "moment";
+import {StatisticsLineSettings} from "@/features/ChartSettings/StatisticsLineSettings";
+import {StatisticsLine} from "@/entities/Chart/StatisticsLine";
 
 export default function StatisticsDataChart({objectId}: { objectId: string }) {
 
@@ -30,8 +30,8 @@ export default function StatisticsDataChart({objectId}: { objectId: string }) {
 			_settings.chanel, [moment(_settings.dateInterval[0]!), moment(_settings.dateInterval[1]!)])
 		if (res.status !== "ok" || !res.data) return;
 
-		let data = res.data.map(t => t * object.data!.ratio); // with ratio
-		setChartData([])
+		let data = res.data.map(t => ({...t, value: t.value * object.data!.ratio})); // with ratio
+		setChartData(data.map(d => ({name: "main", values: {main: d.value}})));
 	}
 
 	const UpdateSettings = async (_settings: IStatisticsLineSettings) => {
@@ -48,8 +48,8 @@ export default function StatisticsDataChart({objectId}: { objectId: string }) {
 
 	const intervalsCategoryOptions = StatisticsLineChartObjectConfigsDict[object.data.type]
 		.intervalsOptions.map(t => ({value: t.key, label: t.label}))
-	const intervalsOptions = StatisticsLineChartObjectConfigsDict[object.data.type]
-		.partitionLabels[settings.intervalsCategoryOptionsKey].map(t => ({value: t, label: t}))
+	const intervalsOptions = getPartitionLabelsForStatisticsLine(object.data.type, settings.intervalsCategoryOptionsKey)
+		.map(t => ({value: t.key, label: t.label}))
 
 	return (
 		<div className={"LastUpdateChart flex flex-col items-center w-full gap-7"}>

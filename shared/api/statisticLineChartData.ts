@@ -7,7 +7,7 @@ type IGetStatisticsLineDataApi = {
 	(object: IObject, intervalsCategoryOptionsKey: string, intervalsOptionsKey: string, channel: number, dateInterval: [moment.Moment, moment.Moment]): Promise<{
 		status: IApiResponseStatus,
 		message?: IApiResponseMessage,
-		data?: number[]
+		data?: { date: string, value: number }[],
 	}>
 };
 
@@ -23,7 +23,7 @@ export const GetStatisticsLineDataApi: IGetStatisticsLineDataApi = async (
 		"get_wavelet_data",
 		{
 			id: object.id,
-			target: StatisticsLineChartObjectConfigsDict["wavelet"].partitionLabels![intervalsCategoryOptionsKey][intervalsOptionsIndex],
+			target: StatisticsLineChartObjectConfigsDict["wavelet"].partitionLabels![intervalsCategoryOptionsKey][intervalsOptionsIndex].key,
 			from: dateInterval[0].toISOString(),
 			to: dateInterval[1].toISOString()
 		}

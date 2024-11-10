@@ -4,7 +4,7 @@ import {IStatisticsLineSettings} from "@/types/ChartSettings/ChartSettings";
 import SelectInput from "@/shared/ui/input/Select";
 import {useState} from "react";
 import {StatisticsLineSettings} from "@/features/ChartSettings/StatisticsLineSettings";
-import {IStatisticsLineChartObjectConfig} from "@/config/StatisticsDataSettings";
+import {getPartitionLabelsForStatisticsLine, IStatisticsLineChartObjectConfig} from "@/config/StatisticsDataSettings";
 
 
 const WaveletSettings: IStatisticsLineChartObjectConfig = {
@@ -13,22 +13,22 @@ const WaveletSettings: IStatisticsLineChartObjectConfig = {
 		chanel: 0,
 		intervalsCategoryOptionsKey: "7iv",
 		intervalsOptionsKey: "СКЗ Общего уровня",
-		dateInterval: [undefined, undefined],
+		dateInterval: [undefined, undefined],//todo
 	},
 	intervalsOptions: [
 		{intervalsCnt: 7, key: "7iv", label: "7 интервалов"}
 	],
 	partitionLabels: {
 		"7iv": [
-			'СКЗ Общего уровня',
-			'СКЗ a7',
-			'СКЗ d7',
-			'СКЗ d6',
-			'СКЗ d5',
-			'СКЗ d4',
-			'СКЗ d3',
-			'СКЗ d2',
-			'СКЗ d1',
+			{key: "ОУ", label: 'СКЗ Общего уровня'},
+			{key: "a7", label: 'СКЗ a7'},
+			{key: "d7", label: 'СКЗ d7'},
+			{key: "d6", label: 'СКЗ d6'},
+			{key: "d5", label: 'СКЗ d5'},
+			{key: "d4", label: 'СКЗ d4'},
+			{key: "d3", label: 'СКЗ d3'},
+			{key: "d2", label: 'СКЗ d2'},
+			{key: "d1", label: 'СКЗ d1'},
 		]
 	}
 }
@@ -60,8 +60,8 @@ export default function Home() {
 				channelsCnt={chartSettingsDict[type].channelsCnt}
 				intervalsCategoryOptions={chartSettingsDict[type].intervalsOptions.map(t =>
 					({value: t.key, label: t.label}))}
-				intervalsOptions={chartSettingsDict[type].partitionLabels[settings.intervalsCategoryOptionsKey].map(t =>
-					({value: t, label: t}))}
+				intervalsOptions={getPartitionLabelsForStatisticsLine(type, settings.intervalsCategoryOptionsKey).map(t =>
+					({value: t.key, label: t.label}))}
 			/>
 		</main>
 	)

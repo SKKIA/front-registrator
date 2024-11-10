@@ -4,7 +4,7 @@ export type IStatisticsLineChartObjectConfig = {
 	channelsCnt: number,
 	defaultSettings: IStatisticsLineSettings,
 	intervalsOptions: readonly { intervalsCnt: number, key: string, label: string }[],
-	partitionLabels: { readonly [intervalsCategoryOptionsKey: string]: string[] }
+	partitionLabels: { readonly [intervalsCategoryOptionsKey: string]: { key: string, label: string }[] }
 }
 
 const WaveletSettings: IStatisticsLineChartObjectConfig = {
@@ -20,19 +20,23 @@ const WaveletSettings: IStatisticsLineChartObjectConfig = {
 	],
 	partitionLabels: {
 		"7iv": [
-			'СКЗ Общего уровня',
-			'СКЗ a7',
-			'СКЗ d7',
-			'СКЗ d6',
-			'СКЗ d5',
-			'СКЗ d4',
-			'СКЗ d3',
-			'СКЗ d2',
-			'СКЗ d1',
+			{key: "ОУ", label: 'СКЗ Общего уровня'},
+			{key: "a7", label: 'СКЗ a7'},
+			{key: "d7", label: 'СКЗ d7'},
+			{key: "d6", label: 'СКЗ d6'},
+			{key: "d5", label: 'СКЗ d5'},
+			{key: "d4", label: 'СКЗ d4'},
+			{key: "d3", label: 'СКЗ d3'},
+			{key: "d2", label: 'СКЗ d2'},
+			{key: "d1", label: 'СКЗ d1'},
 		]
 	}
 }
 
+
 export const StatisticsLineChartObjectConfigsDict = {
 	"wavelet": WaveletSettings,
 } as { [key: string]: IStatisticsLineChartObjectConfig };
+
+export const getPartitionLabelsForStatisticsLine = (type: string, intervalsCategoryOptionsKey: string) =>
+	StatisticsLineChartObjectConfigsDict[type].partitionLabels[intervalsCategoryOptionsKey];
