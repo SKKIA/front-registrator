@@ -4,13 +4,14 @@ export type IAutoupdate = { autoupdate: boolean, timeout: number }
 
 export type INowBarSettings = {
 	chanel: number;
-	intervalsOptionsKey: string;
+	intervalsCategoryOptionsKey: string;
 	autoupdate: IAutoupdate;
 	showIntervals?: [number, number];
 }
 
 export type IStatisticsLineSettings = {
 	chanel: number;
+	intervalsCategoryOptionsKey: string;
 	intervalsOptionsKey: string;
 	dateInterval: [Date | undefined, Date | undefined];
 }

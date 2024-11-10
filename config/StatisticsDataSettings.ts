@@ -1,17 +1,18 @@
 import {IStatisticsLineSettings} from "@/types/ChartSettings/ChartSettings";
 
-type ILastUpdateChartObjectConfig = {
+export type IStatisticsLineChartObjectConfig = {
 	channelsCnt: number,
 	defaultSettings: IStatisticsLineSettings,
 	intervalsOptions: readonly { intervalsCnt: number, key: string, label: string }[],
-	partitionLabels?: { readonly [intervalsOptionsKey: string]: string[] }
+	partitionLabels: { readonly [intervalsCategoryOptionsKey: string]: string[] }
 }
 
-const WaveletSettings: ILastUpdateChartObjectConfig = {
+const WaveletSettings: IStatisticsLineChartObjectConfig = {
 	channelsCnt: 1,
 	defaultSettings: {
 		chanel: 0,
-		intervalsOptionsKey: "7iv",
+		intervalsCategoryOptionsKey: "7iv",
+		intervalsOptionsKey: "СКЗ Общего уровня",
 		dateInterval: [undefined, undefined],//todo
 	},
 	intervalsOptions: [
@@ -32,6 +33,6 @@ const WaveletSettings: ILastUpdateChartObjectConfig = {
 	}
 }
 
-export const LastUpdateChartObjectConfigsDict = {
+export const StatisticsLineChartObjectConfigsDict = {
 	"wavelet": WaveletSettings,
-} as { [key: string]: ILastUpdateChartObjectConfig };
+} as { [key: string]: IStatisticsLineChartObjectConfig };

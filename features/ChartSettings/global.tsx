@@ -31,6 +31,14 @@ export const ChannelsSelect = ({onChange, ChannelsCnt, chanelDefault}: {
 	)
 }
 
+export const IntervalsCategorySelect = ({onChange, intervalsCategoryOptions}: {
+	onChange: (option: string) => void,
+	intervalsCategoryOptions: ISelectOption[]
+}) =>
+	<div className={"w-[300px]"}>
+		<SelectInput options={intervalsCategoryOptions} onChange={o => onChange(o.value)} autoCloseInSelect/>
+	</div>
+
 export const IntervalsSelect = ({onChange, intervalsOptions}: {
 	onChange: (option: string) => void,
 	intervalsOptions: ISelectOption[]

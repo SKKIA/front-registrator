@@ -4,84 +4,39 @@ import {IStatisticsLineSettings} from "@/types/ChartSettings/ChartSettings";
 import SelectInput from "@/shared/ui/input/Select";
 import {useState} from "react";
 import {StatisticsLineSettings} from "@/features/ChartSettings/StatisticsLineSettings";
+import {IStatisticsLineChartObjectConfig} from "@/config/StatisticsDataSettings";
 
-type ITypeConfig = {
-	channelsCnt: number,
-	defaultSettings: IStatisticsLineSettings
-	intervalsOptions: { intervalsCnt: number, key: string, label: string }[]
-}
 
-const fftSettings: ITypeConfig = {
+const WaveletSettings: IStatisticsLineChartObjectConfig = {
 	channelsCnt: 1,
 	defaultSettings: {
 		chanel: 0,
-		intervals: "16iv",
-		autoupdate: {autoupdate: true, timeout: 60},
-		showIntervals: [0, 128], //todo
-		dateInterval: [new Date(), new Date()]
-	},
-	intervalsOptions: [
-		{intervalsCnt: 16, key: "16iv", label: "16 интервалов"},
-		{intervalsCnt: 32, key: "32iv", label: "32 интервалов"},
-		{intervalsCnt: 64, key: "64iv", label: "64 интервалов"},
-		{intervalsCnt: 128, key: "128iv", label: "128 интервалов"},
-	]
-}
-
-const fft3chSettings: ITypeConfig = {
-	channelsCnt: 3,
-	defaultSettings: {
-		chanel: 0,
-		intervals: "16iv",
-		autoupdate: {autoupdate: true, timeout: 60},
-		showIntervals: [0, 128], //todo
-		dateInterval: [new Date(), new Date()]
-	},
-	intervalsOptions: [
-		{intervalsCnt: 16, key: "16iv", label: "16 интервалов"},
-		{intervalsCnt: 32, key: "32iv", label: "32 интервалов"},
-		{intervalsCnt: 64, key: "64iv", label: "64 интервалов"},
-		{intervalsCnt: 128, key: "128iv", label: "128 интервалов"},
-	]
-}
-
-
-const Checker3chSettings: ITypeConfig = {
-	channelsCnt: 3,
-	defaultSettings: {
-		chanel: 0,
-		intervals: "16iv",
-		autoupdate: {autoupdate: true, timeout: 60},
-		showIntervals: [0, 128], //todo
-		dateInterval: [new Date(), new Date()]
-	},
-	intervalsOptions: [
-		{intervalsCnt: 1, key: "signalRms", label: "среднеквадратичное значение сигнала"},
-		{intervalsCnt: 40, key: "intervalRms", label: "среднеквадратичное значение интервала"},
-		{intervalsCnt: 41, key: "intervalQuantile", label: "квантиль интервала"},
-	]
-}
-
-const WaveletSettings: ITypeConfig = {
-	channelsCnt: 1,
-	defaultSettings: {
-		chanel: 0,
-		intervals: "16iv",
-		autoupdate: {autoupdate: true, timeout: 60},
-		showIntervals: [0, 128], //todo
-		dateInterval: [new Date(), new Date()]
+		intervalsCategoryOptionsKey: "7iv",
+		intervalsOptionsKey: "СКЗ Общего уровня",
+		dateInterval: [undefined, undefined],
 	},
 	intervalsOptions: [
 		{intervalsCnt: 7, key: "7iv", label: "7 интервалов"}
-	]
+	],
+	partitionLabels: {
+		"7iv": [
+			'СКЗ Общего уровня',
+			'СКЗ a7',
+			'СКЗ d7',
+			'СКЗ d6',
+			'СКЗ d5',
+			'СКЗ d4',
+			'СКЗ d3',
+			'СКЗ d2',
+			'СКЗ d1',
+		]
+	}
 }
 
+
 const chartSettingsDict = {
-	"fft": fftSettings,
-	"fft-3ch": fft3chSettings,
-	"Checker-3ch": Checker3chSettings,
-	"wavelet": WaveletSettings
-} as { [key: string]: ITypeConfig };
+	"wavelet": WaveletSettings,
+} as { [key: string]: IStatisticsLineChartObjectConfig };
 
 export default function Home() {
 
@@ -89,26 +44,24 @@ export default function Home() {
 		console.log(e)
 		await new Promise(resolve => setTimeout(resolve, 1000));
 	}
-	const [type, setType] = useState("fft")
-	const settings = chartSettingsDict[type];
+	const [type, setType] = useState("wavelet")
+	const settings = chartSettingsDict[type].defaultSettings;
 
 	return (
 		<main>
 			<SelectInput
 				options={[
-					{value: "fft", label: "fft"},
-					{value: "fft-3ch", label: "fft-3ch"},
 					{value: "wavelet", label: "wavelet"},
-					{value: "Checker-3ch", label: "Checker-3ch"}
 				]}
 				onChange={e => setType(e.value)}/>
 			<StatisticsLineSettings
 				UpdateData={UpdateData}
-				defaultSettings={settings.defaultSettings}
-				channelsCnt={settings.channelsCnt}
-				intervalsOptions={chartSettingsDict[type].intervalsOptions.map(t => {
-					return {value: t.key, label: t.label}
-				})}
+				defaultSettings={settings}
+				channelsCnt={chartSettingsDict[type].channelsCnt}
+				intervalsCategoryOptions={chartSettingsDict[type].intervalsOptions.map(t =>
+					({value: t.key, label: t.label}))}
+				intervalsOptions={chartSettingsDict[type].partitionLabels[settings.intervalsCategoryOptionsKey].map(t =>
+					({value: t, label: t}))}
 			/>
 		</main>
 	)

@@ -1,27 +1,27 @@
 import React, {useEffect, useState} from "react";
 import Image from "next/image";
-import {Autoupdate, ChannelsSelect, IntervalsSelect, ShowIntervals} from "@/features/ChartSettings/global";
+import {Autoupdate, ChannelsSelect, IntervalsCategorySelect, ShowIntervals} from "@/features/ChartSettings/global";
 import {IAutoupdate, INowBarSettings} from "@/types/ChartSettings/ChartSettings";
 import {ISelectOption} from "@/shared/ui/input";
 
 
-export const NowBarSettings = ({UpdateData, channelsCnt, defaultSettings, intervalsOptions}: {
+export const NowBarSettings = ({UpdateData, channelsCnt, defaultSettings, intervalsCategoryOptions}: {
 	defaultSettings: INowBarSettings;
 	UpdateData: (settings: INowBarSettings) => Promise<void>,
 	channelsCnt: number,
-	intervalsOptions: ISelectOption[]
+	intervalsCategoryOptions: ISelectOption[]
 }) => {
 
 	const [loadingData, setLoadingData] = useState(false);
 	const [isShowAdvancedSettings, setIsShowAdvancedSettings] = useState(false);
 	const [chanel, setChanel] = useState(defaultSettings.chanel);
-	const [intervalsOptionsKey, setIntervalsOptionsKey] = useState(defaultSettings.intervalsOptionsKey);
+	const [intervalsOptionsKey, setIntervalsOptionsKey] = useState(defaultSettings.intervalsCategoryOptionsKey);
 	const [showIntervals, setShowIntervals] = useState(defaultSettings.showIntervals);
 	const [autoupdate, setAutoupdate] = useState(defaultSettings.autoupdate);
 
 	useEffect(() => {
 		setChanel(defaultSettings.chanel);
-		setIntervalsOptionsKey(defaultSettings.intervalsOptionsKey);
+		setIntervalsOptionsKey(defaultSettings.intervalsCategoryOptionsKey);
 		setShowIntervals(defaultSettings.showIntervals);
 		setAutoupdate(defaultSettings.autoupdate);
 	}, [defaultSettings])
@@ -34,7 +34,7 @@ export const NowBarSettings = ({UpdateData, channelsCnt, defaultSettings, interv
 		setLoadingData(true);
 		await UpdateData({
 			chanel: chanel,
-			intervalsOptionsKey: intervalsOptionsKey,
+			intervalsCategoryOptionsKey: intervalsOptionsKey,
 			showIntervals: showIntervals,
 			autoupdate: autoupdate
 		});
@@ -48,7 +48,7 @@ export const NowBarSettings = ({UpdateData, channelsCnt, defaultSettings, interv
 					{channelsCnt != 1 &&
               <ChannelsSelect onChange={setChanel} ChannelsCnt={channelsCnt} chanelDefault={chanel}/>
 					}
-					<IntervalsSelect intervalsOptions={intervalsOptions} onChange={setIntervalsOptionsKey}/>
+					<IntervalsCategorySelect intervalsCategoryOptions={intervalsCategoryOptions} onChange={setIntervalsOptionsKey}/>
 				</div>
 				<div className="flex flex-row gap-2.5 ">
 					<div className={`size-[30px] ${loadingData && "animate-spin"} relative`} onClick={updateData}>

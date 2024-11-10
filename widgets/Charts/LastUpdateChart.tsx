@@ -34,7 +34,7 @@ export default function LastUpdateChart({objectId}: { objectId: string }) {
 		if (!object.data) return;
 
 		const num_intervals = LastUpdateChartObjectConfigsDict[object.data.type].intervalsOptions
-			.find(t => t.key === _settings.intervalsOptionsKey)!.intervalsCnt;
+			.find(t => t.key === _settings.intervalsCategoryOptionsKey)!.intervalsCnt;
 
 		const res = await GetLastUpdateDataApi(object.data, num_intervals, _settings.chanel);
 		if (res.status !== "ok" || !res.data) return;
@@ -73,9 +73,9 @@ export default function LastUpdateChart({objectId}: { objectId: string }) {
 
 	const columnLabels = LastUpdateChartObjectConfigsDict[object.data.type].columnLabels != undefined
 		? settings.showIntervals
-			? LastUpdateChartObjectConfigsDict[object.data.type].columnLabels![settings.intervalsOptionsKey]
+			? LastUpdateChartObjectConfigsDict[object.data.type].columnLabels![settings.intervalsCategoryOptionsKey]
 				.slice(settings.showIntervals[0], settings.showIntervals[1])
-			: LastUpdateChartObjectConfigsDict[object.data.type].columnLabels![settings.intervalsOptionsKey]
+			: LastUpdateChartObjectConfigsDict[object.data.type].columnLabels![settings.intervalsCategoryOptionsKey]
 		: undefined;
 
 	return (
@@ -85,7 +85,7 @@ export default function LastUpdateChart({objectId}: { objectId: string }) {
 				UpdateData={UpdateSettings}
 				defaultSettings={settings}
 				channelsCnt={LastUpdateChartObjectConfigsDict[object.data.type].channelsCnt}
-				intervalsOptions={LastUpdateChartObjectConfigsDict[object.data.type].intervalsOptions.map(t => {
+				intervalsCategoryOptions={LastUpdateChartObjectConfigsDict[object.data.type].intervalsOptions.map(t => {
 					return {value: t.key, label: t.label}
 				})}
 			/>

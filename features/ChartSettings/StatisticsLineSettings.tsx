@@ -1,30 +1,41 @@
 import React, {useEffect, useState} from "react";
 import {DataRange, ISelectOption} from "@/shared/ui/input";
-import {ChannelsSelect, IntervalsSelect} from "@/features/ChartSettings/global";
+import {ChannelsSelect, IntervalsCategorySelect, IntervalsSelect} from "@/features/ChartSettings/global";
 import {IStatisticsLineSettings} from "@/types/ChartSettings/ChartSettings";
 
 
-export const StatisticsLineSettings = ({defaultSettings, UpdateData, channelsCnt, intervalsOptions}: {
-	defaultSettings: IStatisticsLineSettings;
-	UpdateData: (settings: IStatisticsLineSettings) => Promise<void>,
-	channelsCnt: number,
-	intervalsOptions: ISelectOption[]
-}) => {
+export const StatisticsLineSettings = (
+	{
+		defaultSettings, UpdateData, channelsCnt,
+		intervalsCategoryOptions, intervalsOptions
+	}: {
+		defaultSettings: IStatisticsLineSettings;
+		UpdateData: (settings: IStatisticsLineSettings) => Promise<void>,
+		channelsCnt: number,
+		intervalsCategoryOptions: ISelectOption[]
+		intervalsOptions: ISelectOption[]
+	}) => {
 
 	const [loadingData, setLoadingData] = useState(false);
 	const [chanel, setChanel] = useState(defaultSettings.chanel);
+	const [intervalsCategoryOptionsKey, setIntervalsCategoryOptionsKey] = useState(defaultSettings.intervalsCategoryOptionsKey);
 	const [intervalsOptionsKey, setIntervalsOptionsKey] = useState(defaultSettings.intervalsOptionsKey);
 	const [dateInterval, setDateInterval] = useState<[Date | undefined, Date | undefined]>([new Date(), new Date()])
 
 	const updateData = async () => {
 		setLoadingData(true);
-		await UpdateData({chanel, intervalsOptionsKey, dateInterval});
+		await UpdateData({
+			chanel: chanel,
+			intervalsOptionsKey: intervalsOptionsKey,
+			intervalsCategoryOptionsKey: intervalsCategoryOptionsKey,
+			dateInterval: dateInterval
+		});
 		setLoadingData(false);
 	}
 
 	useEffect(() => {
 		if (!loadingData) updateData();
-	}, [loadingData, chanel, intervalsOptionsKey, dateInterval]);
+	}, [loadingData, chanel, intervalsCategoryOptionsKey, dateInterval]);
 
 	return (
 		<div className={"StatisticsLineSettings flex flex-col gap-2.5"}>
@@ -33,7 +44,14 @@ export const StatisticsLineSettings = ({defaultSettings, UpdateData, channelsCnt
 					{channelsCnt != 1 &&
               <ChannelsSelect onChange={setChanel} ChannelsCnt={channelsCnt} chanelDefault={chanel}/>
 					}
-					<IntervalsSelect intervalsOptions={intervalsOptions} onChange={setIntervalsOptionsKey}/>
+					<IntervalsCategorySelect
+						intervalsCategoryOptions={intervalsCategoryOptions}
+						onChange={setIntervalsCategoryOptionsKey}
+					/>
+					<IntervalsSelect
+						intervalsOptions={intervalsOptions}
+						onChange={setIntervalsOptionsKey}
+					/>
 					<DataRange defaultValue={dateInterval} setRange={setDateInterval}/>
 				</div>
 			</div>

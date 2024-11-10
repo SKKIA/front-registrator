@@ -31,7 +31,7 @@ export default function Home() {
 				UpdateData={UpdateData}
 				defaultSettings={LastUpdateChartObjectConfigsDict[type].defaultSettings}
 				channelsCnt={LastUpdateChartObjectConfigsDict[type].channelsCnt}
-				intervalsOptions={JSON.parse(JSON.stringify(LastUpdateChartObjectConfigsDict[type].intervalsOptions.map(t => {
+				intervalsCategoryOptions={JSON.parse(JSON.stringify(LastUpdateChartObjectConfigsDict[type].intervalsOptions.map(t => {
 					return {value: t.key, label: t.label}
 				})))}
 			/>

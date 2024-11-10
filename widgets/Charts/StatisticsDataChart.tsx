@@ -2,8 +2,12 @@ import {objectsStore} from "@/stores";
 import {Typography} from "@/shared/ui/typography";
 import React, {useState} from "react";
 import {StatisticsLineSettings} from "@/features/ChartSettings/StatisticsLineSettings";
-import {LastUpdateChartObjectConfigsDict} from "@/config/StatisticsDataSettings";
+import {StatisticsLineChartObjectConfigsDict} from "@/config/StatisticsDataSettings";
 import {IStatisticsLineSettings} from "@/types/ChartSettings/ChartSettings";
+import {StatisticsLine} from "@/entities/Chart/StatisticsLine";
+import {IColumn} from "@/shared/ui/chart";
+import {GetStatisticsLineDataApi} from "@/shared/api/statisticLineChartData";
+import moment from "moment";
 
 export default function StatisticsDataChart({objectId}: { objectId: string }) {
 
@@ -11,15 +15,23 @@ export default function StatisticsDataChart({objectId}: { objectId: string }) {
 	if (!object || !object.data) {
 		return (<Typography size={"h1"}>Объект не загружен - ошибка</Typography>)
 	}
-	if (!(object.data.type in LastUpdateChartObjectConfigsDict)) {
+	if (!(object.data.type in StatisticsLineChartObjectConfigsDict)) {
 		return (<Typography size={"h1"}>Тип объекта - {object.data.type} - не найден в конфигурации</Typography>)
 	}
-	const defaultSettings = LastUpdateChartObjectConfigsDict[object.data.type].defaultSettings;
+	const defaultSettings = StatisticsLineChartObjectConfigsDict[object.data.type].defaultSettings;
 	const [settings, setSettings] = useState<IStatisticsLineSettings>(defaultSettings);
+	const [chartData, setChartData] = useState<IColumn[]>([]);
 
 	const loadData = async (_settings: IStatisticsLineSettings) => {
 		if (!object.data) return;
+		const res = await GetStatisticsLineDataApi(
+			object.data,
+			_settings.intervalsCategoryOptionsKey, _settings.intervalsOptionsKey,
+			_settings.chanel, [moment(_settings.dateInterval[0]!), moment(_settings.dateInterval[1]!)])
+		if (res.status !== "ok" || !res.data) return;
 
+		let data = res.data.map(t => t * object.data!.ratio); // with ratio
+		setChartData([])
 	}
 
 	const UpdateSettings = async (_settings: IStatisticsLineSettings) => {
@@ -27,10 +39,17 @@ export default function StatisticsDataChart({objectId}: { objectId: string }) {
 		if (
 			_settings.dateInterval == settings.dateInterval &&
 			_settings.chanel == settings.chanel &&
+			_settings.intervalsCategoryOptionsKey && settings.intervalsCategoryOptionsKey &&
 			_settings.intervalsOptionsKey && settings.intervalsOptionsKey
 		) return
 		setSettings(_settings);
+		loadData(_settings);
 	}
+
+	const intervalsCategoryOptions = StatisticsLineChartObjectConfigsDict[object.data.type]
+		.intervalsOptions.map(t => ({value: t.key, label: t.label}))
+	const intervalsOptions = StatisticsLineChartObjectConfigsDict[object.data.type]
+		.partitionLabels[settings.intervalsCategoryOptionsKey].map(t => ({value: t, label: t}))
 
 	return (
 		<div className={"LastUpdateChart flex flex-col items-center w-full gap-7"}>
@@ -38,11 +57,11 @@ export default function StatisticsDataChart({objectId}: { objectId: string }) {
 			<StatisticsLineSettings
 				UpdateData={UpdateSettings}
 				defaultSettings={defaultSettings}
-				channelsCnt={LastUpdateChartObjectConfigsDict[object.data.type].channelsCnt}
-				intervalsOptions={LastUpdateChartObjectConfigsDict[object.data.type].intervalsOptions.map(t => {
-					return {value: t.key, label: t.label}
-				})}
+				channelsCnt={StatisticsLineChartObjectConfigsDict[object.data.type].channelsCnt}
+				intervalsCategoryOptions={intervalsCategoryOptions}
+				intervalsOptions={intervalsOptions}
 			/>
+			<StatisticsLine measurementUnit={object.data.measurementUnit} inputData={chartData}/>
 		</div>
 	)
 }

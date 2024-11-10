@@ -4,14 +4,14 @@ type ILastUpdateChartObjectConfig = {
 	channelsCnt: number,
 	defaultSettings: INowBarSettings,
 	intervalsOptions: readonly { intervalsCnt: number, key: string, label: string }[],
-	columnLabels?: { readonly [intervalsOptionsKey: string]: string[] }
+	columnLabels?: { readonly [intervalsCategoryOptionsKey: string]: string[] }
 }
 
 const fftSettings: ILastUpdateChartObjectConfig = {
 	channelsCnt: 1,
 	defaultSettings: {
 		chanel: 0,
-		intervalsOptionsKey: "16iv",
+		intervalsCategoryOptionsKey: "16iv",
 		autoupdate: {autoupdate: true, timeout: 60},
 		showIntervals: [0, 16],
 	},
@@ -67,7 +67,7 @@ const fft3chSettings: ILastUpdateChartObjectConfig = {
 	channelsCnt: 3,
 	defaultSettings: {
 		chanel: 0,
-		intervalsOptionsKey: "16iv",
+		intervalsCategoryOptionsKey: "16iv",
 		autoupdate: {autoupdate: true, timeout: 60},
 		showIntervals: [0, 16],
 	},
@@ -124,7 +124,7 @@ const Checker3chSettings: ILastUpdateChartObjectConfig = {
 	channelsCnt: 3,
 	defaultSettings: {
 		chanel: 0,
-		intervalsOptionsKey: "signalRms",
+		intervalsCategoryOptionsKey: "signalRms",
 		autoupdate: {autoupdate: true, timeout: 60},
 		showIntervals: undefined,
 	},
@@ -139,7 +139,7 @@ const CheckerSettings: ILastUpdateChartObjectConfig = {
 	channelsCnt: 1,
 	defaultSettings: {
 		chanel: 0,
-		intervalsOptionsKey: "signalRms",
+		intervalsCategoryOptionsKey: "signalRms",
 		autoupdate: {autoupdate: true, timeout: 60},
 		showIntervals: undefined,
 	},
@@ -154,7 +154,7 @@ const WaveletSettings: ILastUpdateChartObjectConfig = {
 	channelsCnt: 1,
 	defaultSettings: {
 		chanel: 0,
-		intervalsOptionsKey: "7iv",
+		intervalsCategoryOptionsKey: "7iv",
 		autoupdate: {autoupdate: true, timeout: 60},
 		showIntervals: undefined,
 	},
