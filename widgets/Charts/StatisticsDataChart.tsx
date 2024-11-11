@@ -1,7 +1,10 @@
 import {objectsStore} from "@/stores";
 import {Typography} from "@/shared/ui/typography";
 import React, {useState} from "react";
-import {getPartitionLabelsForStatisticsLine, StatisticsLineChartObjectConfigsDict} from "@/config/StatisticsDataSettings";
+import {
+	getPartitionLabelsForStatisticsLine,
+	StatisticsLineChartObjectConfigsDict
+} from "@/config/StatisticsDataSettings";
 import {IStatisticsLineSettings} from "@/types/ChartSettings/ChartSettings";
 import {IColumn} from "@/shared/ui/chart";
 import {GetStatisticsLineDataApi} from "@/shared/api/statisticLineChartData";
@@ -30,7 +33,7 @@ export default function StatisticsDataChart({objectId}: { objectId: string }) {
 		if (res.status !== "ok" || !res.data) return;
 
 		let data = res.data.map(t => ({...t, value: t.value * object.data!.ratio})); // with ratio
-		setChartData(data.map(d => ({name: "main", values: {main: d.value}})));
+		setChartData(data.map(d => ({name: d.date, values: {main: d.value}})));
 	}
 
 	const UpdateSettings = async (_settings: IStatisticsLineSettings) => {
@@ -51,7 +54,7 @@ export default function StatisticsDataChart({objectId}: { objectId: string }) {
 		.map(t => ({value: t.key, label: t.label}))
 
 	return (
-		<div className={"LastUpdateChart flex flex-col items-center w-full gap-7"}>
+		<div className={"StatisticsDataChart flex flex-col items-center w-full gap-7"}>
 			<Typography size={"h2"}>Статистические данные с датчика</Typography>
 			<StatisticsLineSettings
 				UpdateData={UpdateSettings}
@@ -60,7 +63,7 @@ export default function StatisticsDataChart({objectId}: { objectId: string }) {
 				intervalsCategoryOptions={intervalsCategoryOptions}
 				intervalsOptions={intervalsOptions}
 			/>
-			<StatisticsLine measurementUnit={object.data.measurementUnit} inputData={chartData}/>
+			{chartData && <StatisticsLine measurementUnit={object.data.measurementUnit} inputData={chartData}/>}
 		</div>
 	)
 }

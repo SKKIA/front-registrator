@@ -9,6 +9,12 @@ type DoubleSliderProps = {
 };
 
 const DoubleSlider: React.FC<DoubleSliderProps> = ({ min, max, step = 1, onChange }) => {
+
+	useEffect(() => {
+		setMinValue(min);
+		setMaxValue(max);
+	}, [min, max]);
+
 	const [minValue, setMinValue] = useState(min);
 	const [maxValue, setMaxValue] = useState(max);
 

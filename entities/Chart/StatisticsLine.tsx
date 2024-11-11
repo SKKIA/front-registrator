@@ -1,12 +1,12 @@
 import {IColumn, LineChart} from "@/shared/ui/chart";
 import {GlobalColorsConfig} from "@/config/colors";
-import {useState} from "react";
+import {useEffect, useState} from "react";
 import DoubleSlider from "@/shared/ui/input/DoubleSlider";
 import {ContentType} from "recharts/types/component/Tooltip";
 
 
 const ToThousand = (big_data: IColumn[]) => {
-	if (big_data.length <= 1000) return big_data
+	if (big_data.length <= 1000) return big_data;
 
 	const inOne = big_data.length / 1000;
 	let data: IColumn[] = [];
@@ -41,13 +41,24 @@ type IStatisticsLineProps = {
 }
 
 /** Используй имя main */
-export function StatisticsLine({inputData, measurementUnit}:IStatisticsLineProps) {
+export function StatisticsLine({inputData, measurementUnit}: IStatisticsLineProps) {
 	const [data, setData] = useState(ToThousand(inputData));
+	const [DoubleSliderMinMax, setDoubleSliderMinMax] = useState<[number, number]>([0, inputData.length - 1]);
+	const [DoubleSliderValue, setDoubleSliderValue] = useState<[number, number]>([0, inputData.length - 1]);
 
 	const onChangeRange = (s: number, e: number) => {
 		const newData = ToThousand(inputData.slice(s, e));
 		setData(newData);
 	}
+
+	useEffect(() => {
+		setDoubleSliderValue([0, inputData.length - 1]);
+		setDoubleSliderMinMax([0, inputData.length - 1]);
+	}, [inputData]);
+
+	useEffect(() => {
+		onChangeRange(DoubleSliderValue[0], DoubleSliderValue[1])
+	}, [DoubleSliderValue]);
 
 	const CustomTooltip: ContentType<string, number> = ({active, payload, label}) => {
 		if (active && payload && payload.length) {
@@ -63,11 +74,11 @@ export function StatisticsLine({inputData, measurementUnit}:IStatisticsLineProps
 	};
 
 	return (
-		<div style={{margin: "10px"}}>
+		<div style={{margin: "10px", width: "100%"}}>
 			<div style={{width: "100%", padding: "0 50px"}}>
 				<DoubleSlider
-					min={0} max={inputData.length - 1} step={1}
-					onChange={e => onChangeRange(e.minValue, e.maxValue)}/>
+					min={DoubleSliderMinMax[0]} max={DoubleSliderMinMax[1]} step={1}
+					onChange={e => setDoubleSliderValue([e.minValue, e.maxValue])}/>
 			</div>
 			<LineChart
 				needTooltip

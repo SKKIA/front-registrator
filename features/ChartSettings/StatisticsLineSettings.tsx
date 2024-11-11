@@ -29,8 +29,8 @@ export const StatisticsLineSettings = (
 		setLoadingData(true);
 		await UpdateData({
 			chanel: chanel,
-			intervalsOptionsKey: intervalsOptionsKey,
 			intervalsCategoryOptionsKey: intervalsCategoryOptionsKey,
+			intervalsOptionsKey: intervalsOptionsKey,
 			dateInterval: [moment(dateInterval[0]), moment(dateInterval[1])]
 		});
 		setLoadingData(false);
@@ -38,7 +38,7 @@ export const StatisticsLineSettings = (
 
 	useEffect(() => {
 		if (!loadingData) updateData();
-	}, [loadingData, chanel, intervalsCategoryOptionsKey, dateInterval]);
+	}, [loadingData, chanel, intervalsCategoryOptionsKey, intervalsOptionsKey, dateInterval]);
 
 	return (
 		<div className={"StatisticsLineSettings flex flex-col gap-2.5"}>
