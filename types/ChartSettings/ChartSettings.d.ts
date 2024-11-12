@@ -22,5 +22,5 @@ export type IStatisticsLineSettings = {
 	chanel: number;
 	intervalsCategoryOptionsKey: string;
 	intervalsOptionsKey: string;
-	dateInterval: [Moment, Moment];
+	getDateInterval: () => [Moment, Moment];
 }

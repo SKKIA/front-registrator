@@ -22,7 +22,7 @@ export const StatisticsLineSettings = (
 	const [intervalsCategoryOptionsKey, setIntervalsCategoryOptionsKey] = useState(defaultSettings.intervalsCategoryOptionsKey);
 	const [intervalsOptionsKey, setIntervalsOptionsKey] = useState(defaultSettings.intervalsOptionsKey);
 	const [dateInterval, setDateInterval] = useState<[Date | undefined, Date | undefined]>(
-		[defaultSettings.dateInterval[0].toDate(), defaultSettings.dateInterval[1].toDate()]
+		[defaultSettings.getDateInterval()[0].toDate(), defaultSettings.getDateInterval()[1].toDate()]
 	)
 
 	const updateData = async () => {
@@ -31,7 +31,7 @@ export const StatisticsLineSettings = (
 			chanel: chanel,
 			intervalsCategoryOptionsKey: intervalsCategoryOptionsKey,
 			intervalsOptionsKey: intervalsOptionsKey,
-			dateInterval: [moment(dateInterval[0]), moment(dateInterval[1])]
+			getDateInterval: ()=>[moment(dateInterval[0]), moment(dateInterval[1])]
 		});
 		setLoadingData(false);
 	}

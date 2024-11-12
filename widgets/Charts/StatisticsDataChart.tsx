@@ -26,10 +26,11 @@ export default function StatisticsDataChart({objectId}: { objectId: string }) {
 
 	const loadData = async (_settings: IStatisticsLineSettings) => {
 		if (!object.data) return;
+		const dateInterval = _settings.getDateInterval();
 		const res = await GetStatisticsLineDataApi(
 			object.data,
 			_settings.intervalsCategoryOptionsKey, _settings.intervalsOptionsKey,
-			_settings.chanel, [_settings.dateInterval[0], _settings.dateInterval[1]])
+			_settings.chanel, [dateInterval[0], dateInterval[1]])
 		if (res.status !== "ok" || !res.data) return;
 
 		let data = res.data.map(t => ({...t, value: t.value * object.data!.ratio})); // with ratio
@@ -39,7 +40,7 @@ export default function StatisticsDataChart({objectId}: { objectId: string }) {
 	const UpdateSettings = async (_settings: IStatisticsLineSettings) => {
 		_settings = Object.assign(_settings)
 		if (
-			_settings.dateInterval == settings.dateInterval &&
+			_settings.getDateInterval == settings.getDateInterval &&
 			_settings.chanel == settings.chanel &&
 			_settings.intervalsCategoryOptionsKey && settings.intervalsCategoryOptionsKey &&
 			_settings.intervalsOptionsKey && settings.intervalsOptionsKey

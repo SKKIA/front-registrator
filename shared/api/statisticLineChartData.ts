@@ -1,20 +1,24 @@
 import {getApi, IApiResponseMessage, IApiResponseStatus} from "@/shared/api/base";
 import {IObject} from "@/types/registrator/Object";
 import moment from "moment";
-import {StatisticsLineChartObjectConfigsDict} from "@/config/StatisticsDataSettings";
+import {
+	getIntervalsOptionsIndexForStatisticsLine,
+	StatisticsLineChartObjectConfigsDict
+} from "@/config/StatisticsDataSettings";
 
 type IGetStatisticsLineDataApi = {
-	(object: IObject, intervalsCategoryOptionsKey: string, intervalsOptionsKey: string, channel: number, dateInterval: [moment.Moment, moment.Moment]): Promise<{
-		status: IApiResponseStatus,
-		message?: IApiResponseMessage,
-		data?: { date: string, value: number }[],
-	}>
+	(object: IObject, intervalsCategoryOptionsKey: string, intervalsOptionsKey: string, channel: number, dateInterval: [moment.Moment, moment.Moment]):
+		Promise<{
+			status: IApiResponseStatus,
+			message?: IApiResponseMessage,
+			data?: { date: string, value: number }[],
+		}>
 };
 
 interface IGetStatisticsLineDataApiApiResponseWavelet {
 	'data-by-timestamp': {
 		[dateStamp: string]: {
-			SDCardState: string,
+			SDCardState: number,
 			DecompositionLevels: number,
 			SignalRms: number,
 			ApproximationRms: number,
@@ -23,22 +27,30 @@ interface IGetStatisticsLineDataApiApiResponseWavelet {
 	}
 }
 
-export const GetStatisticsLineDataApi: IGetStatisticsLineDataApi = async (
+export interface IGetStatisticsLineDataApiApiResponseFFT {
+	'data-by-timestamp': {
+		[dateStamp: string]: {
+			NumOfIntervals: number,
+			SDCardState: number,
+			Value: number,
+		}
+	}
+}
+
+export const GetStatisticsLineDataApiWavelet: IGetStatisticsLineDataApi = async (
 	object,
 	intervalsCategoryOptionsKey,
 	intervalsOptionsKey,
 	channel,
 	dateInterval
 ) => {
-
-	const intervalsOptionsIndex = StatisticsLineChartObjectConfigsDict["wavelet"].partitionLabels[intervalsCategoryOptionsKey]
-		.indexOf(StatisticsLineChartObjectConfigsDict["wavelet"].partitionLabels![intervalsCategoryOptionsKey]
-			.find(t => t.key == intervalsOptionsKey)!);
+	const intervalsOptionsIndex = getIntervalsOptionsIndexForStatisticsLine(
+		object.type, intervalsCategoryOptionsKey, intervalsOptionsKey);
 	const res = await getApi<IGetStatisticsLineDataApiApiResponseWavelet>(
 		"get_wavelet_data",
 		{
 			id: object.id,
-			target: StatisticsLineChartObjectConfigsDict["wavelet"].partitionLabels![intervalsCategoryOptionsKey][intervalsOptionsIndex].key,
+			target: StatisticsLineChartObjectConfigsDict[object.type].partitionLabels![intervalsCategoryOptionsKey][intervalsOptionsIndex].key,
 			from: dateInterval[0].toISOString(),
 			to: dateInterval[1].toISOString()
 		}
@@ -69,6 +81,76 @@ export const GetStatisticsLineDataApi: IGetStatisticsLineDataApi = async (
 		}
 		data.push({date: date, value: value})
 	}
-
 	return {status: "ok", message: "", data: data}
+}
+
+async function GetStatisticsLineDataApiFFT_mean(
+	object: IObject, dateInterval: [moment.Moment, moment.Moment]
+): Promise<{
+	status: IApiResponseStatus, message?: IApiResponseMessage, data?: { date: string, value: number }[],
+}> {
+	const res = await getApi<IGetStatisticsLineDataApiApiResponseFFT>(
+		"get_mean_data",
+		{
+			id: object.id,
+			from: dateInterval[0].toISOString(),
+			to: dateInterval[1].toISOString()
+		}
+	)
+	if (res.status !== 'ok' || res.data === undefined) {
+		return {status: res.status, message: res.message}
+	}
+	const data = [] as { date: string, value: number }[];
+	for (const date in res.data["data-by-timestamp"]) {
+		data.push({date: date, value: res.data["data-by-timestamp"][date].Value})
+	}
+	return {status: "ok", message: "", data: data}
+}
+
+export const GetStatisticsLineDataApiFFT: IGetStatisticsLineDataApi = async (
+	object,
+	intervalsCategoryOptionsKey,
+	intervalsOptionsKey,
+	channel,
+	dateInterval
+) => {
+	if (intervalsOptionsKey === "mean_value") {
+		return await GetStatisticsLineDataApiFFT_mean(object, dateInterval);
+	}
+	const num_intervals = parseInt(intervalsCategoryOptionsKey);
+	const interval = parseInt(intervalsOptionsKey) + num_intervals * channel
+	const res = await getApi<IGetStatisticsLineDataApiApiResponseFFT>(
+		'get_interval_data', {
+			id: object.id,
+			from: dateInterval[0].toISOString(),
+			to: dateInterval[1].toISOString(),
+			interval: interval.toString(),
+			num_intervals: num_intervals.toString(),
+		})
+	if (res.status !== 'ok' || res.data === undefined) {
+		return {status: res.status, message: res.message}
+	}
+	const data = [] as { date: string, value: number }[];
+	for (const date in res.data["data-by-timestamp"]) {
+		data.push({date: date, value: res.data["data-by-timestamp"][date].Value})
+	}
+	return {status: "ok", message: "", data: data}
+}
+
+export const GetStatisticsLineDataApi: IGetStatisticsLineDataApi = async (
+	object,
+	intervalsCategoryOptionsKey,
+	intervalsOptionsKey,
+	channel,
+	dateInterval
+) => {
+
+	if (object.type === 'wavelet') {
+		return GetStatisticsLineDataApiWavelet(object, intervalsCategoryOptionsKey, intervalsOptionsKey, channel, dateInterval);
+	}
+	if (object.type === 'fft' || object.type === 'FFT_Checker') {
+		return GetStatisticsLineDataApiFFT(object, intervalsCategoryOptionsKey, intervalsOptionsKey, channel, dateInterval);
+	}
+
+	return {status: "error", message: `no type=${object.type} in system`}
 }

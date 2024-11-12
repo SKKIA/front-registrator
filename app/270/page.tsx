@@ -14,7 +14,7 @@ const WaveletSettings: IStatisticsLineChartObjectConfig = {
 		chanel: 0,
 		intervalsCategoryOptionsKey: "7iv",
 		intervalsOptionsKey: "СКЗ Общего уровня",
-		dateInterval: [moment().subtract(1, 'day'), moment()],
+		getDateInterval: () => [moment().subtract(1, 'day'), moment()],
 	},
 	intervalsOptions: [
 		{intervalsCnt: 7, key: "7iv", label: "7 интервалов"}
