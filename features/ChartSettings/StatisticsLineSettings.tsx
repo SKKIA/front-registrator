@@ -41,9 +41,9 @@ export const StatisticsLineSettings = (
 	}, [loadingData, chanel, intervalsCategoryOptionsKey, intervalsOptionsKey, dateInterval]);
 
 	return (
-		<div className={"StatisticsLineSettings flex flex-col gap-2.5"}>
-			<div className={"StatisticsLineSettingsBasic w-full px-10 flex flex-row justify-between"}>
-				<div className="flex flex-row gap-2.5 ">
+		<div className={"StatisticsLineSettings flex flex-col flex-wrap gap-2.5 w-full"}>
+			<div className={"StatisticsLineSettingsBasic px-10 flex flex-row justify-between w-full"}>
+				<div className="flex flex-row flex-wrap gap-2.5 w-full">
 					{channelsCnt != 1 &&
               <ChannelsSelect onChange={setChanel} ChannelsCnt={channelsCnt} chanelDefault={chanel}/>
 					}
