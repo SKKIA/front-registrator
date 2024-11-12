@@ -84,6 +84,21 @@ export const GetStatisticsLineDataApiWavelet: IGetStatisticsLineDataApi = async 
 	return {status: "ok", message: "", data: data}
 }
 
+function getDataFromResFFT(
+	res: { status: IApiResponseStatus, message?: string, data?: IGetStatisticsLineDataApiApiResponseFFT }
+): {
+	status: IApiResponseStatus, message?: string, data?: { date: string, value: number }[],
+} {
+	if (res.status !== 'ok' || res.data === undefined) {
+		return {status: res.status, message: res.message}
+	}
+	const data = [] as { date: string, value: number }[];
+	for (const date in res.data["data-by-timestamp"]) {
+		data.push({date: date, value: res.data["data-by-timestamp"][date].Value})
+	}
+	return {status: "ok", message: "", data: data}
+}
+
 async function GetStatisticsLineDataApiFFT_mean(
 	object: IObject, dateInterval: [moment.Moment, moment.Moment]
 ): Promise<{
@@ -97,14 +112,7 @@ async function GetStatisticsLineDataApiFFT_mean(
 			to: dateInterval[1].toISOString()
 		}
 	)
-	if (res.status !== 'ok' || res.data === undefined) {
-		return {status: res.status, message: res.message}
-	}
-	const data = [] as { date: string, value: number }[];
-	for (const date in res.data["data-by-timestamp"]) {
-		data.push({date: date, value: res.data["data-by-timestamp"][date].Value})
-	}
-	return {status: "ok", message: "", data: data}
+	return getDataFromResFFT(res);
 }
 
 export const GetStatisticsLineDataApiFFT: IGetStatisticsLineDataApi = async (
@@ -117,8 +125,9 @@ export const GetStatisticsLineDataApiFFT: IGetStatisticsLineDataApi = async (
 	if (intervalsOptionsKey === "mean_value") {
 		return await GetStatisticsLineDataApiFFT_mean(object, dateInterval);
 	}
-	const num_intervals = parseInt(intervalsCategoryOptionsKey);
-	const interval = parseInt(intervalsOptionsKey) + num_intervals * channel
+	const num_intervals = StatisticsLineChartObjectConfigsDict[object.type].intervalsOptions
+		.find(t => t.key == intervalsCategoryOptionsKey)!.intervalsCnt;
+	const interval = parseInt(intervalsOptionsKey) + num_intervals * channel;
 	const res = await getApi<IGetStatisticsLineDataApiApiResponseFFT>(
 		'get_interval_data', {
 			id: object.id,
@@ -127,14 +136,7 @@ export const GetStatisticsLineDataApiFFT: IGetStatisticsLineDataApi = async (
 			interval: interval.toString(),
 			num_intervals: num_intervals.toString(),
 		})
-	if (res.status !== 'ok' || res.data === undefined) {
-		return {status: res.status, message: res.message}
-	}
-	const data = [] as { date: string, value: number }[];
-	for (const date in res.data["data-by-timestamp"]) {
-		data.push({date: date, value: res.data["data-by-timestamp"][date].Value})
-	}
-	return {status: "ok", message: "", data: data}
+	return getDataFromResFFT(res);
 }
 
 export const GetStatisticsLineDataApi: IGetStatisticsLineDataApi = async (
@@ -148,7 +150,7 @@ export const GetStatisticsLineDataApi: IGetStatisticsLineDataApi = async (
 	if (object.type === 'wavelet') {
 		return GetStatisticsLineDataApiWavelet(object, intervalsCategoryOptionsKey, intervalsOptionsKey, channel, dateInterval);
 	}
-	if (object.type === 'fft' || object.type === 'FFT_Checker') {
+	if (object.type === 'fft' || object.type === 'FFT_Checker'|| object.type === 'fft-3ch' || object.type === 'Checker-3ch') {
 		return GetStatisticsLineDataApiFFT(object, intervalsCategoryOptionsKey, intervalsOptionsKey, channel, dateInterval);
 	}
 

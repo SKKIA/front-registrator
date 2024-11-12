@@ -119,7 +119,6 @@ const fft3chSettings: ILastUpdateChartObjectConfig = {
 	}
 }
 
-
 const Checker3chSettings: ILastUpdateChartObjectConfig = {
 	channelsCnt: 3,
 	defaultSettings: {
