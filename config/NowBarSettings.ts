@@ -128,9 +128,9 @@ const Checker3chSettings: ILastUpdateChartObjectConfig = {
 		showIntervals: undefined,
 	},
 	intervalsOptions: [
-		{intervalsCnt: 1, key: "signalRms", label: "среднеквадратичное значение сигнала"},
-		{intervalsCnt: 40, key: "intervalRms", label: "среднеквадратичное значение интервала"},
-		{intervalsCnt: 41, key: "intervalQuantile", label: "квантиль интервала"},
+		{intervalsCnt: 1, key: "signalRms", label: "signalRms"},
+		{intervalsCnt: 40, key: "intervalRms", label: "intervalRms"},
+		{intervalsCnt: 41, key: "intervalQuantile", label: "intervalQuantile"},
 	]
 }
 
@@ -143,9 +143,9 @@ const CheckerSettings: ILastUpdateChartObjectConfig = {
 		showIntervals: undefined,
 	},
 	intervalsOptions: [
-		{intervalsCnt: 1, key: "signalRms", label: "среднеквадратичное значение сигнала"},
-		{intervalsCnt: 40, key: "intervalRms", label: "среднеквадратичное значение интервала"},
-		{intervalsCnt: 41, key: "intervalQuantile", label: "квантиль интервала"},
+		{intervalsCnt: 1, key: "signalRms", label: "signalRms"},
+		{intervalsCnt: 40, key: "intervalRms", label: "intervalRms"},
+		{intervalsCnt: 41, key: "intervalQuantile", label: "intervalQuantile"},
 	]
 }
 
