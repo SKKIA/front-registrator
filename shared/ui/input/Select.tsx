@@ -77,7 +77,7 @@ const SelectInput = ({
 			{selectIsOpen && (
 				<div className="absolute mt-0.5 w-full">
 					<div
-						className="w-full border border-solid border-gray-300 py-0.5 absolute z-10 bg-gray-50 rounded-lg shadow-lg">
+						className="w-full max-h-[300px] overflow-auto border border-solid border-gray-300 py-0.5 absolute z-10 bg-gray-50 rounded-lg shadow-lg">
 						{options.map((option: ISelectOption) => (
 							<div
 								key={option.value}
