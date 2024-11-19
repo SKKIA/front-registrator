@@ -1,19 +1,36 @@
-import {INowBarSettings} from "@/types/ChartSettings/ChartSettings";
+import {IAutoupdate, INowBarSettings} from "@/types/ChartSettings/ChartSettings";
+
+type INowBarSettingsDto = {
+	chanel: number;
+	intervalsCategoryOptionsKey: string;
+	autoupdate: IAutoupdate;
+	showIntervals?: [number, number] | "full";
+}
+
+type ILastUpdateChartObjectConfigDto = {
+	channelsCnt: number,
+	defaultSettings: INowBarSettingsDto,
+	intervalsOptions: readonly { intervalsCnt: number, key: string, label: string }[],
+	columnLabels?: { readonly [intervalsCategoryOptionsKey: string]: string[] }
+}
 
 type ILastUpdateChartObjectConfig = {
 	channelsCnt: number,
 	defaultSettings: INowBarSettings,
 	intervalsOptions: readonly { intervalsCnt: number, key: string, label: string }[],
 	columnLabels?: { readonly [intervalsCategoryOptionsKey: string]: string[] }
+	IntervalsCategoryOptionsKeyToShowIntervals: {
+		readonly [intervalsCategoryOptionsKey: string]: [number, number] | undefined
+	}
 }
 
-const fftSettings: ILastUpdateChartObjectConfig = {
+const fftSettings: ILastUpdateChartObjectConfigDto = {
 	channelsCnt: 1,
 	defaultSettings: {
 		chanel: 0,
 		intervalsCategoryOptionsKey: "16iv",
 		autoupdate: {autoupdate: true, timeout: 60},
-		showIntervals: [0, 16],
+		showIntervals: "full",
 	},
 	intervalsOptions: [
 		{intervalsCnt: 16, key: "16iv", label: "16 интервалов"},
@@ -63,13 +80,13 @@ const fftSettings: ILastUpdateChartObjectConfig = {
 	}
 }
 
-const fft3chSettings: ILastUpdateChartObjectConfig = {
+const fft3chSettings: ILastUpdateChartObjectConfigDto = {
 	channelsCnt: 3,
 	defaultSettings: {
 		chanel: 0,
 		intervalsCategoryOptionsKey: "16iv",
 		autoupdate: {autoupdate: true, timeout: 60},
-		showIntervals: [0, 16],
+		showIntervals: "full",
 	},
 	intervalsOptions: [
 		{intervalsCnt: 16, key: "16iv", label: "16 интервалов"},
@@ -119,7 +136,7 @@ const fft3chSettings: ILastUpdateChartObjectConfig = {
 	}
 }
 
-const Checker3chSettings: ILastUpdateChartObjectConfig = {
+const Checker3chSettings: ILastUpdateChartObjectConfigDto = {
 	channelsCnt: 3,
 	defaultSettings: {
 		chanel: 0,
@@ -134,7 +151,7 @@ const Checker3chSettings: ILastUpdateChartObjectConfig = {
 	]
 }
 
-const CheckerSettings: ILastUpdateChartObjectConfig = {
+const CheckerSettings: ILastUpdateChartObjectConfigDto = {
 	channelsCnt: 1,
 	defaultSettings: {
 		chanel: 0,
@@ -149,7 +166,7 @@ const CheckerSettings: ILastUpdateChartObjectConfig = {
 	]
 }
 
-const WaveletSettings: ILastUpdateChartObjectConfig = {
+const WaveletSettings: ILastUpdateChartObjectConfigDto = {
 	channelsCnt: 1,
 	defaultSettings: {
 		chanel: 0,
@@ -175,10 +192,29 @@ const WaveletSettings: ILastUpdateChartObjectConfig = {
 	}
 }
 
+export const convertNowBarSettingsDto = (dto: ILastUpdateChartObjectConfigDto): ILastUpdateChartObjectConfig => {
+	const showIntervals = dto.defaultSettings.showIntervals;
+	const IntervalsCategoryOptionsKeyToShowIntervals = {} as { [key: string]: [number, number] | undefined }
+	for (let index = 0; index < dto.intervalsOptions.length; index++) {
+		const elem = dto.intervalsOptions[index];
+		console.log(elem)
+		IntervalsCategoryOptionsKeyToShowIntervals[elem.key] = showIntervals == "full" ? [0, elem.intervalsCnt] : showIntervals;
+	}
+	return {
+		...dto,
+		defaultSettings: {
+			...dto.defaultSettings,
+			showIntervals: IntervalsCategoryOptionsKeyToShowIntervals[dto.defaultSettings.intervalsCategoryOptionsKey]
+		},
+		IntervalsCategoryOptionsKeyToShowIntervals: IntervalsCategoryOptionsKeyToShowIntervals
+	};
+}
+
 export const LastUpdateChartObjectConfigsDict = {
-	"fft": fftSettings,
-	"fft-3ch": fft3chSettings,
-	"FFT_Checker": CheckerSettings,
-	"Checker-3ch": Checker3chSettings,
-	"wavelet": WaveletSettings
+	"fft": convertNowBarSettingsDto(fftSettings),
+	"fft-3ch": convertNowBarSettingsDto(fft3chSettings),
+	"FFT_Checker": convertNowBarSettingsDto(CheckerSettings),
+	"Checker-3ch": convertNowBarSettingsDto(Checker3chSettings),
+	"wavelet": convertNowBarSettingsDto(WaveletSettings)
 } as { [key: string]: ILastUpdateChartObjectConfig };
+

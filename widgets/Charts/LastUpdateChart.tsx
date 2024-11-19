@@ -88,6 +88,7 @@ export default function LastUpdateChart({objectId}: { objectId: string }) {
 				intervalsCategoryOptions={LastUpdateChartObjectConfigsDict[object.data.type].intervalsOptions.map(t => {
 					return {value: t.key, label: t.label}
 				})}
+				intervalsCategoryOptionsKeyToShowIntervals={LastUpdateChartObjectConfigsDict[object.data.type].IntervalsCategoryOptionsKeyToShowIntervals}
 			/>
 			{errorMessage && <ErrorMessage text={errorMessage}/>}
 			<NowBar

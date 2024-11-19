@@ -789,7 +789,7 @@ const Checker3chSettingsDTO: IStatisticsLineChartObjectConfigDTO = {
 	}
 }
 
-function convertWaveletSettingsDTO(dto: IStatisticsLineChartObjectConfigDTO): IStatisticsLineChartObjectConfig {
+function convertSettingsDTO(dto: IStatisticsLineChartObjectConfigDTO): IStatisticsLineChartObjectConfig {
 	return {
 		...dto,
 		defaultSettings: {
@@ -799,11 +799,11 @@ function convertWaveletSettingsDTO(dto: IStatisticsLineChartObjectConfigDTO): IS
 	};
 }
 
-const WaveletSettings = convertWaveletSettingsDTO(WaveletSettingsDTO);
-const fftSettings = convertWaveletSettingsDTO(fftSettingsDTO);
-const fft3chSettings = convertWaveletSettingsDTO(fft3chSettingsDTO);
-const CheckerSettings = convertWaveletSettingsDTO(CheckerSettingsDTO);
-const Checker3chSettings = convertWaveletSettingsDTO(Checker3chSettingsDTO);
+const WaveletSettings = convertSettingsDTO(WaveletSettingsDTO);
+const fftSettings = convertSettingsDTO(fftSettingsDTO);
+const fft3chSettings = convertSettingsDTO(fft3chSettingsDTO);
+const CheckerSettings = convertSettingsDTO(CheckerSettingsDTO);
+const Checker3chSettings = convertSettingsDTO(Checker3chSettingsDTO);
 
 export const StatisticsLineChartObjectConfigsDict = {
 	"wavelet": WaveletSettings,

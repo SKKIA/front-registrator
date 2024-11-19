@@ -4,13 +4,21 @@ import {Autoupdate, ChannelsSelect, IntervalsCategorySelect, ShowIntervals} from
 import {IAutoupdate, INowBarSettings} from "@/types/ChartSettings/ChartSettings";
 import {ISelectOption} from "@/shared/ui/input";
 
+export const NowBarSettings = (
+	{
+		UpdateData,
+		channelsCnt,
+		defaultSettings,
+		intervalsCategoryOptions,
+		intervalsCategoryOptionsKeyToShowIntervals
+	}: {
+		defaultSettings: INowBarSettings;
+		UpdateData: (settings: INowBarSettings) => Promise<void>,
+		channelsCnt: number,
+		intervalsCategoryOptions: ISelectOption[],
+		intervalsCategoryOptionsKeyToShowIntervals: { [key: string]: [number, number] | undefined }
+	}) => {
 
-export const NowBarSettings = ({UpdateData, channelsCnt, defaultSettings, intervalsCategoryOptions}: {
-	defaultSettings: INowBarSettings;
-	UpdateData: (settings: INowBarSettings) => Promise<void>,
-	channelsCnt: number,
-	intervalsCategoryOptions: ISelectOption[]
-}) => {
 
 	const [loadingData, setLoadingData] = useState(false);
 	const [isShowAdvancedSettings, setIsShowAdvancedSettings] = useState(false);
@@ -18,6 +26,8 @@ export const NowBarSettings = ({UpdateData, channelsCnt, defaultSettings, interv
 	const [intervalsOptionsKey, setIntervalsOptionsKey] = useState(defaultSettings.intervalsCategoryOptionsKey);
 	const [showIntervals, setShowIntervals] = useState(defaultSettings.showIntervals);
 	const [autoupdate, setAutoupdate] = useState(defaultSettings.autoupdate);
+	const [advancedSettingsShowIntervals, setAdvancedSettingsShowIntervals] =
+		useState(intervalsCategoryOptionsKeyToShowIntervals[intervalsOptionsKey]);
 
 	useEffect(() => {
 		setChanel(defaultSettings.chanel);
@@ -27,7 +37,8 @@ export const NowBarSettings = ({UpdateData, channelsCnt, defaultSettings, interv
 	}, [defaultSettings])
 
 	useEffect(() => {
-		updateData()
+		updateData();
+		setAdvancedSettingsShowIntervals(intervalsCategoryOptionsKeyToShowIntervals[intervalsOptionsKey]);
 	}, [chanel, intervalsOptionsKey, showIntervals, autoupdate]);
 
 	const updateData = async () => {
@@ -48,7 +59,8 @@ export const NowBarSettings = ({UpdateData, channelsCnt, defaultSettings, interv
 					{channelsCnt != 1 &&
               <ChannelsSelect onChange={setChanel} ChannelsCnt={channelsCnt} chanelDefault={chanel}/>
 					}
-					<IntervalsCategorySelect intervalsCategoryOptions={intervalsCategoryOptions} onChange={setIntervalsOptionsKey}/>
+					<IntervalsCategorySelect intervalsCategoryOptions={intervalsCategoryOptions}
+																	 onChange={setIntervalsOptionsKey}/>
 				</div>
 				<div className="flex flex-row gap-2.5 ">
 					<div className={`size-[30px] ${loadingData && "animate-spin"} relative`} onClick={updateData}>
@@ -66,26 +78,43 @@ export const NowBarSettings = ({UpdateData, channelsCnt, defaultSettings, interv
 				</div>
 			</div>
 			{isShowAdvancedSettings && <AdvancedSettings
-          showIntervals={showIntervals}
+          showIntervals={advancedSettingsShowIntervals}
           setShowIntervals={setShowIntervals}
           autoupdate={autoupdate}
-          setAutoupdate={setAutoupdate}/>
+          setAutoupdate={setAutoupdate}
+      />
 			}
 		</div>
 	)
 }
 
-const AdvancedSettings = ({showIntervals, setShowIntervals, autoupdate, setAutoupdate}: {
-	showIntervals?: [number, number];
-	setShowIntervals: React.Dispatch<React.SetStateAction<[number, number] | undefined>>;
-	autoupdate: IAutoupdate;
-	setAutoupdate: React.Dispatch<React.SetStateAction<IAutoupdate>>
-}) => {
+const AdvancedSettings = (
+	{
+		showIntervals,
+		setShowIntervals,
+		autoupdate,
+		setAutoupdate,
+	}: {
+		showIntervals?: [number, number];
+		setShowIntervals: React.Dispatch<React.SetStateAction<[number, number] | undefined>>;
+		autoupdate: IAutoupdate;
+		setAutoupdate: React.Dispatch<React.SetStateAction<IAutoupdate>>;
+	}) => {
+
+	const [showIntervalsSelf, setShowIntervalsSelf] = useState(showIntervals);
+
+	useEffect(() => {
+		setShowIntervalsSelf(showIntervals);
+	}, [showIntervals]);
+	useEffect(() => {
+		setShowIntervals(showIntervalsSelf);
+	}, [showIntervalsSelf]);
+
 	return <>
-		{showIntervals &&
+		{showIntervalsSelf &&
         <ShowIntervals
-            onChange={(from, to) => setShowIntervals([from, to])}
-            init={{form: showIntervals[0], to: showIntervals[1]}}
+            onChange={(from, to) => setShowIntervalsSelf([from, to])}
+            init={{form: showIntervalsSelf[0], to: showIntervalsSelf[1]}}
         />
 		}
 		<Autoupdate autoupdate={autoupdate} setAutoupdate={setAutoupdate}/>
