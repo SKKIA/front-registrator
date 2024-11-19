@@ -34,6 +34,7 @@ export default function Home() {
 				intervalsCategoryOptions={JSON.parse(JSON.stringify(LastUpdateChartObjectConfigsDict[type].intervalsOptions.map(t => {
 					return {value: t.key, label: t.label}
 				})))}
+				intervalsCategoryOptionsKeyToShowIntervals={LastUpdateChartObjectConfigsDict[type].IntervalsCategoryOptionsKeyToShowIntervals}
 			/>
 		</main>
 	)
