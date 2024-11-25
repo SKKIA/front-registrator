@@ -77,24 +77,26 @@ export const NowBarSettings = (
 					</div>
 				</div>
 			</div>
-			{isShowAdvancedSettings && <AdvancedSettings
-          showIntervals={advancedSettingsShowIntervals}
-          setShowIntervals={setShowIntervals}
-          autoupdate={autoupdate}
-          setAutoupdate={setAutoupdate}
-      />
-			}
+			<AdvancedSettings
+				show={isShowAdvancedSettings}
+				showIntervals={advancedSettingsShowIntervals}
+				setShowIntervals={setShowIntervals}
+				autoupdate={autoupdate}
+				setAutoupdate={setAutoupdate}
+			/>
 		</div>
 	)
 }
 
 const AdvancedSettings = (
 	{
+		show,
 		showIntervals,
 		setShowIntervals,
 		autoupdate,
 		setAutoupdate,
 	}: {
+		show: boolean;
 		showIntervals?: [number, number];
 		setShowIntervals: React.Dispatch<React.SetStateAction<[number, number] | undefined>>;
 		autoupdate: IAutoupdate;
@@ -109,6 +111,9 @@ const AdvancedSettings = (
 	useEffect(() => {
 		setShowIntervals(showIntervalsSelf);
 	}, [showIntervalsSelf]);
+
+	if (!show) return <></>
+
 
 	return <>
 		{showIntervalsSelf &&
