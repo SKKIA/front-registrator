@@ -60,6 +60,7 @@ export function StatisticsLine({inputData, measurementUnit}: IStatisticsLineProp
 		onChangeRange(DoubleSliderValue[0], DoubleSliderValue[1])
 	}, [DoubleSliderValue]);
 
+
 	const CustomTooltip: ContentType<string, number> = ({active, payload, label}) => {
 		if (active && payload && payload.length) {
 			return (
@@ -86,7 +87,7 @@ export function StatisticsLine({inputData, measurementUnit}: IStatisticsLineProp
 				data={data}
 				size={{width: '100%', height: 500}}
 				items={[{key: "main", color: GlobalColorsConfig["chat:main"], type: "linear"}]}
-				animation={false}
+				animation={true}
 			/>
 		</div>
 	);
