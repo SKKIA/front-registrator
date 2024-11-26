@@ -81,7 +81,11 @@ export default function Page() {
 						<Typography size="h1">Данные</Typography>
 					</div>
 					<div className="mt-14 max-w-[550px]">
-						<ObjectSelectWithStatisticsLink objects={objectIds} onSelect={() => void 0}/>
+						<ObjectSelectWithStatisticsLink
+							objects={objectIds}
+							onSelect={() => void 0}
+							defaultObjectId={objectId}
+						/>
 					</div>
 					{objectState &&
               <ObjectStateForm state={objectState} ObjectStateFormSubmit={updateState}/>

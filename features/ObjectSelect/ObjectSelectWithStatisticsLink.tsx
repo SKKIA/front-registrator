@@ -8,22 +8,24 @@ import {StatisticsLinkButton} from "@/features/ObjectSelect/StatisticsLinkButton
  *
  * @param objects - An array of strings representing the IDs of registrator objects. Must contain at least one object.
  * @param onSelect - Callback function triggered when an object is selected from the dropdown. The selected object's ID is passed as a string.
- * @constructor
+ * @param [defaultObjectId] - Optional ID of the object to be pre-selected.
+ *
  * @throws {Error} If the objects array is empty.
  */
-export function ObjectSelectWithStatisticsLink({objects, onSelect}: IObjectSelectProps) {
+export function ObjectSelectWithStatisticsLink({objects, onSelect, defaultObjectId}: IObjectSelectProps) {
 
-	if (objects.length === 0)
-		throw new Error("ObjectSelectWithStatisticsLink requires more than zero objects")
+
+	if (objects.length === 0) throw new Error("ObjectSelectWithStatisticsLink requires more than zero objects");
 
 	const [selectedObject, setSelectedObject] = useState(objects[0])
 	return (
-		<div className={"xl:w-[600px] flex flex-wrap flex-col sm:flex-row justify-items-start sm:justify-items-center items-center"}>
-			<ObjectSelect objects={objects} onSelect={o => {
+		<div
+			className={"xl:w-[600px] flex flex-wrap flex-col sm:flex-row justify-items-start sm:justify-items-center items-center"}>
+			<ObjectSelect defaultObjectId={defaultObjectId} objects={objects} onSelect={o => {
 				setSelectedObject(o);
 				onSelect(o);
 			}}/>
-			<StatisticsLinkButton  object={selectedObject}/>
+			<StatisticsLinkButton object={selectedObject}/>
 		</div>
 	);
 }
