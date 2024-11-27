@@ -13,6 +13,8 @@ import ErrorMessage from "@/shared/message/error";
 import {StatisticsLine} from "@/entities/Chart/StatisticsLine";
 import useInterval from "@/shared/useHook/useInterval";
 import SimpleLoader from "@/shared/ui/loader/Simple";
+import moment from "moment/moment";
+import 'moment-timezone';
 
 export default function StatisticsDataChart({objectId}: { objectId: string }) {
 
@@ -28,21 +30,22 @@ export default function StatisticsDataChart({objectId}: { objectId: string }) {
 	const [chartData, setChartData] = useState<IColumn[]>([]);
 	const [isLoading, setIsLoading] = useState(false);
 	const [loadingErrorMessage, setLoadingErrorMessage] = useState<string>();
-	useInterval(() => {
-		if (isLoading) {
-			if (chartData.length % 20 == 0) {
-				setChartData(chartData.slice(0, 10).concat([{
-					name: chartData.length.toString(),
-					values: {main: (chartData.at(-1) ? chartData.at(-1)!.values["main"] : 1) + Math.random() - 0.5}
-				}]))
-				return;
-			}
-			setChartData(chartData.concat([{
+
+	const addOneRandomPointToChartIfLoading = () => {
+		if (!isLoading) return;
+		if (chartData.length % 20 == 0) {
+			setChartData(chartData.slice(0, 10).concat([{
 				name: chartData.length.toString(),
 				values: {main: (chartData.at(-1) ? chartData.at(-1)!.values["main"] : 1) + Math.random() - 0.5}
 			}]))
+			return;
 		}
-	}, 1000)
+		setChartData(chartData.concat([{
+			name: chartData.length.toString(),
+			values: {main: (chartData.at(-1) ? chartData.at(-1)!.values["main"] : 1) + Math.random() - 0.5}
+		}]))
+	}
+	useInterval(addOneRandomPointToChartIfLoading, 1000);
 
 	const loadData = async (_settings: IStatisticsLineSettings) => {
 		if (!object.data) return;
@@ -60,7 +63,11 @@ export default function StatisticsDataChart({objectId}: { objectId: string }) {
 		}
 		setLoadingErrorMessage(undefined);
 
-		let data = res.data.map(t => ({...t, value: t.value * object.data!.ratio})); // with ratio
+		const tz = moment.tz.guess();
+		let data = res.data.map(t => ({
+			date: moment(t.date).tz(tz).format('DD.MM.YYYY HH:mm:ss'),
+			value: t.value * object.data!.ratio,
+		})); // with ratio and timezone
 		setIsLoading(false);
 		setChartData(data.map(d => ({name: d.date, values: {main: d.value}})));
 	}
