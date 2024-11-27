@@ -63,10 +63,12 @@ export function StatisticsLine({inputData, measurementUnit}: IStatisticsLineProp
 
 	const CustomTooltip: ContentType<string, number> = ({active, payload, label}) => {
 		if (active && payload && payload.length) {
+			const nextItem = data.at(data.findIndex(t => t.name == payload[0].payload.name) + 1);
+			const nextDate = nextItem ? nextItem.name : payload[0].payload.name;
 			return (
 				<div className="custom-tooltip w-max h-max bg-gray-50 border border-main p-3">
-					<p className="text-main">{`${payload[0].payload.name} - ${payload[0].payload.name}`}</p>
-					{/*todo add delta time*/}
+					<p
+						className="text-main">{`${payload[0].payload.name} - ${nextDate}`}</p>
 					<p className="font-light">{`${payload[0].value} ${measurementUnit}`}</p>
 				</div>
 			);
