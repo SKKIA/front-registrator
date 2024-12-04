@@ -3,6 +3,7 @@ import {BarChart, IColumn, IColumnsConfig} from "@/shared/ui/chart";
 import {GlobalColorsConfig} from "@/config/colors";
 import React, {useEffect, useState} from "react";
 import {Props} from "recharts/types/component/Label";
+import {ContentType} from "recharts/types/component/Tooltip";
 
 const barLabel = (props: Props) => {
 	const value = props.value as number;
@@ -37,8 +38,7 @@ function useData(data: number[], columnLabels?: string[]): [IColumn[], IColumnsC
 			bar["data"] = data[i];
 			if (columnLabels) {
 				_data.push({name: columnLabels[i], values: bar})
-			}
-			else{
+			} else {
 				_data.push({name: `${i + 1} интервал`, values: bar})
 			}
 		}
@@ -54,12 +54,21 @@ export function NowBar({data, measurementUnit, columnLabels}: INowBarProps) {
 
 	const [dataColumn, config] = useData(data, columnLabels);
 
+	const CustomTooltip: ContentType<string, number> = ({active, payload, label}) => {
+		if (active && payload && payload.length && payload[0].value) {
+			return (
+				<div className="custom-tooltip w-max h-max bg-gray-50 border border-main p-3">
+					<p className="text-main">{payload[0].payload.name}</p>
+					<p className="font-light">{`${parseInt(payload[0].value).toFixed(4)} ${measurementUnit}`}</p>
+				</div>
+			);
+		}
+		return null;
+	};
+
 	return (
 		<BarChart data={dataColumn} config={config} size={{width: '100%', height: 450}}
-							customTooltip={{
-								formatter: (label: number) => `${label.toFixed(4)} ${measurementUnit}`,
-								labelFormatter: () => ""
-							}}
+							customTooltip={CustomTooltip}
 							bar_label={barLabel}
 		/>
 	);

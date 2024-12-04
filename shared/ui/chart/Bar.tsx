@@ -2,10 +2,11 @@
 import {Bar, BarChart as LibBarChart, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis} from 'recharts';
 import React from "react";
 import {IColumn, IColumnsConfig} from "@/shared/ui/chart/types";
-import {TooltipProps} from "recharts/types/component/Tooltip";
+import {ContentType} from "recharts/types/component/Tooltip";
 import {ImplicitLabelType} from "recharts/types/component/Label";
+import {NameType, ValueType} from "recharts/types/component/DefaultTooltipContent";
 
-export type IBarChartProps = {
+export type IBarChartProps<TValue extends ValueType, TName extends NameType> = {
 	data: IColumn[];
 	config: IColumnsConfig[];
 	containerClass?: string;
@@ -15,7 +16,7 @@ export type IBarChartProps = {
 	}
 	margin?: {}
 	LegendEnabled?: boolean;
-	customTooltip?: TooltipProps<any, any>;
+	customTooltip?: ContentType<TValue, TName>
 	bar_label?: ImplicitLabelType
 }
 
@@ -31,7 +32,7 @@ export function BarChart(
 		LegendEnabled,
 		customTooltip,
 		bar_label
-	}: IBarChartProps
+	}: IBarChartProps<string, number>
 ) {
 	return (
 		<ResponsiveContainer width={size?.width} height={size?.height}>
