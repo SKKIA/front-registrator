@@ -1,78 +1,110 @@
 'use client'
-import {
-	Brush,
-	CartesianGrid,
-	Line,
-	LineChart as LibLineChart,
-	ResponsiveContainer,
-	Tooltip,
-	XAxis,
-	YAxis,
-} from 'recharts';
-import React, {ReactElement} from "react";
-import {IColumn} from "@/shared/ui/chart/types";
-import {CurveType} from "recharts/types/shape/Curve";
-import {ContentType} from "recharts/types/component/Tooltip";
-import {NameType, ValueType} from "recharts/types/component/DefaultTooltipContent";
+import React, {useLayoutEffect, useRef} from "react";
+import * as am5 from "@amcharts/amcharts5";
+import * as am5xy from "@amcharts/amcharts5/xy";
+import am5themes_Animated from "@amcharts/amcharts5/themes/Animated";
+import {ILineDataItem} from "@/shared/ui/chart/types";
+import {GlobalColorsConfig} from "@/config/colors";
 
-type LineItem = {
-	key: string, color?: string,
-	dot?: Boolean | Object | ReactElement | Function
-	type?: CurveType
-}
-export type ILineChartProps<TValue extends ValueType, TName extends NameType> = {
-	data: IColumn[];
-	items: LineItem[];
-	containerClass?: string;
+
+export type ILineChartProps = {
+	data: ILineDataItem[];
 	size?: {
 		width?: string | number;
 		height?: string | number;
-	}
-	margin?: {}
-	brushColor?: string
-	animation?: boolean
-	needBrush?: boolean;
-	needTooltip?: boolean;
-	customTooltip?: ContentType<TValue, TName>
-}
+	};
+	animation?: boolean;
+	measurementUnit?: string;
+};
 
 export function LineChart(
 	{
-		data, items, size,
-		margin = {
-			top: 20,
-			right: 30,
-			left: 20,
-			bottom: 5,
-		},
-		brushColor,
+		data,
+		size,
 		animation = true,
-		needBrush = false,
-		needTooltip = false,
-		customTooltip
-	}: ILineChartProps<string, number>
+		measurementUnit
+	}: ILineChartProps
 ) {
-	return (
-		<ResponsiveContainer width={size?.width} height={size?.height}>
-			<LibLineChart
-				data={data}
-				syncId="anyId"
-				margin={margin}
-			>
-				{items.map((item) => {
-					return <Line name={item.key} key={item.key} type={item.type ? item.type : "monotone"}
-											 dataKey={`values.${item.key}`}
-											 stroke={item.color ? item.color : "#000"}
-											 dot={item.dot ? item.dot : false}
-											 isAnimationActive={animation}
-					/>
-				})}
-				{needTooltip && (customTooltip?<Tooltip content={customTooltip}/>:<Tooltip />)}
-				<XAxis dataKey="name"/>
-				<CartesianGrid strokeDasharray="3 3"/>
-				{needBrush && <Brush dataKey='name' stroke={brushColor} height={30}/>}
-				<YAxis/>
-			</LibLineChart>
-		</ResponsiveContainer>
-	);
+	const chartRef = useRef<HTMLDivElement>(null);
+
+	useLayoutEffect(() => {
+		const root = am5.Root.new(chartRef.current!);
+
+		root.setThemes([am5themes_Animated.new(root)]);
+		root.dateFormatter.set("dateFormat", "yyyy-MM-dd HH:mm:ss");
+
+		const chart = root.container.children.push(
+			am5xy.XYChart.new(root, {
+				panX: false,
+				panY: false,
+				wheelX: 'panX',
+				wheelY: 'zoomX',
+				layout: root.verticalLayout,
+			})
+		);
+
+		const xAxis = chart.xAxes.push(
+			am5xy.DateAxis.new(root, {
+				min: data.at(0) ? data.at(0)!.utsDate : 0,
+				max: data.at(-1) ? data.at(-1)!.utsDate : 0,
+				baseInterval: {
+					timeUnit: 'minute',
+					count: 1,
+				},
+				renderer: am5xy.AxisRendererX.new(root, {}),
+				tooltip: am5.Tooltip.new(root, {}),
+			})
+		);
+
+		const yAxis = chart.yAxes.push(
+			am5xy.ValueAxis.new(root, {
+				renderer: am5xy.AxisRendererY.new(root, {}),
+			})
+		);
+
+		const cursor = chart.set(
+			'cursor',
+			am5xy.XYCursor.new(root, {
+				behavior: 'none',
+			})
+		);
+		cursor.lineY.set('visible', false);
+
+		// Add scrollbar
+		// https://www.amcharts.com/docs/v5/charts/xy-chart/scrollbars/
+		chart.set(
+			'scrollbarX',
+			am5.Scrollbar.new(root, {
+				orientation: 'horizontal',
+			})
+		)
+
+
+		const series = chart.series.push(
+			am5xy.LineSeries.new(root, {
+				name: "main",
+				xAxis: xAxis,
+				yAxis: yAxis,
+				valueXField: "utsDate",
+				valueYField: `value`,
+				stroke: am5.color(GlobalColorsConfig["chat:main"]),
+				tooltip: am5.Tooltip.new(root, {
+					labelText: `[bold]{valueX.formatDate()}[/]\n {valueY} ${measurementUnit}`,
+				}),
+			})
+		);
+
+		if (animation) {
+			series.appear(1000);
+		}
+
+		xAxis.data.setAll(data);
+		series.data.setAll(data)
+
+		return () => {
+			root.dispose();
+		};
+	}, [data, animation]);
+
+	return <div ref={chartRef} style={{width: size?.width, height: size?.height}}/>;
 }

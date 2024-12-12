@@ -1,100 +1,119 @@
 import {objectsStore} from "@/stores";
 import {Typography} from "@/shared/ui/typography";
-import React, {useState} from "react";
+import React, {useEffect, useMemo, useState} from "react";
 import {
 	getPartitionLabelsForStatisticsLine,
-	StatisticsLineChartObjectConfigsDict
+	StatisticsLineChartObjectConfigsDict,
 } from "@/config/StatisticsDataSettings";
 import {IStatisticsLineSettings} from "@/types/ChartSettings/ChartSettings";
-import {IColumn} from "@/shared/ui/chart";
+import {ILineDataItem} from "@/shared/ui/chart";
 import {GetStatisticsLineDataApi} from "@/shared/api/statisticLineChartData";
 import {StatisticsLineSettings} from "@/features/ChartSettings/StatisticsLineSettings";
 import ErrorMessage from "@/shared/message/error";
-import {StatisticsLine} from "@/entities/Chart/StatisticsLine";
-import useInterval from "@/shared/useHook/useInterval";
 import SimpleLoader from "@/shared/ui/loader/Simple";
-import moment from "moment/moment";
-import 'moment-timezone';
+import "moment-timezone";
+import dynamic from "next/dynamic";
+import {debounce} from "lodash";
+
+const StatisticsLineChart = dynamic(() => import("@/entities/Chart/StatisticsLine"), {
+	loading: () => <p>Loading...</p>,
+	ssr: false,
+});
 
 export default function StatisticsDataChart({objectId}: { objectId: string }) {
-
 	const object = objectsStore.objects.find((object) => object.id === objectId);
+
 	if (!object || !object.data) {
-		return (<Typography size={"h1"}>Объект не загружен - ошибка</Typography>)
+		return <Typography size={"h1"}>Объект не загружен - ошибка</Typography>;
 	}
+
 	if (!(object.data.type in StatisticsLineChartObjectConfigsDict)) {
-		return (<Typography size={"h1"}>Тип объекта - {object.data.type} - не найден в конфигурации</Typography>)
+		return (
+			<Typography size={"h1"}>
+				Тип объекта - {object.data.type} - не найден в конфигурации
+			</Typography>
+		);
 	}
+
 	const defaultSettings = StatisticsLineChartObjectConfigsDict[object.data.type].defaultSettings;
 	const [settings, setSettings] = useState<IStatisticsLineSettings>(defaultSettings);
-	const [chartData, setChartData] = useState<IColumn[]>([]);
+	const [chartData, setChartData] = useState<ILineDataItem[]>([]);
 	const [isLoading, setIsLoading] = useState(false);
 	const [loadingErrorMessage, setLoadingErrorMessage] = useState<string>();
 
-	const addOneRandomPointToChartIfLoading = () => {
-		if (!isLoading) return;
-		if (chartData.length % 20 == 0) {
-			setChartData(chartData.slice(0, 10).concat([{
-				name: chartData.length.toString(),
-				values: {main: (chartData.at(-1) ? chartData.at(-1)!.values["main"] : 1) + Math.random() - 0.5}
-			}]))
-			return;
-		}
-		setChartData(chartData.concat([{
-			name: chartData.length.toString(),
-			values: {main: (chartData.at(-1) ? chartData.at(-1)!.values["main"] : 1) + Math.random() - 0.5}
-		}]))
-	}
-	useInterval(addOneRandomPointToChartIfLoading, 1000);
-
 	const loadData = async (_settings: IStatisticsLineSettings) => {
 		if (!object.data) return;
+
 		setChartData([]);
 		setIsLoading(true);
+
 		const dateInterval = _settings.getDateInterval();
 		const res = await GetStatisticsLineDataApi(
 			object.data,
-			_settings.intervalsCategoryOptionsKey, _settings.intervalsOptionsKey,
-			_settings.chanel, [dateInterval[0], dateInterval[1]])
+			_settings.intervalsCategoryOptionsKey,
+			_settings.intervalsOptionsKey,
+			_settings.chanel,
+			[dateInterval[0], dateInterval[1]]
+		);
+
 		if (res.status !== "ok" || !res.data) {
 			setIsLoading(false);
-			setLoadingErrorMessage(`произошла ошибка - status=${res.status}, message=${res.message}`)
+			setLoadingErrorMessage(`произошла ошибка - status=${res.status}, message=${res.message}`);
 			return;
 		}
+
 		setLoadingErrorMessage(undefined);
 
-		const tz = moment.tz.guess();
-		let data = res.data.map(t => ({
-			date: moment(t.date).tz(tz).format('DD.MM.YYYY HH:mm:ss'),
+		let data = res.data.map((t) => ({
+			date: new Date(t.date).getTime(),
 			value: t.value * object.data!.ratio,
 		})); // with ratio and timezone
+
 		setIsLoading(false);
-		setChartData(data.map(d => ({name: d.date, values: {main: d.value}})));
-	}
+		setChartData(data.map((d) => ({utsDate: d.date, value: d.value})));
+	};
+
+	// Дебаунс обёртка для loadData
+	const debouncedLoadData = useMemo(() =>
+		debounce((settings) => loadData(settings), 300), [loadData]);
 
 	const UpdateSettings = async (_settings: IStatisticsLineSettings) => {
-		_settings = Object.assign(_settings)
+		_settings = {..._settings}; // Создаем копию настроек
 		if (
-			_settings.getDateInterval == settings.getDateInterval &&
-			_settings.chanel == settings.chanel &&
-			_settings.intervalsCategoryOptionsKey && settings.intervalsCategoryOptionsKey &&
-			_settings.intervalsOptionsKey && settings.intervalsOptionsKey
-		) return
+			_settings.getDateInterval === settings.getDateInterval &&
+			_settings.chanel === settings.chanel &&
+			_settings.intervalsCategoryOptionsKey === settings.intervalsCategoryOptionsKey &&
+			_settings.intervalsOptionsKey === settings.intervalsOptionsKey
+		) {
+			return;
+		}
 		setSettings(_settings);
-		loadData(_settings);
-	}
+		debouncedLoadData(_settings);
+	};
 
-	const intervalsCategoryOptions = StatisticsLineChartObjectConfigsDict[object.data.type]
-		.intervalsOptions.map(t => ({value: t.key, label: t.label}))
-	const intervalsOptions = getPartitionLabelsForStatisticsLine(object.data.type, settings.intervalsCategoryOptionsKey)
-		.map(t => ({value: t.key, label: t.label}))
+	const intervalsCategoryOptions = StatisticsLineChartObjectConfigsDict[object.data.type].intervalsOptions.map(
+		(t) => ({value: t.key, label: t.label})
+	);
+	const intervalsOptions = getPartitionLabelsForStatisticsLine(
+		object.data.type,
+		settings.intervalsCategoryOptionsKey
+	).map((t) => ({value: t.key, label: t.label}));
+
+	useEffect(() => {
+		return () => debouncedLoadData.cancel(); // Отмена дебаунса при размонтировании
+	}, [debouncedLoadData]);
+
+	useEffect(() => {
+		debouncedLoadData(settings); // Выполняем при монтировании компонента
+	}, [settings]);
 
 	return (
-		<div
-			className={`StatisticsDataChart flex flex-col items-center w-full gap-7`}>
-			{isLoading && <div className={"absolute h-[800px] w-full z-10 cursor-wait flex items-center justify-center"}>
-          <SimpleLoader width={50} height={50}/>
-      </div>}
+		<div className={`StatisticsDataChart flex flex-col items-center w-full gap-7`}>
+			{isLoading && (
+				<div className={"absolute h-[800px] w-full z-10 cursor-wait flex items-center justify-center"}>
+					<SimpleLoader width={50} height={50}/>
+				</div>
+			)}
 			<Typography size={"h2"}>Статистические данные с датчика</Typography>
 			<StatisticsLineSettings
 				UpdateData={UpdateSettings}
@@ -104,8 +123,7 @@ export default function StatisticsDataChart({objectId}: { objectId: string }) {
 				intervalsOptions={intervalsOptions}
 			/>
 			{loadingErrorMessage && <ErrorMessage text={loadingErrorMessage}/>}
-			{chartData && <StatisticsLine measurementUnit={object.data.measurementUnit} inputData={chartData}/>}
+			{chartData && <StatisticsLineChart measurementUnit={object.data.measurementUnit} inputData={chartData}/>}
 		</div>
-
-	)
+	);
 }
