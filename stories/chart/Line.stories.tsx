@@ -70,43 +70,44 @@ const data: IColumn[] = [
 	},
 ];
 
-export const BarChartStory: Story = {
-	name: "Default",
-	args: {data: data, items: [{key: 'uv', color: 'orange'}, {key: 'pv'}], size: {width: '60%', height: 300}}
-};
-const getBigData = () => {
-	let data: IColumn[] = [];
-	for (let i = 0; i < 1000; i++) {
-		data.push(
-			{
-				name: i.toString(),
-				values: {
-					uv: i + Math.random() * 30,
-				}
-			},
-		)
-	}
-	return data;
-}
-export const BigDataChartStory: Story = {
-	name: "BigData",
-	args: {data: getBigData(), items: [{key: 'uv', color: 'orange', dot: false}], size: {width: '60%', height: 300}}
-};
-
-
-export const StyledBarChartStory: Story = {
-	name: "Styled",
-	args: {
-		data: data,
-		items: [{
-			key: 'uv', color: 'orange',
-			dot: {
-				stroke: "green",
-				strokeWidth: 2
-			}
-		},
-			{key: 'pv'}
-		],
-		size: {width: '60%', height: 300}
-	}
-};
+// export const BarChartStory: Story = {
+// 	name: "Default",
+// 	args: {data: data, items: [{key: 'uv', color: 'orange'}, {key: 'pv'}], size: {width: '60%', height: 300}}
+// };
+// const getBigData = () => {
+// 	let data: IColumn[] = [];
+// 	for (let i = 0; i < 1000; i++) {
+// 		data.push(
+// 			{
+// 				name: i.toString(),
+// 				values: {
+// 					uv: i + Math.random() * 30,
+// 				}
+// 			},
+// 		)
+// 	}
+// 	return data;
+// }
+// export const BigDataChartStory: Story = {
+// 	name: "BigData",
+// 	args: {data: getBigData(), items: [{key: 'uv', color: 'orange', dot: false}], size: {width: '60%', height: 300}}
+// };
+//
+//
+// export const StyledBarChartStory: Story = {
+// 	name: "Styled",
+// 	args: {
+// 		data: data,
+// 		items: [{
+// 			key: 'uv', color: 'orange',
+// 			dot: {
+// 				stroke: "green",
+// 				strokeWidth: 2
+// 			}
+// 		},
+// 			{key: 'pv'}
+// 		],
+// 		size: {width: '60%', height: 300}
+// 	}
+// };
+//todo fix no build
