@@ -6,15 +6,10 @@ type IStatisticsLineProps = {
 	readonly measurementUnit: string;
 }
 
-export default function StatisticsLine({inputData, measurementUnit}: IStatisticsLineProps) {
-
-	new Date()
-	return (
-		<LineChart
-			data={inputData}
-			size={{width: "100%", height: 400}}
-			animation={true}
-			measurementUnit = {measurementUnit}
-		/>
-	);
-}
+const StatisticsLine = ({inputData, measurementUnit}: IStatisticsLineProps) =>
+	<LineChart
+		data={inputData}
+		size={{width: "100%", height: 400}}
+		animation={true} measurementUnit={measurementUnit}
+	/>
+export default StatisticsLine;
