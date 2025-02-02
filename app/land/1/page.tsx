@@ -88,40 +88,52 @@ export default function Home() {
 						]}/>
 				</div>
 				<div className={"w-max mt-15"}>
-					<CLink variant={"accent"} href={INFO_SITE} className={"sm:text-2xl xl:text-4xl font-medium"} style={{color: blueColor}}>
+					<CLink variant={"accent"} href={INFO_SITE} className={"sm:text-2xl xl:text-4xl font-medium"}
+								 style={{color: blueColor}}>
 						Узнайте больше о нашем продукте→
 					</CLink>
 				</div>
 			</section>
-			{/* bye registrator */}
-			{/*<section className="flex flex-row my-20 h-[500px]">*/}
-			{/*	<div className={"w-1/2 h-[350px] flex flex-col items-center justify-center"}>*/}
-			{/*		<Typography size={"p"} style={{fontSize: "40px", fontWeight: 600, width: "70%", textAlign: "center"}}>*/}
-			{/*			Ещё не приобрели регистратор?*/}
-			{/*			Выберите удобный для Вас тариф и стоимость*/}
-			{/*		</Typography>*/}
-			{/*		<Link href={INFO_SITE}>*/}
-			{/*			<CButton variant="link" style={{width: "268px"}}> Выбрать </CButton>*/}
-			{/*		</Link>*/}
-			{/*	</div>*/}
-			{/*	<div className={"w-1/2 flex -translate-y-16 justify-end pr-[200px]"}>*/}
-			{/*		<Image src='/land/1/box.svg' width={253} height={369} alt=""/>*/}
-			{/*	</div>*/}
-			{/*</section>*/}
-			{/*/!* us contacts *!/*/}
-			{/*<section className="flex flex-col px-20  my-20 h-[300px] bg-[#5277F7] justify-center">*/}
-			{/*	<Typography size={"p"} style={{fontSize: "64px", color: "white", fontWeight: 500}}>*/}
-			{/*		Остались вопросы?*/}
-			{/*	</Typography>*/}
-			{/*	<Link href={"https://skkia.ru/about.html"}>*/}
-			{/*		<button className="cBtn bg-transparent w-[470px] h-[58px] text-2xl text-white"*/}
-			{/*						style={{border: `2px white solid`}}>*/}
-			{/*			Свяжитесь с нами*/}
-			{/*		</button>*/}
-			{/*	</Link>*/}
-			{/*	<Image src='/land/1/contact_us.svg' width={525} height={439} alt=""*/}
-			{/*				 className={'absolute right-20 translate-y-[-100px]'}/>*/}
-			{/*</section>*/}
+			{/*bye registrator*/}
+			<section className={`flex flex-col-reverse items-center justify-between 
+			mt-15 w-full max-w-[1540px] self-center h-[490px] sm:flex-row sm:h-[370px]`}>
+				<div className={"w-full xl:w-[755px] flex flex-col items-center justify-center gap-8"}>
+					<p className={`w-[440px] xl:w-full text-[30px] xl:text-[40px] text-center`}
+						 style={{color: DarkGrayTextColor}}>
+						Ещё не приобрели регистратор?
+						Выберите удобный для Вас тариф и стоимость
+					</p>
+					<Link href={INFO_SITE}>
+						<CButton variant="link" style={{color: blueColor, borderColor: blueColor}} className={"w-[268px]"}>
+							Выбрать
+						</CButton>
+					</Link>
+				</div>
+				<div className={"w-[253px] h-full relative"}>
+					<Image src='/land/1/box.svg' fill alt=""/>
+				</div>
+			</section>
+			{/* us contacts */}
+			<section className="flex flex-col h-[354px] sm:h-[163px] xl:h-[438px] justify-center">
+				<div className={"bg-[#5277F7] absolute -mx-5 xl:-mx-13 w-full mt-10 sm:mt-0 " +
+					"h-[354px] sm:h-[163px] xl:h-[254px] overflow-hidden -z-10"}/>
+				<div className={"flex flex-col sm:flex-row items-center justify-between w-full max-w-[1540px] self-center sm:p-13 xl:p-0"}>
+					<div className={"flex flex-col justify-center w-max xl:gap-9"}>
+						<p className={"text-3xl xl:text-6xl text-white"}>
+							Остались вопросы?
+						</p>
+						<Link href={"https://skkia.ru/index.php#product_contact"}>
+							<button className="cBtn bg-transparent w-[268px] h-[36px] text-xl text-white"
+											style={{border: `2px white solid`}}>
+								Свяжитесь с нами
+							</button>
+						</Link>
+					</div>
+					<div className={"relative w-[230px] h-[192px] xl:w-[525px] xl:h-[439px]"}>
+						<Image src='/land/1/contact_us.svg' fill alt=""/>
+					</div>
+				</div>
+			</section>
 		</main>
 	)
 }
