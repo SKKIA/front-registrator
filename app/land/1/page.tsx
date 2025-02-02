@@ -1,15 +1,14 @@
 import Image from 'next/image'
-import {Typography} from "@/shared/ui/typography";
 import {CButton} from "@/shared/ui/button";
 import Link from "next/link";
-import {INFO_SITE, REGISTRATION_SITE} from "@/config/links";
-import {CLink} from "@/shared/ui/link/Link";
+import {REGISTRATION_SITE} from "@/config/links";
 import {Roboto} from "next/font/google";
 import dynamic from "next/dynamic";
 
 const roboto = Roboto({weight: "400", subsets: ['latin'], display: 'swap'});
 const blueColor = "#5277F7";
 const grayColor = "#F0F0F0";
+const DarkGrayTextColor = "#414042";
 
 const StartButton = () =>
 	<Link href={REGISTRATION_SITE}>
@@ -39,23 +38,28 @@ export default function Home() {
 					</h2>
 					<StartButton/>
 				</div>
-				<div className={"ml-[-99px] opacity-35 sm:opacity-100 xl:ml-[-334px] absolute sm:relative -z-10 min-w-[453px] min-h-[391px] xl:min-w-[1024px] xl:min-h-[833px]"}>
+				<div className={"ml-[-99px] opacity-35 sm:opacity-100 xl:ml-[-334px] absolute sm:relative -z-10" +
+					" min-w-[453px] min-h-[391px] xl:min-w-[1024px] xl:min-h-[833px]"}>
 					<Image src='/land/1/city_1.svg' fill alt=""/>
 				</div>
 			</section>
-			{/* about site */}
-			{/*<section className="flex flex-row w-full h-[600px] px-20 mt-20 items-center">*/}
-			{/*	<div className="flex flex-col w-[500px] gap-3">*/}
-			{/*		<Typography size={"h2"} style={{fontSize: "36px"}}>*/}
-			{/*			Диагностика и прогнозирование технического состояния*/}
-			{/*		</Typography>*/}
-			{/*		<Typography size={"p"} style={{fontSize: "20px"}}>*/}
-			{/*			Обеспечим постепенный переход к ремонту по фактическому состоянию и прогнозным ремонтам*/}
-			{/*		</Typography>*/}
-			{/*		<StartButton/>*/}
-			{/*	</div>*/}
-			{/*	<Image src='/land/1/site_cards.svg' width={581} height={577} alt="" className={"absolute right-20"}/>*/}
-			{/*</section>*/}
+			{/*about site */}
+			<section className={`flex flex-col gap-5 sm:gap-0 sm:p-0 sm:flex-row w-full ` +
+				`h-[654px] sm:h-[600px] mt-20 items-center justify-between`}>
+				<div className={"flex flex-col w-[300px] xl:w-[467px] gap-2.5 sm:gap-5 text-center " +
+					"sm:text-start items-center sm:items-start"}>
+					<h2 className={`text-2xl xl:text-4xl font-bold`} style={{color: DarkGrayTextColor}}>
+						Диагностика и прогнозирование технического состояния
+					</h2>
+					<p className={`text-[18px] xl:text-xl`} style={{color: DarkGrayTextColor}}>
+						Обеспечим постепенный переход к ремонту по фактическому состоянию и прогнозным ремонтам
+					</p>
+					<StartButton/>
+				</div>
+				<div className={"relative w-full sm:min-w-[300px] sm:max-w-[400px] xl:min-w-[600px] xl:max-w-[789px] h-full"}>
+					<Image src='/land/1/site_cards.svg' fill alt=""/>
+				</div>
+			</section>
 			{/*/!* pie charts *!/*/}
 			{/*<section className="flex flex-col my-20">*/}
 			{/*	<div className={"flex flex-row gap-20 px-20"}>*/}
