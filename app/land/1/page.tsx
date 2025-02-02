@@ -24,7 +24,7 @@ const SimpleBagelChart = dynamic(() => import("./feature/SimpleBagelChart"), {ss
 export default function Home() {
 
 	return (
-		<main className={`w-full flex flex-col px-5 xl:px-13 ${roboto.className}`}>
+		<main className={`w-full overflow-hidden flex flex-col px-5 xl:px-13 ${roboto.className}`}>
 			{/* about registrator */}
 			<section className="flex flex-row items-center w-full self-center overflow-hidden
 			p-5 justify-center
