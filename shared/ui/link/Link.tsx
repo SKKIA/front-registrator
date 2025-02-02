@@ -12,6 +12,7 @@ export function CLink(props: CLinkProps) {
 	const {
 		variant = 'primary',
 		href,
+		className,
 		...other
 	} = props;
 
@@ -20,6 +21,7 @@ export function CLink(props: CLinkProps) {
 			cLink: true,
 			[`cLink-${variant}`]: variant,
 		},
+		className
 	);
 
 	return <Link href={href} className={''+classes} {...other}/>;

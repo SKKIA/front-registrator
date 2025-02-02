@@ -63,8 +63,9 @@ export default function Home() {
 			</section>
 			{/* pie charts */}
 			<section className="flex flex-col mt-2.5 xl:mt-15 w-full max-w-[1540px] self-center">
-				<div className={"flex flex-row justify-between gap-5 items-center"}>
-					<p className={`text-2xl lg:text-4xl xl:text-6xl w-1/3`} style={{color: DarkGrayTextColor}}>
+				<div className={"flex flex-col sm:flex-row justify-between gap-5 items-center"}>
+					<p className={`text-3xl text-center sm:text-2xl sm:text-start lg:text-4xl xl:text-6xl sm:w-1/3`}
+						 style={{color: DarkGrayTextColor}}>
 						Уменьшите ваши расходы
 					</p>
 					<SimpleBagelChart
@@ -74,7 +75,8 @@ export default function Home() {
 							{name: "in", value: 26, color: blueColor},
 							{name: "out", value: 74, color: grayColor}
 						]}/>
-					<p className={`text-2xl lg:text-4xl xl:text-6xl w-1/3`} style={{color: DarkGrayTextColor}}>
+					<p className={`text-3xl text-center sm:text-2xl sm:text-start lg:text-4xl xl:text-6xl sm:w-1/3`}
+						 style={{color: DarkGrayTextColor}}>
 						Улучшите безопасность
 					</p>
 					<SimpleBagelChart
@@ -86,7 +88,7 @@ export default function Home() {
 						]}/>
 				</div>
 				<div className={"w-max mt-15"}>
-					<CLink variant="accent" href={INFO_SITE} style={{fontSize: "36px", fontWeight: 600}}>
+					<CLink variant={"accent"} href={INFO_SITE} className={"sm:text-2xl xl:text-4xl font-medium"} style={{color: blueColor}}>
 						Узнайте больше о нашем продукте→
 					</CLink>
 				</div>
