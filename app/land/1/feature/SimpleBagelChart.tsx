@@ -11,7 +11,7 @@ const SimpleBagelChart = ({data, centerText, textStyle}: {
 }) => {
 	return (
 		<PieChart width={200} height={200} syncId = "">
-			<Pie data={data} dataKey="value" cx="50%" cy="50%" innerRadius={80} outerRadius={100} fill="#8884d8">
+			<Pie data={data} dataKey="value" cx="50%" cy="50%" innerRadius={82} outerRadius={100} fill="#8884d8">
 				{data.map((entry, index) => (
 					<Cell key={`cell-${index}`} fill={entry.color} id={`cell-${index}`}/>
 				))}

@@ -1,9 +1,10 @@
 import Image from 'next/image'
 import {CButton} from "@/shared/ui/button";
 import Link from "next/link";
-import {REGISTRATION_SITE} from "@/config/links";
+import {INFO_SITE, REGISTRATION_SITE} from "@/config/links";
 import {Roboto} from "next/font/google";
 import dynamic from "next/dynamic";
+import {CLink} from "@/shared/ui/link/Link";
 
 const roboto = Roboto({weight: "400", subsets: ['latin'], display: 'swap'});
 const blueColor = "#5277F7";
@@ -44,7 +45,7 @@ export default function Home() {
 				</div>
 			</section>
 			{/*about site */}
-			<section className={`flex flex-col gap-5 sm:gap-0 sm:p-0 sm:flex-row w-full ` +
+			<section className={`flex flex-col gap-5 sm:gap-0 sm:p-0 sm:flex-row w-full max-w-[1540px] self-center ` +
 				`h-[654px] sm:h-[600px] mt-20 items-center justify-between`}>
 				<div className={"flex flex-col w-[300px] xl:w-[467px] gap-2.5 sm:gap-5 text-center " +
 					"sm:text-start items-center sm:items-start"}>
@@ -60,39 +61,37 @@ export default function Home() {
 					<Image src='/land/1/site_cards.svg' fill alt=""/>
 				</div>
 			</section>
-			{/*/!* pie charts *!/*/}
-			{/*<section className="flex flex-col my-20">*/}
-			{/*	<div className={"flex flex-row gap-20 px-20"}>*/}
-			{/*		<div className={"w-1/2 h-[350px] pr-10 flex flex-row justify-between"}>*/}
-			{/*			<Typography size={"p"} style={{fontSize: "60px", fontWeight: 700, width: "50%"}}>Уменьшите ваши*/}
-			{/*				расходы</Typography>*/}
-			{/*			<SimpleBagelChart*/}
-			{/*				centerText={"26%"}*/}
-			{/*				textStyle={{fontSize: "64px", fontWeight: 600, letterSpacing: "-4px", fill: blueColor}}*/}
-			{/*				data={[*/}
-			{/*					{name: "in", value: 26, color: blueColor},*/}
-			{/*					{name: "out", value: 74, color: grayColor}*/}
-			{/*				]}/>*/}
-			{/*		</div>*/}
-			{/*		<div className={"w-1/2 h-[350px] pr-10 flex flex-row justify-between"}>*/}
-			{/*			<Typography size={"p"} style={{fontSize: "60px", fontWeight: 700, width: "50%"}}>Улучшите*/}
-			{/*				безопасность</Typography>*/}
-			{/*			<SimpleBagelChart*/}
-			{/*				centerText={"78%"}*/}
-			{/*				textStyle={{fontSize: "64px", fontWeight: 600, letterSpacing: "-4px", fill: blueColor}}*/}
-			{/*				data={[*/}
-			{/*					{name: "in", value: 78, color: blueColor},*/}
-			{/*					{name: "out", value: 22, color: grayColor}*/}
-			{/*				]}/>*/}
-			{/*		</div>*/}
-			{/*	</div>*/}
-			{/*	<div className={"w-max mx-20"}>*/}
-			{/*		<CLink variant="accent" href={INFO_SITE} style={{fontSize: "36px", fontWeight: 600}}>*/}
-			{/*			Узнайте больше о нашем продукте→*/}
-			{/*		</CLink>*/}
-			{/*	</div>*/}
-			{/*</section>*/}
-			{/*/!* bye registrator *!/*/}
+			{/* pie charts */}
+			<section className="flex flex-col mt-2.5 xl:mt-15 w-full max-w-[1540px] self-center">
+				<div className={"flex flex-row justify-between gap-5 items-center"}>
+					<p className={`text-2xl lg:text-4xl xl:text-6xl w-1/3`} style={{color: DarkGrayTextColor}}>
+						Уменьшите ваши расходы
+					</p>
+					<SimpleBagelChart
+						centerText={"26%"}
+						textStyle={{fontSize: "64px", fontWeight: 600, letterSpacing: "-4px", fill: blueColor}}
+						data={[
+							{name: "in", value: 26, color: blueColor},
+							{name: "out", value: 74, color: grayColor}
+						]}/>
+					<p className={`text-2xl lg:text-4xl xl:text-6xl w-1/3`} style={{color: DarkGrayTextColor}}>
+						Улучшите безопасность
+					</p>
+					<SimpleBagelChart
+						centerText={"78%"}
+						textStyle={{fontSize: "64px", fontWeight: 600, letterSpacing: "-4px", fill: blueColor}}
+						data={[
+							{name: "in", value: 78, color: blueColor},
+							{name: "out", value: 22, color: grayColor}
+						]}/>
+				</div>
+				<div className={"w-max mt-15"}>
+					<CLink variant="accent" href={INFO_SITE} style={{fontSize: "36px", fontWeight: 600}}>
+						Узнайте больше о нашем продукте→
+					</CLink>
+				</div>
+			</section>
+			{/* bye registrator */}
 			{/*<section className="flex flex-row my-20 h-[500px]">*/}
 			{/*	<div className={"w-1/2 h-[350px] flex flex-col items-center justify-center"}>*/}
 			{/*		<Typography size={"p"} style={{fontSize: "40px", fontWeight: 600, width: "70%", textAlign: "center"}}>*/}
