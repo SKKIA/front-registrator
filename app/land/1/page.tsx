@@ -10,11 +10,11 @@ const roboto = Roboto({weight: "400", subsets: ['latin'], display: 'swap'});
 const blueColor = "#5277F7";
 const grayColor = "#F0F0F0";
 const DarkGrayTextColor = "#414042";
+const BlueButtonStyle = {color: blueColor, borderColor: blueColor}
 
 const StartButton = () =>
 	<Link href={REGISTRATION_SITE}>
-		<CButton className={"w-[222px] xl:w-[268px]"} size="sm" variant="link"
-						 style={{color: blueColor, borderColor: blueColor}}>
+		<CButton className={"w-[222px] xl:w-[300px]"} size="md" variant="link" style={BlueButtonStyle}>
 			Начать
 		</CButton>
 	</Link>
@@ -46,7 +46,7 @@ export default function Home() {
 			</section>
 			{/*about site */}
 			<section className={`flex flex-col gap-5 sm:gap-0 sm:p-0 sm:flex-row w-full max-w-[1540px] self-center ` +
-				`h-[654px] sm:h-[600px] mt-20 items-center justify-between`}>
+				`h-[654px] sm:h-[600px] mt-20 items-center justify-center`}>
 				<div className={"flex flex-col w-[300px] xl:w-[467px] gap-2.5 sm:gap-5 text-center " +
 					"sm:text-start items-center sm:items-start"}>
 					<h2 className={`text-2xl xl:text-4xl font-bold`} style={{color: DarkGrayTextColor}}>
@@ -95,7 +95,7 @@ export default function Home() {
 				</div>
 			</section>
 			{/*bye registrator*/}
-			<section className={`flex flex-col-reverse items-center justify-between 
+			<section className={`flex flex-col-reverse items-center justify-center gap-0 lg:gap-15
 			mt-15 w-full max-w-[1540px] self-center h-[490px] sm:flex-row sm:h-[370px]`}>
 				<div className={"w-full xl:w-[755px] flex flex-col items-center justify-center gap-8"}>
 					<p className={`w-[440px] xl:w-full text-[30px] xl:text-[40px] text-center`}
@@ -104,7 +104,7 @@ export default function Home() {
 						Выберите удобный для Вас тариф и стоимость
 					</p>
 					<Link href={INFO_SITE}>
-						<CButton variant="link" style={{color: blueColor, borderColor: blueColor}} className={"w-[268px]"}>
+						<CButton variant="link" size="md" style={BlueButtonStyle} className={"w-[268px] lg:w-[300px]"}>
 							Выбрать
 						</CButton>
 					</Link>
@@ -123,7 +123,7 @@ export default function Home() {
 							Остались вопросы?
 						</p>
 						<Link href={"https://skkia.ru/index.php#product_contact"}>
-							<button className="cBtn bg-transparent w-[268px] h-[36px] text-xl text-white"
+							<button className="cBtn bg-transparent w-[268px] h-[48px] text-xl text-white"
 											style={{border: `2px white solid`}}>
 								Свяжитесь с нами
 							</button>
