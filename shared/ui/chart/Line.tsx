@@ -5,6 +5,7 @@ import * as am5xy from "@amcharts/amcharts5/xy";
 import am5themes_Animated from "@amcharts/amcharts5/themes/Animated";
 import {ILineDataItem} from "@/shared/ui/chart/types";
 import {GlobalColorsConfig} from "@/config/colors";
+import {formatMeasurement} from "@/helpers/formatMeasurement";
 
 
 export type ILineChartProps = {
@@ -88,11 +89,17 @@ export function LineChart(
 				valueXField: "utsDate",
 				valueYField: `value`,
 				stroke: am5.color(GlobalColorsConfig["chat:main"]),
-				tooltip: am5.Tooltip.new(root, {
-					labelText: `[bold]{valueX.formatDate()}[/]\n {valueY} ${measurementUnit}`,
-				}),
+				tooltip: am5.Tooltip.new(root, {}),
 			})
 		);
+
+		series.get("tooltip")!.label.adapters.add("text", function () {
+			const tooltipDataItem = series.get("tooltipDataItem");
+			const strValue = measurementUnit
+				? formatMeasurement(tooltipDataItem?.get("valueY")!, measurementUnit)
+				: tooltipDataItem?.get("valueY");
+			return `[bold]{valueX.formatDate()}[/]\n${strValue}`
+		});
 
 		if (animation) {
 			series.appear(1000);

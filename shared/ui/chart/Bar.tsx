@@ -1,12 +1,10 @@
 'use client'
-import {Bar, BarChart as LibBarChart, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis} from 'recharts';
+import {Bar, BarChart as LibBarChart, Legend, ResponsiveContainer, Tooltip, TooltipProps, XAxis, YAxis} from 'recharts';
 import React from "react";
 import {IColumn, IColumnsConfig} from "@/shared/ui/chart/types";
-import {ContentType} from "recharts/types/component/Tooltip";
 import {ImplicitLabelType} from "recharts/types/component/Label";
-import {NameType, ValueType} from "recharts/types/component/DefaultTooltipContent";
 
-export type IBarChartProps<TValue extends ValueType, TName extends NameType> = {
+export type IBarChartProps = {
 	data: IColumn[];
 	config: IColumnsConfig[];
 	containerClass?: string;
@@ -16,7 +14,7 @@ export type IBarChartProps<TValue extends ValueType, TName extends NameType> = {
 	}
 	margin?: {}
 	LegendEnabled?: boolean;
-	customTooltip?: ContentType<TValue, TName>
+	CustomTooltip?: (props: TooltipProps<number, string>) => React.ReactNode;
 	bar_label?: ImplicitLabelType
 }
 
@@ -30,9 +28,9 @@ export function BarChart(
 			bottom: 5,
 		},
 		LegendEnabled,
-		customTooltip,
+		CustomTooltip,
 		bar_label
-	}: IBarChartProps<string, number>
+	}: IBarChartProps
 ) {
 	return (
 		<ResponsiveContainer width={size?.width} height={size?.height}>
@@ -40,10 +38,9 @@ export function BarChart(
 				data={data}
 				margin={margin}
 			>
-
 				<XAxis dataKey="name"/>
 				<YAxis/>
-				<Tooltip {...customTooltip} />
+				<Tooltip content={CustomTooltip && <CustomTooltip/>}/>
 				{LegendEnabled && <Legend/>}
 				{config.map((item) => {
 					return <Bar name={item.name} key={item.key}
