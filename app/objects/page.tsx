@@ -8,23 +8,14 @@ import {IObject} from "@/types/registrator/Object";
 import {redirect} from "next/navigation";
 import {AUTHORIZATION_SITE} from "@/config/links";
 import Image from "next/image";
+import useObjects from "@/helpers/hooks/useObject";
 
 export default function Page() {
 
-	const [objectIds, setObjectIds] = useState<string[]>([]);
+	const [isLoadingObjects, toLogin1, objectIds] = useObjects();
 	const [selectedId, setSelectedId] = useState<string>();
 	const [selectedObject, setSelectedObject] = useState<IObject>();
 	const [toLogin, setToLogin] = useState(false);
-
-	const loadObjects = async () => {
-		const res = await objectsStore.loadObjects();
-		if (res == "Not authenticated" || res == "unlogin") {
-			setToLogin(true);
-			return
-		}
-		setObjectIds(objectsStore.objects.map(t => t.id));
-		setSelectedId(objectsStore.objects[0].id)
-	}
 
 	const loadObject = async () => {
 		if (!selectedId)
@@ -47,21 +38,15 @@ export default function Page() {
 	}
 
 	useEffect(() => {
-		loadObjects()
-	}, [])
+		if (objectIds) setSelectedId(objectIds[0]);
+	}, [objectIds]);
 
 	useEffect(() => {
 		loadObject()
 	}, [selectedId])
 
-	if (toLogin) {
-		return redirect(AUTHORIZATION_SITE)
-	}
-	if (objectIds.length === 0) {
-		return "loading"
-	}
-
-
+	if (toLogin || toLogin1) return redirect(AUTHORIZATION_SITE)
+	if (isLoadingObjects || objectIds.length == 0) return "loading objects"
 	return <main className={"flex row justify-between px-10 md:px-[150px] w-full h-full"}>
 		<div>
 			<div className="mt-10 text-center sm:text-left">
