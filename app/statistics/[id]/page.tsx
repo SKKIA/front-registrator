@@ -12,32 +12,22 @@ import {ObjectStateForm} from "@/entities/ObjectStateForm/ObjectStateForm";
 import {get_checker_state, update_checker_state} from "@/shared/api/object_state";
 import LastUpdateChart from "@/widgets/Charts/LastUpdateChart";
 import StatisticsDataChart from "@/widgets/Charts/StatisticsDataChart";
+import useObjects from "@/helpers/hooks/useObject";
 
 export default function Page() {
 
 	const urlParams = useParams()
 	const objectId = urlParams.id as string;
 
-	const [objectIds, setObjectIds] = useState<string[]>([]);
+	const [isLoadingObjects, toLogin1, objectIds] = useObjects();
 	const [toLogin, setToLogin] = useState(false);
 	const [object, setObject] = useState<IObject>();
 	const [objectState, setObjectState] = useState<string>();
 
 	useEffect(() => {
-		loadObjects().then(() => {
-			loadObject();
-			loadState();
-		});
-	}, [])
-
-	const loadObjects = async () => {
-		const res = await objectsStore.loadObjects();
-		if (res == "Not authenticated" || res == "unlogin") {
-			setToLogin(true);
-			return
-		}
-		setObjectIds(objectsStore.objects.map(t => t.id));
-	}
+		loadObject();
+		loadState();
+	}, [objectIds])
 
 	const loadObject = async () => {
 		const res = await objectsStore.loadObject(objectId);
@@ -65,13 +55,8 @@ export default function Page() {
 		}
 	}
 
-	if (toLogin) {
-		return redirect(AUTHORIZATION_SITE)
-	}
-	if (objectIds.length === 0) {
-		return "loading"
-	}
-
+	if (toLogin || toLogin1) return redirect(AUTHORIZATION_SITE)
+	if (isLoadingObjects || objectIds.length === 0) return "loading objects";
 	return (
 		<main className="flex flex-col w-full">
 			<section

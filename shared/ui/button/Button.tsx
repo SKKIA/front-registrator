@@ -2,12 +2,12 @@
 import React, {ButtonHTMLAttributes, useState} from 'react';
 import cn from 'classnames';
 
-type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+export type IButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 	variant?: 'primary' | 'link' | 'danger';
 	size?: 'sm' | 'md' | 'lg';
 };
 
-export function CButton(props: ButtonProps) {
+export function CButton(props: IButtonProps) {
 	const [clickAnimate, setClickAnimate] = useState(false);
 	const {
 		type = 'button',

@@ -7,6 +7,12 @@ export const LANDING_PAGE = "/land/1"
 export const OBJECTS_SITE = "/objects"
 export const STATISTICS_SITE = "/statistics"
 
+export const ADMIN_MAIN_PAGE = "/admin"
+export const ADMIN_USERS_PAGE = "/admin/users"
+export const ADMIN_OBJECTS_PAGE = "/admin/objects"
+export const ADMIN_OBJECTS_ADD_PAGE = "/admin/objects/add"
+export const ADMIN_CONFIGS_PAGE = "/admin/configs"
+
 export const AUTHORIZATION_SITE = "/login"
 export const REGISTRATION_SITE = "/register"
 export const FROM_AUTH_REDIRECT = OBJECTS_SITE

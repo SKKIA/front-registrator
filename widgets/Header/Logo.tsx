@@ -9,3 +9,12 @@ export default function Logo() {
 		</div>
 	)
 }
+
+export function LogoAdmin() {
+	return (
+		<div className={"inline-flex items-center gap-2.5"}>
+			<Image src={"/icons/microchip-admin.svg"} alt={"microchip"} width={43} height={43}/>
+			<Typography size={"h5"}>Регистратор - admin</Typography>
+		</div>
+	)
+}
