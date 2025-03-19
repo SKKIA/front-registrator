@@ -7,7 +7,7 @@ import {
 } from "@/config/StatisticsDataSettings";
 import {IStatisticsLineSettings} from "@/types/ChartSettings/ChartSettings";
 import {ILineDataItem} from "@/shared/ui/chart";
-import {GetStatisticsLineDataApi} from "@/shared/api/statisticLineChartData";
+import {GetStatisticsLineDataApi} from "@/api/statisticLineChartData";
 import {StatisticsLineSettings} from "@/features/ChartSettings/StatisticsLineSettings";
 import ErrorMessage from "@/shared/message/error";
 import SimpleLoader from "@/shared/ui/loader/Simple";
@@ -75,7 +75,8 @@ export default function StatisticsDataChart({objectId}: { objectId: string }) {
 
 	// Дебаунс обёртка для loadData
 	const debouncedLoadData = useMemo(() =>
-		debounce((settings) => loadData(settings), 300), [loadData]);
+			debounce((settings) => loadData(settings), 300),
+		[]);
 
 	const UpdateSettings = async (_settings: IStatisticsLineSettings) => {
 		_settings = {..._settings}; // Создаем копию настроек

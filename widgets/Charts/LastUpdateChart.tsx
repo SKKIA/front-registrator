@@ -6,7 +6,7 @@ import {Typography} from "@/shared/ui/typography";
 import {INowBarSettings} from "@/types/ChartSettings/ChartSettings";
 import React, {useEffect, useState} from "react";
 import {NowBar} from "@/entities/Chart";
-import {GetLastUpdateDataApi} from "@/shared/api/lastUpdateChartData";
+import {GetLastUpdateDataApi} from "@/api/lastUpdateChartData";
 import ErrorMessage from "@/shared/message/error";
 import useInterval from "@/shared/useHook/useInterval";
 

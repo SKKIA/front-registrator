@@ -5,7 +5,7 @@ import {useState} from "react";
 import {CButton} from "@/shared/ui/button";
 import ErrorMessage from "@/shared/message/error";
 import {userStore} from "@/stores";
-import {ChangePasswordApi} from "@/shared/api/login";
+import {ChangePasswordApi} from "@/api/login";
 import SuccessMessage from "@/shared/message/success";
 
 export default function Page() {

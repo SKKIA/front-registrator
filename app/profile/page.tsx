@@ -3,7 +3,7 @@ import {Typography} from "@/shared/ui/typography";
 import {userStore} from "@/stores";
 import {CButton} from "@/shared/ui/button";
 import Link from "next/link";
-import {LogOutApi} from "@/shared/api/login";
+import {LogOutApi} from "@/api/login";
 import {useState} from "react";
 import {redirect} from "next/navigation";
 import {AUTHORIZATION_SITE} from "@/config/links";

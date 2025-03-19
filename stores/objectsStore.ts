@@ -3,7 +3,7 @@
 import {makeAutoObservable} from "mobx";
 import {IObject} from "@/types/registrator/Object";
 import UserStore from "@/stores/userStore";
-import {GetAllObjectsApi, GetObjectApi, UpdateObjectApi} from "@/shared/api/objects";
+import {GetAllObjectsApi, GetObjectApi, UpdateObjectApi} from "@/api/objects";
 
 
 class ObjectsStore {

@@ -1,4 +1,4 @@
-import {getApi, IApiResponseMessage, IApiResponseStatus} from "@/shared/api/base";
+import {getApi, IApiResponseMessage, IApiResponseStatus} from "@/api/base";
 
 type IGetObjectStateApi = {
 	(id: string): Promise<{

@@ -5,7 +5,7 @@
  */
 
 import {makeAutoObservable} from "mobx";
-import {LoginApi} from "@/shared/api/login";
+import {LoginApi} from "@/api/login";
 import moment from "moment";
 
 interface ISaveUser {

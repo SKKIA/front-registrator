@@ -9,7 +9,7 @@ import {AUTHORIZATION_SITE} from "@/config/links";
 import {FullObjectInfoCard} from "@/entities/ObjectInfoCards";
 import {IObject} from "@/types/registrator/Object";
 import {ObjectStateForm} from "@/entities/ObjectStateForm/ObjectStateForm";
-import {get_checker_state, update_checker_state} from "@/shared/api/object_state";
+import {get_checker_state, update_checker_state} from "@/api/object_state";
 import LastUpdateChart from "@/widgets/Charts/LastUpdateChart";
 import StatisticsDataChart from "@/widgets/Charts/StatisticsDataChart";
 import useObjects from "@/helpers/hooks/useObject";

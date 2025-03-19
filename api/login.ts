@@ -1,4 +1,4 @@
-import {getApi, IApiResponseMessage, IApiResponseStatus, postApi} from "@/shared/api/base";
+import {getApi, IApiResponseMessage, IApiResponseStatus, postApi} from "@/api/base";
 
 
 type ILoginApi = {

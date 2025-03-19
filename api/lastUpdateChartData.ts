@@ -1,4 +1,4 @@
-import {getApi, IApiResponseMessage, IApiResponseStatus} from "@/shared/api/base";
+import {getApi, IApiResponseMessage, IApiResponseStatus} from "@/api/base";
 import {IObject} from "@/types/registrator/Object";
 import {LastUpdateChartObjectConfigsDict} from "@/config/NowBarSettings";
 

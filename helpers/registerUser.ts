@@ -1,4 +1,4 @@
-import {RegisterApi} from "@/shared/api/login";
+import {RegisterApi} from "@/api/login";
 import {userStore} from "@/stores";
 
 export const registerUser = async (username: string, password: string, firstObjectId: string) => {

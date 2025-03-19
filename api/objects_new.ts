@@ -1,4 +1,4 @@
-import {IApiResponseMessage, IApiResponseStatus, postApi} from "@/shared/api/base";
+import {IApiResponseMessage, IApiResponseStatus, postApi} from "@/api/base";
 
 type INewObjectApi = {
 	(id: string): Promise<{ status: IApiResponseStatus, message?: IApiResponseMessage, }>

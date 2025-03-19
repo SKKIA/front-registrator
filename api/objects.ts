@@ -1,4 +1,4 @@
-import {getApi, IApiResponseMessage, IApiResponseStatus, postApi} from "@/shared/api/base";
+import {getApi, IApiResponseMessage, IApiResponseStatus, postApi} from "@/api/base";
 import {IObject} from "@/types/registrator/Object";
 import {IRegistratorState} from "@/types/registrator/state";
 import moment from "moment";
