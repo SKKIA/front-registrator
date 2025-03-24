@@ -584,18 +584,22 @@ const CheckerSettingsDTO: IStatisticsLineChartObjectConfigDTO = {
 	channelsCnt: 1,
 	defaultSettings: {
 		chanel: 0,
-		intervalsCategoryOptionsKey: "signalRms",
+		intervalsCategoryOptionsKey: "meanValue",
 		intervalsOptionsKey: "mean_value",
 		dateInterval: ["one_day_ago", "now"],
 	},
 	intervalsOptions: [
+		{intervalsCnt: 1, key: "meanValue", label: "среднее"},
 		{intervalsCnt: 1, key: "signalRms", label: "среднеквадратичное значение сигнала"},
 		{intervalsCnt: 40, key: "intervalRms", label: "среднеквадратичное значение интервала"},
 		{intervalsCnt: 41, key: "intervalQuantile", label: "квантиль интервала"},
 	],
 	partitionLabels: {
-		"signalRms": [
+		"meanValue": [
 			{key: "mean_value", label: "Среднее значение"},
+		],
+		"signalRms": [
+			{key: "1SR", label: "1 значение signalRms"},
 		],
 		"intervalRms": [
 			{key: "1IR", label: "1 значение intervalRms"},
@@ -693,13 +697,17 @@ const Checker3chSettingsDTO: IStatisticsLineChartObjectConfigDTO = {
 		dateInterval: ["one_day_ago", "now"],
 	},
 	intervalsOptions: [
+		{intervalsCnt: 1, key: "meanValue", label: "среднее"},
 		{intervalsCnt: 1, key: "signalRms", label: "signalRms"},
 		{intervalsCnt: 40, key: "intervalRms", label: "intervalRms"},
 		{intervalsCnt: 41, key: "intervalQuantile", label: "intervalQuantile"},
 	],
 	partitionLabels: {
-		"signalRms": [
+		"meanValue": [
 			{key: "mean_value", label: "Среднее значение"},
+		],
+		"signalRms": [
+			{key: "1SR", label: "1 значение signalRms"},
 		],
 		"intervalRms": [
 			{key: "1IR", label: "1 значение intervalRms"},

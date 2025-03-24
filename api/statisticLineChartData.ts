@@ -147,10 +147,16 @@ export const GetStatisticsLineDataApi: IGetStatisticsLineDataApi = async (
 	dateInterval
 ) => {
 
+	console.log(object,
+		intervalsCategoryOptionsKey,
+		intervalsOptionsKey,
+		channel,
+		dateInterval)
+
 	if (object.type === 'wavelet') {
 		return GetStatisticsLineDataApiWavelet(object, intervalsCategoryOptionsKey, intervalsOptionsKey, channel, dateInterval);
 	}
-	if (object.type === 'fft' || object.type === 'FFT_Checker'|| object.type === 'fft-3ch' || object.type === 'Checker-3ch') {
+	if (object.type === 'fft' || object.type === 'FFT_Checker' || object.type === 'fft-3ch' || object.type === 'Checker-3ch') {
 		return GetStatisticsLineDataApiFFT(object, intervalsCategoryOptionsKey, intervalsOptionsKey, channel, dateInterval);
 	}
 

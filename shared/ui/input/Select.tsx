@@ -49,8 +49,8 @@ const SelectInput = ({
 	};
 
 	useEffect(() => {
-		if (options.filter(t => t.value == value?.value).length == 0) {
-			setValue(options[0]);
+		if (options.filter(t => t.value == value?.value && t.label == value?.label).length == 0) {
+			handleSelect(options[0]);
 		}
 	}, [options]);
 
