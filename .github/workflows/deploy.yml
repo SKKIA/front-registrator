@@ -43,6 +43,6 @@ jobs:
             npm install
             npm run build
             echo "Restarting application: $APP_NAME"
-            pm2 restart $APP_NAME  
+            pm2 restart all
             pm2 save
           EOF
