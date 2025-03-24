@@ -47,7 +47,7 @@ const fftSettingsDTO: IStatisticsLineChartObjectConfigDTO = {
 	defaultSettings: {
 		chanel: 0,
 		intervalsCategoryOptionsKey: "16iv",
-		intervalsOptionsKey: "mean_value",
+		intervalsOptionsKey: "0",
 		dateInterval: ["one_day_ago", "now"],
 	},
 	intervalsOptions: [
@@ -58,7 +58,6 @@ const fftSettingsDTO: IStatisticsLineChartObjectConfigDTO = {
 	],
 	partitionLabels: {
 		"16iv": [
-			{key: "mean_value", label: "Среднее значение"},
 			{key: "0", label: "0-1кГц"},
 			{key: "1", label: "1-2кГц"},
 			{key: "2", label: "2-3кГц"},
@@ -77,7 +76,6 @@ const fftSettingsDTO: IStatisticsLineChartObjectConfigDTO = {
 			{key: "15", label: "15-16кГц"},
 		],
 		"32iv": [
-			{key: "mean_value", label: "Среднее значение"},
 			{key: "0", label: "0.0-0.5кГц"},
 			{key: "1", label: "0.5-1.0кГц"},
 			{key: "2", label: "1.0-1.5кГц"},
@@ -112,7 +110,6 @@ const fftSettingsDTO: IStatisticsLineChartObjectConfigDTO = {
 			{key: "31", label: "15.5-16.0кГц"},
 		],
 		"64iv": [
-			{key: "mean_value", label: "Среднее значение"},
 			{key: "0", label: "0.0-0.25кГц"},
 			{key: "1", label: "0.25-0.5кГц"},
 			{key: "2", label: "0.5-0.75кГц"},
@@ -179,7 +176,6 @@ const fftSettingsDTO: IStatisticsLineChartObjectConfigDTO = {
 			{key: "63", label: "15.75-16.0кГц"},
 		],
 		"128iv": [
-			{key: "mean_value", label: "Среднее значение"},
 			{key: "0", label: "0.0-0.125кГц"},
 			{key: "1", label: "0.125-0.25кГц"},
 			{key: "2", label: "0.25-0.375кГц"},
@@ -316,7 +312,7 @@ const fft3chSettingsDTO: IStatisticsLineChartObjectConfigDTO = {
 	defaultSettings: {
 		chanel: 0,
 		intervalsCategoryOptionsKey: "16iv",
-		intervalsOptionsKey: "mean_value",
+		intervalsOptionsKey: "0",
 		dateInterval: ["one_day_ago", "now"],
 	},
 	intervalsOptions: [
@@ -327,7 +323,6 @@ const fft3chSettingsDTO: IStatisticsLineChartObjectConfigDTO = {
 	],
 	partitionLabels: {
 		"16iv": [
-			{key: "mean_value", label: "Среднее значение"},
 			{key: "0", label: "0-1кГц"},
 			{key: "1", label: "1-2кГц"},
 			{key: "2", label: "2-3кГц"},
@@ -346,7 +341,6 @@ const fft3chSettingsDTO: IStatisticsLineChartObjectConfigDTO = {
 			{key: "15", label: "15-16кГц"},
 		],
 		"32iv": [
-			{key: "mean_value", label: "Среднее значение"},
 			{key: "0", label: "0.0-0.5кГц"},
 			{key: "1", label: "0.5-1.0кГц"},
 			{key: "2", label: "1.0-1.5кГц"},
@@ -381,7 +375,6 @@ const fft3chSettingsDTO: IStatisticsLineChartObjectConfigDTO = {
 			{key: "31", label: "15.5-16.0кГц"},
 		],
 		"64iv": [
-			{key: "mean_value", label: "Среднее значение"},
 			{key: "0", label: "0.0-0.25кГц"},
 			{key: "1", label: "0.25-0.5кГц"},
 			{key: "2", label: "0.5-0.75кГц"},
@@ -448,7 +441,6 @@ const fft3chSettingsDTO: IStatisticsLineChartObjectConfigDTO = {
 			{key: "63", label: "15.75-16.0кГц"},
 		],
 		"128iv": [
-			{key: "mean_value", label: "Среднее значение"},
 			{key: "0", label: "0.0-0.125кГц"},
 			{key: "1", label: "0.125-0.25кГц"},
 			{key: "2", label: "0.25-0.375кГц"},
@@ -584,20 +576,16 @@ const CheckerSettingsDTO: IStatisticsLineChartObjectConfigDTO = {
 	channelsCnt: 1,
 	defaultSettings: {
 		chanel: 0,
-		intervalsCategoryOptionsKey: "meanValue",
-		intervalsOptionsKey: "mean_value",
+		intervalsCategoryOptionsKey: "signalRms",
+		intervalsOptionsKey: "1SR",
 		dateInterval: ["one_day_ago", "now"],
 	},
 	intervalsOptions: [
-		{intervalsCnt: 1, key: "meanValue", label: "среднее"},
 		{intervalsCnt: 1, key: "signalRms", label: "среднеквадратичное значение сигнала"},
 		{intervalsCnt: 40, key: "intervalRms", label: "среднеквадратичное значение интервала"},
 		{intervalsCnt: 41, key: "intervalQuantile", label: "квантиль интервала"},
 	],
 	partitionLabels: {
-		"meanValue": [
-			{key: "mean_value", label: "Среднее значение"},
-		],
 		"signalRms": [
 			{key: "1SR", label: "1 значение signalRms"},
 		],
@@ -693,19 +681,15 @@ const Checker3chSettingsDTO: IStatisticsLineChartObjectConfigDTO = {
 	defaultSettings: {
 		chanel: 0,
 		intervalsCategoryOptionsKey: "signalRms",
-		intervalsOptionsKey: "mean_value",
+		intervalsOptionsKey: "1SR",
 		dateInterval: ["one_day_ago", "now"],
 	},
 	intervalsOptions: [
-		{intervalsCnt: 1, key: "meanValue", label: "среднее"},
 		{intervalsCnt: 1, key: "signalRms", label: "signalRms"},
 		{intervalsCnt: 40, key: "intervalRms", label: "intervalRms"},
 		{intervalsCnt: 41, key: "intervalQuantile", label: "intervalQuantile"},
 	],
 	partitionLabels: {
-		"meanValue": [
-			{key: "mean_value", label: "Среднее значение"},
-		],
 		"signalRms": [
 			{key: "1SR", label: "1 значение signalRms"},
 		],
