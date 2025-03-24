@@ -53,13 +53,18 @@ export async function getApi<ApiResult>(
 export async function postApi<ApiResult>(
 	address: string,
 	queue: { [key: string]: string } | undefined,
+	body: Object | undefined,
 ): Promise<IResult<ApiResult>> {
 	return getApiData({
 		back_api_site: BACK_API_SITE + address + ((queue === undefined) ? "" : "?" + getApiQueue(queue)),
 		RequestInit: {
+			headers: {
+				'Content-Type': 'application/json',
+			},
 			method: 'POST',
 			cache: "no-store",
-			credentials: 'include'
-		}
+			credentials: 'include',
+			body: JSON.stringify(body),
+		},
 	})
 }
