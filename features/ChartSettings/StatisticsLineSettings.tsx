@@ -31,7 +31,7 @@ export const StatisticsLineSettings = (
 			chanel: chanel,
 			intervalsCategoryOptionsKey: intervalsCategoryOptionsKey,
 			intervalsOptionsKey: intervalsOptionsKey,
-			getDateInterval: ()=>[moment(dateInterval[0]), moment(dateInterval[1])]
+			getDateInterval: () => [moment(dateInterval[0]), moment(dateInterval[1])]
 		});
 		setLoadingData(false);
 	}
