@@ -4,7 +4,7 @@ import {Typography} from "@/shared/ui/typography";
 import {PasswordInput, TextInput} from "@/shared/ui/input";
 import {CButton} from "@/shared/ui/button";
 import Link from "next/link";
-import {AUTHORIZATION_SITE, FROM_AUTH_REDIRECT, REGISTRATION_SITE} from "@/config/links";
+import {AUTHORIZATION_SITE, FROM_AUTH_REDIRECT} from "@/config/links";
 import {redirect} from "next/navigation";
 import {registerUser} from "@/helpers/registerUser";
 import ErrorMessage from "@/shared/message/error";
@@ -14,7 +14,6 @@ export default function RegisterWidget() {
 	const [username, setUsername] = useState("");
 	const [password, setPassword] = useState("");
 	const [passwordConfirm, setPasswordConfirm] = useState("");
-	const [firstObjectId, setFirstObjectId] = useState("");
 	const [errorText, setErrorText] = useState<string>();
 	const [doRedirect, setDoRedirect] = useState(false);
 
@@ -24,10 +23,10 @@ export default function RegisterWidget() {
 
 	const onSubmit = async () => {
 		if (passwordConfirm != password) {
-			alert("Пароли не совпадают")
+			setErrorText("Пароли не совпадают");
 			return
 		}
-		const state = await registerUser(username, password, firstObjectId)
+		const state = await registerUser(username, password)
 		if (state != "ok") {
 			if (state == "RegisterApi: registration failed with an error: creation of a new user failed") {
 				setErrorText("Произошла ошибка, вероятно логин занят");
@@ -35,6 +34,7 @@ export default function RegisterWidget() {
 			}
 			setErrorText("Произошла ошибка, смотри консоль");
 			console.error("login error: " + state)
+			return
 		}
 		setErrorText(undefined)
 		setDoRedirect(true)
@@ -51,8 +51,6 @@ export default function RegisterWidget() {
 											 onChange={e => setPassword(e.target.value)}/>
 				<PasswordInput labelText="Подтверждение пароля" className=" "
 											 onChange={e => setPasswordConfirm(e.target.value)}/>
-				<TextInput labelText="ID устройства" className=" "
-									 onChange={e => setFirstObjectId(e.target.value)}/>
 			</div>
 			{errorText && <ErrorMessage text={errorText}/>}
 			<div className={"flex flex-col gap-2"}>

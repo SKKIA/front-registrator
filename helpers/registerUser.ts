@@ -1,8 +1,8 @@
 import {RegisterApi} from "@/api/login";
 import {userStore} from "@/stores";
 
-export const registerUser = async (username: string, password: string, firstObjectId: string) => {
-	const registerState = await RegisterApi(username, password, firstObjectId);
+export const registerUser = async (username: string, password: string) => {
+	const registerState = await RegisterApi(username, password);
 	if (registerState.status != "ok") {
 		return "RegisterApi: " + registerState.message;
 	}
