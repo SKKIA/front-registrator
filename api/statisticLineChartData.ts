@@ -48,6 +48,7 @@ export const GetStatisticsLineDataApiWavelet: IGetStatisticsLineDataApi = async 
 		object.type, intervalsCategoryOptionsKey, intervalsOptionsKey);
 	const res = await getApi<IGetStatisticsLineDataApiApiResponseWavelet>(
 		"get_wavelet_data",
+		undefined,
 		{
 			id: object.id,
 			target: StatisticsLineChartObjectConfigsDict[object.type].partitionLabels![intervalsCategoryOptionsKey][intervalsOptionsIndex].key,
@@ -106,6 +107,7 @@ async function GetStatisticsLineDataApiFFT_mean(
 }> {
 	const res = await getApi<IGetStatisticsLineDataApiApiResponseFFT>(
 		"get_mean_data",
+		undefined,
 		{
 			id: object.id,
 			from: dateInterval[0].toISOString(),
@@ -129,7 +131,8 @@ export const GetStatisticsLineDataApiFFT: IGetStatisticsLineDataApi = async (
 		.find(t => t.key == intervalsCategoryOptionsKey)!.intervalsCnt;
 	const interval = parseInt(intervalsOptionsKey) + num_intervals * channel;
 	const res = await getApi<IGetStatisticsLineDataApiApiResponseFFT>(
-		'get_interval_data', {
+		'get_interval_data',
+		undefined, {
 			id: object.id,
 			from: dateInterval[0].toISOString(),
 			to: dateInterval[1].toISOString(),

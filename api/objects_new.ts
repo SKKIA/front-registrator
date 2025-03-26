@@ -7,6 +7,7 @@ type INewObjectApi = {
 export const NewObjectApi: INewObjectApi = async (id) => {
 	const res = await postApi<null>(
 		"authenticate",
+		undefined,
 		{id: id}
 	);
 	return {status: res.status, message: res.message}

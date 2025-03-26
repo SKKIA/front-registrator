@@ -15,7 +15,9 @@ interface IGetAllObjectsApiResponse {
 
 export const get_checker_state: IGetObjectStateApi = async (id) => {
 	const res = await getApi<IGetAllObjectsApiResponse>(
-		"get_checker_state", {id: id, time: new Date().toISOString()}
+		"get_checker_state",
+		undefined,
+		{id: id, time: new Date().toISOString()}
 	);
 	if (!res.data) {
 		return {status: res.status, message: res.message, state: {title: ""}}
@@ -36,6 +38,8 @@ type IUpdateObjectStateApi = {
 
 export const update_checker_state: IUpdateObjectStateApi = async (id, state) => {
 	return await getApi<IGetAllObjectsApiResponse>(
-		"set_checker_state", {id: id, state: state.title}
+		"set_checker_state",
+		undefined,
+		{id: id, state: state.title}
 	);
 };

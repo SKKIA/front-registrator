@@ -32,6 +32,7 @@ export interface IGetLastUpdateDataApiResponseFFT {
 const GetLastUpdateDataApiWavelet: IGetLastUpdateDataApi = async (object, num_intervals, chanel) => {
 	const res = await getApi<IGetLastUpdateDataApiResponseWavelet>(
 		"get_current_data",
+		undefined,
 		{id: object.id, num_intervals: num_intervals.toString()}
 	)
 	if (res.status != "ok" || res.data == undefined)
@@ -48,6 +49,7 @@ const GetLastUpdateDataApiWavelet: IGetLastUpdateDataApi = async (object, num_in
 const GetLastUpdateDataApiFFT: IGetLastUpdateDataApi = async (object, num_intervals, chanel) => {
 	const res = await getApi<IGetLastUpdateDataApiResponseFFT>(
 		"get_current_data",
+		undefined,
 		{id: object.id, num_intervals: num_intervals.toString()}
 	)
 	if (res.status != "ok" || res.data == undefined)
@@ -60,6 +62,7 @@ const GetLastUpdateDataApiFFT: IGetLastUpdateDataApi = async (object, num_interv
 const GetLastUpdateDataApiFFT3Ch: IGetLastUpdateDataApi = async (object, num_intervals, channel) => {
 	const res = await getApi<IGetLastUpdateDataApiResponseFFT>(
 		"get_current_data",
+		undefined,
 		{id: object.id, num_intervals: num_intervals.toString()}
 	)
 

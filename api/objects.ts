@@ -76,7 +76,8 @@ interface IGetObjectApiResponse {
 
 export const GetObjectApi: IGetObjectApi = async (id) => {
 	const res = await getApi<IGetObjectApiResponse>(
-		"get_checker_info", {id: id}
+		"get_checker_info",
+		undefined,{id: id}
 	);
 
 	if (!res.data) {
@@ -108,7 +109,8 @@ export const GetObjectApi: IGetObjectApi = async (id) => {
 
 export async function UpdateObjectApi(object: IObject) {
 	const res = await postApi(
-		"set_checker_config", {
+		"set_checker_config",
+		undefined, {
 			id: object.id,
 			checkerType: object.type, //todo: rename
 			coefficient: object.ratio.toString(),
