@@ -39,13 +39,15 @@ export const getApiData = async <T>({back_api_site, RequestInit}: IProps): Promi
 export async function getApi<ApiResult>(
 	address: string,
 	queue: { [key: string]: string } | undefined,
+	body: Object | undefined,
 ): Promise<IResult<ApiResult>> {
 	return getApiData({
 		back_api_site: BACK_API_SITE + address + ((queue === undefined) ? "" : "?" + getApiQueue(queue)),
 		RequestInit: {
 			method: 'GET',
 			cache: "no-store",
-			credentials: 'include'
+			credentials: 'include',
+			body: JSON.stringify(body),
 		}
 	})
 }

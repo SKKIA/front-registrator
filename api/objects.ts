@@ -19,11 +19,39 @@ interface IGetAllObjectsApiResponse {
 
 export const GetAllObjectsApi: IGetAllObjectsApi = async () => {
 	const res = await getApi<IGetAllObjectsApiResponse>(
-		"get_checkers", undefined
+		"objects", undefined, undefined
 	);
 
 	return {status: res.status, message: res.message, objects: res.data?.checkerIds}
 };
+// curl ^"https://bkmz.pro/api/objects^" ^
+// -H ^"accept: application/json^" ^
+// -H ^"accept-language: en,ru;q=0.9^" ^
+// -H ^"cookie: accessToken=eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0XzI0XzAzXzIwMjVAbWFpbC5ydSIsInJvbGVzIjpbIlJPTEVfVVNFUiJdLCJpYXQiOjE3NDI5ODI3NTksImV4cCI6MTc0MzAxODc1OX0.WrXp7QXYznf5duIhA7UznCsqBSgVJE_huywQHyXNgfY; refreshToken=eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0XzI0XzAzXzIwMjVAbWFpbC5ydSIsInJvbGVzIjpbIlJPTEVfVVNFUiJdLCJpYXQiOjE3NDI5ODI3NTksImV4cCI6MTc0MzU4NzU1OX0.Yp4vwMmcWrydLEMTZbZsG8XwLKF_JkmqEWn7X73XyeM^" ^
+// -H ^"priority: u=1, i^" ^
+// -H ^"referer: https://bkmz.pro/swagger-ui/index.html^" ^
+// -H ^"sec-ch-ua: ^\^"Not A(Brand^\^";v=^\^"8^\^", ^\^"Chromium^\^";v=^\^"132^\^", ^\^"YaBrowser^\^";v=^\^"25.2^\^", ^\^"Yowser^\^";v=^\^"2.5^\^", ^\^"YaBrowserCorp^\^";v=^\^"132.0^\^"^" ^
+// -H ^"sec-ch-ua-mobile: ?0^" ^
+// -H ^"sec-ch-ua-platform: ^\^"Windows^\^"^" ^
+// -H ^"sec-fetch-dest: empty^" ^
+// -H ^"sec-fetch-mode: cors^" ^
+// -H ^"sec-fetch-site: same-origin^" ^
+// -H ^"user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.0.0 YaBrowser/25.2.0.0 Safari/537.36^"
+//
+// curl ^"https://bkmz.pro/api/objects^" ^
+// -H ^"accept: */*^" ^
+// -H ^"accept-language: en,ru;q=0.9^" ^
+// -H ^"origin: https://localhost:3000^" ^
+// -H ^"priority: u=1, i^" ^
+// -H ^"referer: https://localhost:3000/^" ^
+// -H ^"sec-ch-ua: ^\^"Not A(Brand^\^";v=^\^"8^\^", ^\^"Chromium^\^";v=^\^"132^\^", ^\^"YaBrowser^\^";v=^\^"25.2^\^", ^\^"Yowser^\^";v=^\^"2.5^\^", ^\^"YaBrowserCorp^\^";v=^\^"132.0^\^"^" ^
+// -H ^"sec-ch-ua-mobile: ?0^" ^
+// -H ^"sec-ch-ua-platform: ^\^"Windows^\^"^" ^
+// -H ^"sec-fetch-dest: empty^" ^
+// -H ^"sec-fetch-mode: cors^" ^
+// -H ^"sec-fetch-site: cross-site^" ^
+// -H ^"user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.0.0 YaBrowser/25.2.0.0 Safari/537.36^"
+//
 
 type IGetObjectApi = {
 	(id: string): Promise<{

@@ -4,7 +4,6 @@ import {PasswordInput} from "@/shared/ui/input/Password";
 import {useState} from "react";
 import {CButton} from "@/shared/ui/button";
 import ErrorMessage from "@/shared/message/error";
-import {userStore} from "@/stores";
 import {ChangePasswordApi} from "@/api/login";
 import SuccessMessage from "@/shared/message/success";
 
@@ -21,23 +20,13 @@ export default function Page() {
 			setErrorMessage("Пароли не совпадают");
 			return;
 		}
-		const LoginRes = await userStore.loadUser(userStore.user?.login || "", oldPassword);
-		if (LoginRes.status == "unlogin") {
-			setErrorMessage("Неверный старый пароль")
-			return
-		}
-		if (LoginRes.status == "error") {
-			setErrorMessage("Произошла ошибка: " + LoginRes.message)
-			return
-		}
-		const ChPassRes = await ChangePasswordApi(newPassword);
-		if (ChPassRes.status != "ok") {
-			setErrorMessage("Что то пошло не так " + LoginRes.message)
+		const chPassRes = await ChangePasswordApi(oldPassword, newPassword);
+		if (chPassRes.status != "ok") {
+			setErrorMessage("Что то пошло не так " + chPassRes.message)
 			return
 		}
 		setSuccessMessage("Пароль успешно изменён")
 		setErrorMessage(undefined)
-
 	}
 
 	return (
