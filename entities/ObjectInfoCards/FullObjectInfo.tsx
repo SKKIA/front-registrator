@@ -7,7 +7,7 @@ type IObjectInfoCardObject = {
 	state: IRegistratorState,
 	ratio: number,
 	type: string,
-	memoryResource: string
+	memoryState: string
 }
 
 export function FullObjectInfoCard({object}: { object: IObjectInfoCardObject }) {
@@ -18,7 +18,7 @@ export function FullObjectInfoCard({object}: { object: IObjectInfoCardObject }) 
 			{name: "Состояние", value: RegistratorStateToString(object.state)},
 			{name: "Тип оборудования", value: object.type},
 			{name: "Коэффициент", value: object.ratio.toString()},
-			{name: "Ресурс памяти", value: object.memoryResource},
+			{name: "Ресурс памяти", value: object.memoryState},
 		]}/>
 	);
 }
