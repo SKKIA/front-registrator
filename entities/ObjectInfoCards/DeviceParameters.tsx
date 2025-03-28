@@ -95,8 +95,8 @@ export function DeviceParameters({object, setObject}: {
 
 			<Typography size={"h4"} style={HeaderStyle}>Дополнительное</Typography>
 			<DataRowRead
-				label={IObjectKeyToRussianLabel.memoryResource}
-				value={object.memoryResource}/>
+				label={IObjectKeyToRussianLabel.memoryState}
+				value={object.memoryState}/>
 			<DataRowEdit
 				label={IObjectKeyToRussianLabel.periodCollectDate}
 				value={object.periodCollectDate.toString()}

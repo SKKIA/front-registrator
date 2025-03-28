@@ -11,7 +11,7 @@ export function SimpleObjectInfo({object}: { object: IObject }) {
 			{name: "Тип оборудования", value: object.type},
 			{name: "Периодичность сбора данных, сек", value: object.periodCollectDate.toString()},
 			{name: "Коэффициент", value: object.ratio.toString()},
-			{name: "Ресурс памяти", value: object.memoryResource},
+			{name: "Ресурс памяти", value: object.memoryState},
 			{name: "Единицы измерения", value: object.measurementUnit},
 		]}/>
 	);

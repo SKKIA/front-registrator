@@ -7,7 +7,7 @@ export type IObject = {
 	type: string;
 
 	comment: string
-	memoryResource: string;
+	memoryState: string;
 	periodCollectDate: number; // seconds
 	ratio: number;
 
@@ -22,7 +22,7 @@ export const IObjectKeyToRussianLabel: { [key in keyof IObject]: string } = {
 	type: "Тип оборудования",
 
 	comment: "Комментарий",
-	memoryResource: "Состояние памяти",
+	memoryState: "Состояние памяти",
 	periodCollectDate: "Частота сбора данных, сек",
 	ratio: "Коэффициент",
 

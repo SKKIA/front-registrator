@@ -1,9 +1,17 @@
-const stateDict: { [index: number]: string } = {
-	0: 'Ошибка монтирования',
-	1: 'Ошибка открытия файла',
-	2: 'Ошибка записи',
-	3: 'Ошибка ротации лога',
-	4: 'Ок',
+const memoryStateDict: { [index: string]: string } = {
+	MOUNT_ERROR: 'Ошибка монтирования',
+	FILE_OPEN_ERROR: 'Ошибка открытия файла',
+	WRITE_ERROR: 'Ошибка записи',
+	LOG_ROTATION_ERROR: 'Ошибка ротации лога',
+	OK: 'Ок',
 }
 
-export const SdStateFromDto = (state: number) => stateDict[state];
+export enum IMemoryStateDTO {
+	MOUNT_ERROR = 'MOUNT_ERROR',         // Ошибка монтирования
+	FILE_OPEN_ERROR = 'FILE_OPEN_ERROR', // Ошибка открытия файла
+	WRITE_ERROR = 'WRITE_ERROR',         // Ошибка записи
+	LOG_ROTATION_ERROR = 'LOG_ROTATION_ERROR', // Ошибка ротации лога
+	OK = 'OK',                           // Успешное выполнение
+}
+
+export const SdStateFromDto = (state: IMemoryStateDTO) => memoryStateDict[state];

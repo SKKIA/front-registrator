@@ -36,15 +36,16 @@ export const getApiData = async <T>({back_api_site, RequestInit}: IProps): Promi
 	}
 }
 
-export async function getApi<ApiResult>(
+async function requestApi<ApiResult>(
 	address: string,
-	queue: { [key: string]: string } | undefined,
-	body: Object | undefined,
+	method: 'GET' | 'POST' | 'PUT',
+	queue?: { [key: string]: string } | undefined,
+	body?: Object | undefined,
 ): Promise<IResult<ApiResult>> {
 	return getApiData({
 		back_api_site: BACK_API_SITE + address + ((queue === undefined) ? "" : "?" + getApiQueue(queue)),
 		RequestInit: {
-			method: 'GET',
+			method: method,
 			cache: "no-store",
 			credentials: 'include',
 			body: JSON.stringify(body),
@@ -52,21 +53,26 @@ export async function getApi<ApiResult>(
 	})
 }
 
+export async function getApi<ApiResult>(
+	address: string,
+	queue?: { [key: string]: string } | undefined,
+	body?: Object | undefined,
+): Promise<IResult<ApiResult>> {
+	return requestApi(address, "GET", queue, body);
+}
+
 export async function postApi<ApiResult>(
 	address: string,
-	queue: { [key: string]: string } | undefined,
-	body: Object | undefined,
+	queue?: { [key: string]: string } | undefined,
+	body?: Object | undefined,
 ): Promise<IResult<ApiResult>> {
-	return getApiData({
-		back_api_site: BACK_API_SITE + address + ((queue === undefined) ? "" : "?" + getApiQueue(queue)),
-		RequestInit: {
-			headers: {
-				'Content-Type': 'application/json',
-			},
-			method: 'POST',
-			cache: "no-store",
-			credentials: 'include',
-			body: JSON.stringify(body),
-		},
-	})
+	return requestApi(address, "POST", queue, body);
+}
+
+export async function putApi<ApiResult>(
+	address: string,
+	queue?: { [key: string]: string } | undefined,
+	body?: Object | undefined,
+): Promise<IResult<ApiResult>> {
+	return requestApi(address, "PUT", queue, body);
 }
