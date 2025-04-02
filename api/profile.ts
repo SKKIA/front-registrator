@@ -5,7 +5,7 @@ interface IChangePasswordApi {
 }
 
 export const ChangePasswordApi: IChangePasswordApi = async (oldPassword, newPassword) =>
-	await postApi<null>("user/change_password", undefined, {oldPassword: oldPassword, newPassword: newPassword});
+	await postApi<null>("user/change_password", undefined, {old_password: oldPassword, new_password: newPassword});
 
 interface IGetUserApi {
 	(): Promise<{ status: IApiResponseStatus, message?: IApiResponseMessage, email?: string }>
