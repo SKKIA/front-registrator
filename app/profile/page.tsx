@@ -13,7 +13,7 @@ export default function Page() {
 	const [redirectToLogin, setRedirectToLogin] = useState(false);
 
 	const LogOut = async () => {
-		await LogOutApi();//ещё не сделано на back
+		await LogOutApi();
 		setRedirectToLogin(true);
 	}
 

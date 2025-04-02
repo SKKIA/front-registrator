@@ -4,8 +4,8 @@ import {PasswordInput} from "@/shared/ui/input/Password";
 import {useState} from "react";
 import {CButton} from "@/shared/ui/button";
 import ErrorMessage from "@/shared/message/error";
-import {ChangePasswordApi} from "@/api/login";
 import SuccessMessage from "@/shared/message/success";
+import {ChangePasswordApi} from "@/api/profile";
 
 export default function Page() {
 

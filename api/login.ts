@@ -28,14 +28,6 @@ export const RegisterApi: IRegisterApi = async (login, password) => {
 	return {status: res.status, message: res.message}
 };
 
-interface IChangePasswordApi {
-	(oldPassword: string, newPassword: string): Promise<{ status: IApiResponseStatus, message?: IApiResponseMessage, }>
-}
-
-export const ChangePasswordApi: IChangePasswordApi = async (oldPassword, newPassword) =>
-	await postApi<null>("user/change_password", undefined, {oldPassword: oldPassword, newPassword: newPassword});
-
-
 interface ILogOutApi {
 	(): Promise<{ status: IApiResponseStatus, message?: IApiResponseMessage, }>
 }
