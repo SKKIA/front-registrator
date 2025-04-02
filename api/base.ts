@@ -49,6 +49,10 @@ async function requestApi<ApiResult>(
 			cache: "no-store",
 			credentials: 'include',
 			body: JSON.stringify(body),
+			headers: {
+				'Accept': 'application/json',
+				'Content-Type': 'application/json'
+			},
 		}
 	})
 }
