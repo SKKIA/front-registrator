@@ -4,6 +4,8 @@
  * Он сохраняет данные авторизованного пользователя в localStorage и проверяет валидность сессии.
  */
 
+const CacheUserTime = 60 * 1000; // 1 минута
+
 import {makeAutoObservable} from "mobx";
 import {LoginApi} from "@/api/login";
 import moment from "moment";
@@ -26,21 +28,27 @@ class UserStore {
 	 */
 	constructor() {
 		makeAutoObservable(this);
+		this.initializeStore();
+	}
+
+	private async initializeStore() {
+
 		if (typeof window !== 'undefined') {
 			this.loadUserFromLocalStorage();
 		}
+
 		// Проверяем валидность сессии через API при инициализации
-		if (this.user) {
+		if (!this.user || moment().diff(this.user?.lastCheck) > CacheUserTime) {
 			GetUserApi().then(res => {
 				if (res.status === 'ok') {
+					this.setUser({login: res.email!, lastCheck: moment(), isAuthenticated: true})
 					this.updateLastCheck();
 				} else {
 					this.setUser({...this.user as ISaveUser, isAuthenticated: false});
 				}
-			})
-				.catch(() => {
-					this.setUser({...this.user as ISaveUser, isAuthenticated: false});
-				});
+			}).catch(() => {
+				this.setUser({...this.user as ISaveUser, isAuthenticated: false});
+			});
 		}
 	}
 
