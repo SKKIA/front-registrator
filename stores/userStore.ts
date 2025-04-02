@@ -7,14 +7,13 @@
 import {makeAutoObservable} from "mobx";
 import {LoginApi} from "@/api/login";
 import moment from "moment";
+import {GetUserApi} from "@/api/profile";
 
 interface ISaveUser {
 	login: string;
 	lastCheck: moment.Moment;
 	isAuthenticated: boolean;
 }
-
-const CacheUserTime = 60 * 1000 * 5; // 5 минут
 
 class UserStore {
 	// Авторизованный пользователь или null, если пользователь не авторизован
@@ -30,8 +29,18 @@ class UserStore {
 		if (typeof window !== 'undefined') {
 			this.loadUserFromLocalStorage();
 		}
-		if (this.user && moment().diff(this.user?.lastCheck) > CacheUserTime) {
-			this.setUser({...this.user as ISaveUser, isAuthenticated: false});
+		// Проверяем валидность сессии через API при инициализации
+		if (this.user) {
+			GetUserApi().then(res => {
+				if (res.status === 'ok') {
+					this.updateLastCheck();
+				} else {
+					this.setUser({...this.user as ISaveUser, isAuthenticated: false});
+				}
+			})
+				.catch(() => {
+					this.setUser({...this.user as ISaveUser, isAuthenticated: false});
+				});
 		}
 	}
 
@@ -41,10 +50,11 @@ class UserStore {
 	private loadUserFromLocalStorage() {
 		const userData = localStorage.getItem('user');
 		if (userData) {
-			this.user = JSON.parse(userData);
-			if (this.user) {
-				this.user.lastCheck = moment(this.user?.lastCheck);
-			}
+			const parsedUser = JSON.parse(userData);
+			this.user = {
+				...parsedUser,
+				lastCheck: moment(parsedUser.lastCheck),
+			};
 		}
 	}
 
