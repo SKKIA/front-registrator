@@ -31,7 +31,7 @@ export default function Page() {
 
 	const loadObject = async () => {
 		const res = await objectsStore.loadObject(objectId);
-		if (res == "Not authenticated" || res == "unlogin") {
+		if (res == "unlogin") {
 			setToLogin(true);
 			return
 		}

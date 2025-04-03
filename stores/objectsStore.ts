@@ -33,7 +33,7 @@ class ObjectsStore {
 
 	updateObject = async (object: IObject) => {
 		if (!this.userStore.isAuthenticated)
-			return "Not authenticated"
+			return "unlogin"
 		const res = await UpdateObjectApi(object);
 		if (res.status != "ok") {
 			return res.status;
@@ -43,7 +43,7 @@ class ObjectsStore {
 
 	loadObject = async (id: string) => {
 		if (!this.userStore.isAuthenticated)
-			return "Not authenticated"
+			return "unlogin"
 
 		const res = await GetObjectApi(id);
 		if (res.status == "ok" && res.object) {
