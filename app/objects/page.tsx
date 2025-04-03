@@ -47,8 +47,8 @@ export default function Page() {
 
 	if (toLogin || toLogin1) return redirect(AUTHORIZATION_SITE)
 	if (isLoadingObjects || objectIds.length == 0) return "loading objects"
-	return <main className={"flex row justify-between px-10 md:px-[150px] w-full h-full"}>
-		<div>
+	return <main className={"flex row justify-between px-10 md:px-[100px] w-full h-full"}>
+		<div className="w-max">
 			<div className="mt-10 text-center sm:text-left">
 				<Typography size="h1">Объекты</Typography>
 			</div>
@@ -67,8 +67,8 @@ export default function Page() {
           </div>
 			}
 		</div>
-		<div className={'image self-center invisible w-0 sm:visible sm:w-auto'}>
-			<Image src="/noute.svg" alt="image placeholder" width={800} height={5000}/>
+		<div className={'relative image flex self-center invisible w-full min-w-[500px] min-h-[500px] md:visible'}>
+			<Image src="/noute.svg" alt="image placeholder" fill/>
 		</div>
 	</main>
 }

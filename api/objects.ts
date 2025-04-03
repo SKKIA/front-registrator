@@ -1,4 +1,4 @@
-import {getApi, IApiResponseMessage, IApiResponseStatus, postApi} from "@/api/base";
+import {getApi, IApiResponseMessage, IApiResponseStatus, putApi} from "@/api/base";
 import {IObject} from "@/types/registrator/Object";
 import {IRegistratorState} from "@/types/registrator/state";
 import moment from "moment";
@@ -69,7 +69,8 @@ export const GetObjectApi: IGetObjectApi = async (id) => {
 		state: state,
 		type: res.data.type,
 
-		comment: res.data.address,
+		comment: res.data.comment,
+		address: res.data.address,
 		memoryState: SdStateFromDto(res.data.memoryState),
 		periodCollectDate: res.data.periodCollectDate,
 		ratio: res.data.ratio,
@@ -82,13 +83,17 @@ export const GetObjectApi: IGetObjectApi = async (id) => {
 };
 
 export async function UpdateObjectApi(object: IObject) {
-	const res = await postApi(
-		"set_checker_config",
+	const res = await putApi(
+		`object/${object.id}`,
 		undefined, {
-			id: object.id,
-			checkerType: object.type, //todo: rename
-			coefficient: object.ratio.toString(),
-			frequency: object.periodCollectDate.toString(),
+			name: object.name,
+			comment: object.comment,
+			address: object.address,
+
+			periodCollectDate: object.periodCollectDate,
+			ratio: object.ratio,
+			measurementUnit: object.measurementUnit,
+			graphUpdateFrequency: object.graphUpdateFrequency,
 		}
 	);
 	return {status: res.status, message: res.message}

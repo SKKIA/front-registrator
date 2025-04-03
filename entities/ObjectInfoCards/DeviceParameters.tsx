@@ -79,24 +79,33 @@ export function DeviceParameters({object, setObject}: {
 	return (
 		<div className="DeviceParameters flex flex-col gap-2">
 
-			<Typography size={"h4"} style={HeaderStyle}>Основное</Typography>
+			<Typography size={"h3"} style={HeaderStyle}>Основное</Typography>
 			<DataRowRead label={IObjectKeyToRussianLabel.id} value={object.id}/>
 			<DataRowEdit
 				label={IObjectKeyToRussianLabel.name}
 				value={object.name}
 				setNewValueCallback={v => updateParameters("name", v)}/>
-			<DataRowEdit
+			<DataRowRead
 				label={IObjectKeyToRussianLabel.type}
-				value={object.type}
-				setNewValueCallback={v => updateParameters("type", v)}/>
+				value={object.type}/>
+
+			<Typography size={"h3"} style={HeaderStyle}>Состояние</Typography>
 			<DataRowRead
 				label={IObjectKeyToRussianLabel.state}
 				value={RegistratorStateToString(object.state)}/>
-
-			<Typography size={"h4"} style={HeaderStyle}>Дополнительное</Typography>
 			<DataRowRead
 				label={IObjectKeyToRussianLabel.memoryState}
 				value={object.memoryState}/>
+
+			<Typography size={"h3"} style={HeaderStyle}>Дополнительное</Typography>
+			<DataRowEdit
+				label={IObjectKeyToRussianLabel.comment}
+				value={object.comment}
+				setNewValueCallback={v => updateParameters("comment", v)}/>
+			<DataRowEdit
+				label={IObjectKeyToRussianLabel.address}
+				value={object.address}
+				setNewValueCallback={v => updateParameters("address", v)}/>
 			<DataRowEdit
 				label={IObjectKeyToRussianLabel.periodCollectDate}
 				value={object.periodCollectDate.toString()}
@@ -106,7 +115,7 @@ export function DeviceParameters({object, setObject}: {
 				value={object.ratio.toString()}
 				setNewValueCallback={v => updateParameters("ratio", parseInt(v))}/>
 
-			<Typography size={"h4"} style={HeaderStyle}>Настройка графика</Typography>
+			<Typography size={"h3"} style={HeaderStyle}>Настройка графика</Typography>
 			<DataRowEdit
 				label={IObjectKeyToRussianLabel.measurementUnit}
 				value={object.measurementUnit}
