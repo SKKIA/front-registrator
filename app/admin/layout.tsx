@@ -16,7 +16,9 @@ export default function RootLayout({children}: {
 	return (
 		<div className="h-screen flex flex-col">
 			<HeaderAdmin/>
-			{children}
+			<div className={"px-[100px] pt-[40px]"}>
+				{children}
+			</div>
 			<Footer/>
 		</div>
 

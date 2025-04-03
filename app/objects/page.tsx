@@ -21,7 +21,7 @@ export default function Page() {
 		if (!selectedId)
 			return
 		const res = await objectsStore.loadObject(selectedId);
-		if (res == "Not authenticated" || res == "unlogin") {
+		if (res == "unlogin") {
 			setToLogin(true);
 			return
 		}
@@ -31,7 +31,7 @@ export default function Page() {
 	const updateObject = async (object: IObject) => {
 		setSelectedObject(object);
 		const res = await objectsStore.updateObject(object);
-		if (res == "Not authenticated" || res == "unlogin") {
+		if (res == "unlogin") {
 			setToLogin(true);
 			return
 		}

@@ -11,7 +11,7 @@ export default function AdminMainPage() {
 		variant: "link", size: "sm", style: {width: 200}
 	} as IButtonProps;
 
-	return <main className="flex flex-col container mx-24 pt-[40px]">
+	return <main className="flex flex-col container">
 		<Typography size={"h1"}> Панель администратора </Typography>
 
 		<div className="content mt-10">
