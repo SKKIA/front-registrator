@@ -16,7 +16,8 @@ export default function RootLayout({children}: {
 	return (
 		<div>
 			<Typography size={"h1"}>Панель администратора - управление пользователями</Typography>
-			<Navigation />
+			<Navigation/>
+			<div className="h-10"/>
 			{children}
 		</div>
 

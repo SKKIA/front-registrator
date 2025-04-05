@@ -56,6 +56,7 @@ class UserStore {
 	 * Загружает данные пользователя из localStorage и парсит их в объект ISaveUser.
 	 */
 	private loadUserFromLocalStorage() {
+		if (typeof window === 'undefined') return;
 		const userData = localStorage.getItem('user');
 		if (userData) {
 			const parsedUser = JSON.parse(userData);
@@ -86,6 +87,7 @@ class UserStore {
 	 * @param user - Данные пользователя для сохранения.
 	 */
 	setUser(user: ISaveUser) {
+		if (typeof window === 'undefined') return;
 		this.user = user;
 		localStorage.setItem('user', JSON.stringify(user));
 	}

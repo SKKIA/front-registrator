@@ -6,7 +6,7 @@ import Image from "next/image"
 import {TextInput} from "@/shared/ui/input";
 import SimpleLoader from "@/shared/ui/loader/Simple";
 
-function DataRowRead({label, value}: { label: string, value: string }) {
+export function DataRowRead({label, value}: { label: string, value: string }) {
 	return (
 		<div className="DataRow flex h-8 items-center gap-1">
 			<Typography size={'p'} bold>{label}:</Typography>
