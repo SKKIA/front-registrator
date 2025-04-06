@@ -1,2 +1,2 @@
-const AdminUsersPage = () => <></>;
-export default AdminUsersPage;
+const AdminObjectsPage = () => <></>;
+export default AdminObjectsPage;

@@ -11,7 +11,9 @@ export const ADMIN_MAIN_PAGE = "/admin"
 export const ADMIN_USERS_PAGE = "/admin/users"
 export const ADMIN_USERS_ALL_PAGE = "/admin/users/all"
 export const GET_ADMIN_USER_INFO_PAGE = (username: string) => `/admin/users/${username}`;
+
 export const ADMIN_OBJECTS_PAGE = "/admin/objects"
+export const GET_ADMIN_OBJECT_INFO_PAGE = (id: string) => `/admin/objects/${id}`;
 export const ADMIN_OBJECTS_ALL_PAGE = "/admin/objects/all"
 export const ADMIN_OBJECTS_ADD_PAGE = "/admin/objects/add"
 export const ADMIN_CONFIGS_PAGE = "/admin/configs"
