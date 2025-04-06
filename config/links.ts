@@ -16,7 +16,9 @@ export const ADMIN_OBJECTS_PAGE = "/admin/objects"
 export const GET_ADMIN_OBJECT_INFO_PAGE = (id: string) => `/admin/objects/${id}`;
 export const ADMIN_OBJECTS_ALL_PAGE = "/admin/objects/all"
 export const ADMIN_OBJECTS_ADD_PAGE = "/admin/objects/add"
+
 export const ADMIN_CONFIGS_PAGE = "/admin/configs"
+export const GET_ADMIN_CONFIG_INFO_PAGE = (configName: string) => `/admin/configs/${configName}`
 
 export const AUTHORIZATION_SITE = "/login"
 export const REGISTRATION_SITE = "/register"
