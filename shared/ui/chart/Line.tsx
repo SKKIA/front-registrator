@@ -49,8 +49,8 @@ export function LineChart(
 				min: data.at(0) ? data.at(0)!.utsDate : 0,
 				max: data.at(-1) ? data.at(-1)!.utsDate : 0,
 				baseInterval: {
-					timeUnit: 'minute',
-					count: 1,
+					timeUnit: 'second',
+					count: 5,
 				},
 				renderer: am5xy.AxisRendererX.new(root, {}),
 				tooltip: am5.Tooltip.new(root, {}),
