@@ -11,7 +11,7 @@ import Link from "next/link";
 export function StatisticsLinkButton({object}: { object: string }) {
 	return (
 		<Link href={STATISTICS_SITE + "/" + object}>
-			<CButton className={"w-[270px]"} variant="link">
+			<CButton className={"w-[300px]"} variant="link">
 				Перейти к статистике
 			</CButton>
 		</Link>

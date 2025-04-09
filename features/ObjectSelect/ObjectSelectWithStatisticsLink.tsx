@@ -20,7 +20,7 @@ export function ObjectSelectWithStatisticsLink({objects, onSelect, defaultObject
 	const [selectedObject, setSelectedObject] = useState(objects[0])
 	return (
 		<div
-			className={"xl:w-[600px] flex flex-wrap flex-col sm:flex-row justify-items-start sm:justify-items-center items-center"}>
+			className={"flex flex-wrap flex-col sm:flex-row justify-items-start sm:justify-items-center items-center"}>
 			<ObjectSelect defaultObjectId={defaultObjectId} objects={objects} onSelect={o => {
 				setSelectedObject(o);
 				onSelect(o);

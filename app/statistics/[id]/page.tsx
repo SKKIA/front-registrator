@@ -59,13 +59,13 @@ export default function Page() {
 	if (isLoadingObjects || objectIds.length === 0) return "loading objects";
 	return (
 		<main className="flex flex-col w-full">
-			<section
-				className="top-section flex flex-wrap flex-row justify-between items-end border-b border-main/30 pb-12 px-5 md:px-[150px]">
+			<section className={"top-section flex flex-wrap flex-row justify-between items-start border-b " +
+				"border-main/30 py-12 px-5 md:px-[100px]"}>
 				<div className="flex flex-col w-max">
-					<div className="mt-12 text-center sm:text-left">
+					<div className="text-center sm:text-left">
 						<Typography size="h1">Данные</Typography>
 					</div>
-					<div className="mt-14 max-w-[550px]">
+					<div className="mt-14 max-w-[310px]">
 						<ObjectSelectWithStatisticsLink
 							objects={objectIds}
 							onSelect={() => void 0}
@@ -80,10 +80,10 @@ export default function Page() {
 					{object && <FullObjectInfoCard object={object}/>}
 				</div>
 			</section>
-			<section className="pt-20 w-full px-10 md:px-[150px]">
+			<section className="pt-20 w-full px-10 md:px-[100px]">
 				<LastUpdateChart objectId={objectId}/>
 			</section>
-			<section className="pt-20 w-full px-10 md:px-[150px]">
+			<section className="pt-20 w-full px-10 md:px-[100px]">
 				<StatisticsDataChart objectId={objectId}/>
 			</section>
 		</main>

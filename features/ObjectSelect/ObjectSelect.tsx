@@ -33,7 +33,7 @@ export function ObjectSelect({objects, onSelect, defaultObjectId}: IObjectSelect
 
 	return (
 		<SelectInput
-			className={"max-w-[270px]"}
+			className={"max-w-[300px] m-1"}
 			initValue={defaultObjectId ? getOption(defaultObjectId) : undefined}
 			autoSetOnSelect
 			autoCloseInSelect
