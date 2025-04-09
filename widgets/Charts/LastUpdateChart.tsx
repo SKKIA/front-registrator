@@ -33,10 +33,7 @@ export default function LastUpdateChart({objectId}: { objectId: string }) {
 	const loadData = async (_settings: INowBarSettings) => {
 		if (!object.data) return;
 
-		const num_intervals = LastUpdateChartObjectConfigsDict[object.data.type].intervalsOptions
-			.find(t => t.key === _settings.intervalsCategoryOptionsKey)!.intervalsCnt;
-
-		const res = await GetLastUpdateDataApi(object.data, num_intervals, _settings.chanel);
+		const res = await GetLastUpdateDataApi(object.data, _settings.intervalsCategoryOptionsKey, _settings.chanel);
 		if (res.status !== "ok" || !res.data) return;
 
 		let data = res.data.map(t => t * object.data!.ratio); // with ratio
