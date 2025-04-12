@@ -153,7 +153,7 @@ export const GetStatisticsLineDataApi: IGetStatisticsLineDataApi = async (
 		channel,
 		dateInterval)
 
-	if (object.type === 'wavelet') {
+	if (object.type === 'wavelet' || object.type === 'CheckerWavelet-3ch') {
 		return GetStatisticsLineDataApiWavelet(object, intervalsCategoryOptionsKey, intervalsOptionsKey, channel, dateInterval);
 	}
 	if (object.type === 'fft' || object.type === 'FFT_Checker' || object.type === 'fft-3ch' || object.type === 'Checker-3ch') {

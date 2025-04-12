@@ -42,6 +42,10 @@ const WaveletSettingsDTO: IStatisticsLineChartObjectConfigDTO = {
 		]
 	}
 }
+
+const Wavelet3ChSettingsDTO = structuredClone(WaveletSettingsDTO);
+Wavelet3ChSettingsDTO.channelsCnt = 3;
+
 const fftSettingsDTO: IStatisticsLineChartObjectConfigDTO = {
 	channelsCnt: 1,
 	defaultSettings: {
@@ -792,6 +796,7 @@ function convertSettingsDTO(dto: IStatisticsLineChartObjectConfigDTO): IStatisti
 }
 
 const WaveletSettings = convertSettingsDTO(WaveletSettingsDTO);
+const Wavelet3chSettings = convertSettingsDTO(Wavelet3ChSettingsDTO);
 const fftSettings = convertSettingsDTO(fftSettingsDTO);
 const fft3chSettings = convertSettingsDTO(fft3chSettingsDTO);
 const CheckerSettings = convertSettingsDTO(CheckerSettingsDTO);
@@ -799,6 +804,7 @@ const Checker3chSettings = convertSettingsDTO(Checker3chSettingsDTO);
 
 export const StatisticsLineChartObjectConfigsDict = {
 	"wavelet": WaveletSettings,
+	"CheckerWavelet-3ch": Wavelet3chSettings,
 	"fft": fftSettings,
 	"fft-3ch": fft3chSettings,
 	"FFT_Checker": CheckerSettings,

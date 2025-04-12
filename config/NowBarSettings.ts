@@ -192,6 +192,9 @@ const WaveletSettings: ILastUpdateChartObjectConfigDto = {
 	}
 }
 
+const Wavelet3chSettings = structuredClone(WaveletSettings);
+Wavelet3chSettings.channelsCnt = 3;
+
 export const convertNowBarSettingsDto = (dto: ILastUpdateChartObjectConfigDto): ILastUpdateChartObjectConfig => {
 	const showIntervals = dto.defaultSettings.showIntervals;
 	const IntervalsCategoryOptionsKeyToShowIntervals = {} as { [key: string]: [number, number] | undefined }
@@ -215,6 +218,7 @@ export const LastUpdateChartObjectConfigsDict = {
 	"fft-3ch": convertNowBarSettingsDto(fft3chSettings),
 	"FFT_Checker": convertNowBarSettingsDto(CheckerSettings),
 	"Checker-3ch": convertNowBarSettingsDto(Checker3chSettings),
-	"wavelet": convertNowBarSettingsDto(WaveletSettings)
+	"wavelet": convertNowBarSettingsDto(WaveletSettings),
+	"CheckerWavelet-3ch": convertNowBarSettingsDto(Wavelet3chSettings),
 } as { [key: string]: ILastUpdateChartObjectConfig };
 

@@ -80,7 +80,7 @@ const GetLastUpdateDataApiFFT3Ch: IGetLastUpdateDataApi = async (object, num_int
 
 
 export const GetLastUpdateDataApi: IGetLastUpdateDataApi = async (object, num_intervals, channel) => {
-	if (object.type === 'wavelet') {
+	if (object.type === 'wavelet' || object.type === 'CheckerWavelet-3ch') {
 		return await GetLastUpdateDataApiWavelet(object, num_intervals, channel);
 	}
 	if (object.type == 'fft' || object.type == 'FFT_Checker') {
