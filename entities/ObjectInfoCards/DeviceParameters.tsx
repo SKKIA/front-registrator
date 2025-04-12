@@ -1,66 +1,8 @@
 import {Typography} from "@/shared/ui/typography";
 import {IObject, IObjectKeyToRussianLabel} from "@/types/registrator/Object";
 import {RegistratorStateToString} from "@/types/registrator/state";
-import {useState} from "react";
-import Image from "next/image"
-import {TextInput} from "@/shared/ui/input";
-import SimpleLoader from "@/shared/ui/loader/Simple";
-
-export function DataRowRead({label, value}: { label: string, value: string }) {
-	return (
-		<div className="DataRow flex h-8 items-center gap-1">
-			<Typography size={'p'} bold>{label}:</Typography>
-			<Typography size={'p'}>{value}</Typography>
-		</div>
-	)
-}
-
-function DataRowEdit({label, value, setNewValueCallback}: {
-	label: string,
-	value: string,
-	setNewValueCallback: (value: string) => Promise<void>
-}) {
-	const [status, setStatus] = useState<"edit" | "read" | "loading">("read");
-	const [newValue, setNewValue] = useState("");
-
-	const saveClick = async () => {
-		setStatus("loading");
-		await setNewValueCallback(newValue)
-		setStatus("read");
-	}
-
-
-	if (status == "read") {
-		return (
-			<div className="DataRow flex h-8 items-center gap-1">
-				<Typography size={'p'} bold>{label}:</Typography>
-				<Typography size={'p'}>{value}</Typography>
-				<Image className="cursor-pointer" src={"/icons/PencilSquare.svg"} alt={"toEdit"}
-							 width={20} height={20} onClick={() => setStatus("edit")}
-				/>
-			</div>
-		)
-	}
-	if (status == "edit") {
-		return (
-			<div className="DataRow flex h-8 items-center gap-1">
-				<Typography size={'p'} bold>{label}:</Typography>
-				<TextInput className="w-[150px]" onChange={e => setNewValue(e.target.value)} placeholder={value}/>
-				<Image className="cursor-pointer" src={"/icons/CheckSquare.svg"} alt={"toRead"}
-							 width={20} height={20}
-							 onClick={saveClick}
-				/>
-			</div>
-		)
-	}
-	return (
-		<div className="DataRow flex h-8 items-center gap-1">
-			<Typography size={'p'} bold>{label}:</Typography>
-			<TextInput className="w-[150px]" onChange={e => setNewValue(e.target.value)} placeholder={value}/>
-			<SimpleLoader width={20} height={20}/>
-		</div>
-	)
-}
+import DataRowRead from "@/shared/ui/dataRow/DataRowRead";
+import DataRowEdit from "@/shared/ui/dataRow/DataRowEdit";
 
 const HeaderStyle = {marginTop: "8px"}
 
@@ -80,7 +22,9 @@ export function DeviceParameters({object, setObject}: {
 		<div className="DeviceParameters flex flex-col gap-2">
 
 			<Typography size={"h3"} style={HeaderStyle}>Основное</Typography>
-			<DataRowRead label={IObjectKeyToRussianLabel.id} value={object.id}/>
+			<DataRowRead
+				label={IObjectKeyToRussianLabel.id}
+				value={object.id}/>
 			<DataRowEdit
 				label={IObjectKeyToRussianLabel.name}
 				value={object.name}

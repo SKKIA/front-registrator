@@ -50,7 +50,7 @@ type GetConfigApi = {
 	(name: string): Promise<{
 		status: IApiResponseStatus,
 		message?: IApiResponseMessage,
-		data?: object
+		data?: Map<string, string>
 	}>
 };
 
@@ -58,6 +58,8 @@ export const GetConfigApi: GetConfigApi = async (name: string) => {
 	const res = await getApi<object>(`admin/type/${name}`)
 	if (res.status == 'ok') {
 		userStore.updateLastCheck();
+		const config = new Map<string, string>(Object.entries(res.data!));
+		return {status: res.status, message: res.message, data: config};
 	}
-	return res;
+	return {status: res.status, message: res.message};
 }

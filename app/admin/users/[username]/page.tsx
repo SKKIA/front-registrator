@@ -4,8 +4,8 @@ import {Typography} from "@/shared/ui/typography";
 import {CButton} from "@/shared/ui/button";
 import React, {useEffect, useState} from "react";
 import {GetAllUserInfoApi, GetUserObjectsApi} from "@/api/admin/users";
-import {DataRowRead} from "@/entities/ObjectInfoCards/DeviceParameters";
 import Link from "next/link";
+import DataRowRead from "@/shared/ui/dataRow/DataRowRead";
 
 export default function AdminUserInfoPage() {
 	const urlParams = useParams()
