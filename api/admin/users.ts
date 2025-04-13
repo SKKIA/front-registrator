@@ -10,6 +10,13 @@ type IGetAllUserApi = {
 	}>
 };
 
+/**
+ * @description This function makes a GET request to the 'admin/users' endpoint.
+ * If the request is successful (status 'ok'), it updates the user's last check timestamp.
+ * @return res
+ * in {res.data} - array of user info.
+ * User info is {name: string}
+ */
 export const GetAllUserApi: IGetAllUserApi = async () => {
 	const res = await getApi<{ name: string }[]>("admin/users")
 	if (res.status == 'ok') {
@@ -26,6 +33,13 @@ type IGetAllUserInfoApi = {
 	}>
 };
 
+/**
+ * @description This function makes a GET request to the 'admin/users/info' endpoint.
+ * If the request is successful (status 'ok'), it updates the user's last check timestamp.
+ * @return res
+ * in {res.data} - array of user info.
+ * User info is { id: string, login: string, email: string }
+ */
 export const GetAllUserInfoApi: IGetAllUserInfoApi = async () => {
 	const res = await getApi<{ id: string, login: string, email: string }[]>("admin/users/info")
 	if (res.status == 'ok') {
@@ -42,6 +56,13 @@ type IGetUserObjectsApi = {
 	}>
 };
 
+/**
+ * @param name - name of user to get objects.
+ * @description This function makes a GET request to the 'admin/objects' endpoint.
+ * If the request is successful (status 'ok'), it updates the user's last check timestamp.
+ * @return res
+ * in {res.data} - array of users objects(ids).
+ */
 export const GetUserObjectsApi: IGetUserObjectsApi = async (name) => {
 	const res = await getApi<string[]>("admin/user/objectIds", {name: name}, undefined)
 	if (res.status == 'ok') {

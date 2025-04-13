@@ -50,16 +50,35 @@ type GetConfigApi = {
 	(name: string): Promise<{
 		status: IApiResponseStatus,
 		message?: IApiResponseMessage,
-		data?: Map<string, string>
+		data?: string
 	}>
 };
 
+/**
+ * Fetches configuration info from the admin API by config/type name.
+ *
+ * @async
+ * @returns
+ * A promise that resolves to an API response object containing:
+ *          - status: The response status
+ *          - message: Optional message from the API
+ *          - data: Optional object - present info by object
+ *
+ * @example
+ * // Usage example:
+ * GetConfigApi().then(response => {
+ *   if (response.status === 'ok') {
+ *     console.log('type indo:', response.data);
+ *   } else {
+ *     console.error('Error:', response.message);
+ *   }
+ * });
+ */
 export const GetConfigApi: GetConfigApi = async (name: string) => {
 	const res = await getApi<object>(`admin/type/${name}`)
 	if (res.status == 'ok') {
 		userStore.updateLastCheck();
-		const config = new Map<string, string>(Object.entries(res.data!));
-		return {status: res.status, message: res.message, data: config};
+		return {status: res.status, message: res.message, data: res.data};
 	}
 	return {status: res.status, message: res.message};
 }

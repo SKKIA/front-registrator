@@ -9,18 +9,14 @@ export default function AdminObjectInfoPage() {
 	const urlParams = useParams()
 	const configName = urlParams.configName as string;
 
-	const [config, setConfig] = useState<[string, string][]>([]);
+	const [config, setConfig] = useState<string>();
 	const [loadingErrorMessage, setLoadingErrorMessage] = useState<string>();
 
 
 	useEffect(() => {
 		GetConfigApi(configName).then(res => {
 			if (res.status == "ok") {
-				const values = [] as [string, string][];
-				res.data!.forEach((key, val) => {
-					values.push([key, val])
-				})
-				setConfig(values);
+				setConfig(JSON.stringify(res.data));
 			} else {
 				setLoadingErrorMessage(res.message)
 			}
