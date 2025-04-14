@@ -75,7 +75,7 @@ type GetConfigApi = {
  * });
  */
 export const GetConfigApi: GetConfigApi = async (name: string) => {
-	const res = await getApi<object>(`admin/type/${name}`)
+	const res = await getApi<string>(`admin/type/${name}`)
 	if (res.status == 'ok') {
 		userStore.updateLastCheck();
 		return {status: res.status, message: res.message, data: res.data};
