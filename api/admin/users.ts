@@ -1,4 +1,4 @@
-import {getApi, IApiResponseMessage, IApiResponseStatus} from "@/api";
+import {getApi, IApiResponseMessage, IApiResponseStatus, postApi} from "@/api";
 import {userStore} from "@/stores";
 
 
@@ -65,6 +65,21 @@ type IGetUserObjectsApi = {
  */
 export const GetUserObjectsApi: IGetUserObjectsApi = async (name) => {
 	const res = await getApi<string[]>("admin/user/objectIds", {name: name}, undefined)
+	if (res.status == 'ok') {
+		userStore.updateLastCheck();
+	}
+	return res;
+}
+
+type BanUserApi = {
+	(name: string, reason?: string): Promise<{
+		status: IApiResponseStatus,
+		message?: IApiResponseMessage,
+	}>
+};
+
+export const BanUserApi: BanUserApi = async (name, reason = "Not implement") => {
+	const res = await postApi<string[]>("admin/user/ban", undefined, {name: name, reason: reason})
 	if (res.status == 'ok') {
 		userStore.updateLastCheck();
 	}
