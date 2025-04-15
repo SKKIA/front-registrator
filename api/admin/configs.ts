@@ -1,4 +1,4 @@
-import {getApi, IApiResponseMessage, IApiResponseStatus} from "@/api";
+import {getApi, IApiResponseMessage, IApiResponseStatus, putApi} from "@/api";
 import {userStore} from "@/stores";
 
 type GetAllConfigsApi = {
@@ -10,7 +10,7 @@ type GetAllConfigsApi = {
 };
 
 /**
- * Fetches all configuration types from the admin API.
+ * Получает все доступные типы конфигураций из API администратора.
  *
  * @async
  * @function GetAllConfigsApi
@@ -18,30 +18,27 @@ type GetAllConfigsApi = {
  *   status: IApiResponseStatus,
  *   message?: IApiResponseMessage,
  *   data?: string[]
- * }>} A promise that resolves to an API response object containing:
- *          - status: The response status ('ok' or 'error')
- *          - message: Optional message from the API
- *          - data: Optional array of configuration type strings (filtered to remove empty values)
+ * }>} Promise, который возвращает объект ответа API, содержащий:
+ * - `status`: Статус ответа ('ok' или 'error')
+ * - `message`: Необязательное сообщение от API
+ * - `data`: Необязательный массив строк с типами конфигураций (отфильтрованы пустые значения)
  *
- * @description This function makes a GET request to the 'admin/types' endpoint.
- * If the request is successful (status 'ok'), it updates the user's last check timestamp
- * in the userStore and filters out any empty/falsy values from the response data.
+ * @description Отправляет GET-запрос на эндпоинт 'admin/types'. При успешном ответе обновляет метку времени последней проверки в `userStore` и удаляет пустые значения из полученных данных.
  *
  * @example
- * // Usage example:
  * GetAllConfigsApi().then(response => {
  *   if (response.status === 'ok') {
- *     console.log('Available config types:', response.data);
+ *     console.log('Доступные типы конфигураций:', response.data);
  *   } else {
- *     console.error('Error:', response.message);
+ *     console.error('Ошибка:', response.message);
  *   }
  * });
  */
 export const GetAllConfigsApi: GetAllConfigsApi = async () => {
-	const res = await getApi<string[]>("admin/types")
+	const res = await getApi<string[]>("admin/types");
 	if (res.status == 'ok') {
 		userStore.updateLastCheck();
-		res.data = res.data!.filter(t => t)
+		res.data = res.data!.filter(t => t);
 	}
 	return res;
 }
@@ -55,22 +52,26 @@ type GetConfigApi = {
 };
 
 /**
- * Fetches configuration info from the admin API by config/type name.
+ * Получает данные конфигурации по её названию из API администратора.
  *
  * @async
- * @returns
- * A promise that resolves to an API response object containing:
- *          - status: The response status
- *          - message: Optional message from the API
- *          - data: Optional object - present info by object
+ * @function GetConfigApi
+ * @param {string} name - Название типа конфигурации, которую необходимо получить.
+ * @returns {Promise<{
+ *   status: IApiResponseStatus,
+ *   message?: IApiResponseMessage,
+ *   data?: string
+ * }>} Promise, который возвращает объект ответа API, содержащий:
+ * - `status`: Статус ответа
+ * - `message`: Необязательное сообщение от API
+ * - `data`: Конфигурационные данные, если они есть
  *
  * @example
- * // Usage example:
- * GetConfigApi().then(response => {
+ * GetConfigApi("example").then(response => {
  *   if (response.status === 'ok') {
- *     console.log('type indo:', response.data);
+ *     console.log('Информация о типе:', response.data);
  *   } else {
- *     console.error('Error:', response.message);
+ *     console.error('Ошибка:', response.message);
  *   }
  * });
  */
@@ -79,6 +80,42 @@ export const GetConfigApi: GetConfigApi = async (name: string) => {
 	if (res.status == 'ok') {
 		userStore.updateLastCheck();
 		return {status: res.status, message: res.message, data: res.data};
+	}
+	return {status: res.status, message: res.message};
+}
+
+type SetConfigApi = {
+	(name: string, config: string): Promise<{
+		status: IApiResponseStatus,
+		message?: IApiResponseMessage,
+	}>
+};
+
+/**
+ * Сохраняет или обновляет конфигурацию для указанного типа через API администратора.
+ *
+ * @async
+ * @function SetConfigApi
+ * @param {string} name - Название типа конфигурации, которую нужно установить.
+ * @param {string} config - Конфигурация в формате строки, которую необходимо сохранить.
+ * @returns {Promise<{
+ *   status: IApiResponseStatus,
+ *   message?: IApiResponseMessage
+ * }>} Promise, который возвращает объект ответа с результатом операции.
+ *
+ * @example
+ * SetConfigApi("example", "{...}").then(response => {
+ *   if (response.status === 'ok') {
+ *     console.log('Конфигурация успешно сохранена.');
+ *   } else {
+ *     console.error('Ошибка при сохранении конфигурации:', response.message);
+ *   }
+ * });
+ */
+export const SetConfigApi: SetConfigApi = async (name, config) => {
+	const res = await putApi<string>(`admin/type/${name}`, undefined, config)
+	if (res.status == 'ok') {
+		userStore.updateLastCheck();
 	}
 	return {status: res.status, message: res.message};
 }
