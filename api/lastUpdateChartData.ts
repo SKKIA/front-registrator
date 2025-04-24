@@ -21,6 +21,23 @@ export interface IGetLastUpdateDataApiResponseWavelet {
 	}
 }
 
+export interface IGetLastUpdateDataApiResponseWavelet3ch {
+	'data-by-timestamp': {
+		[dateStamp: string]: {
+			SDCardState: number;
+			DecompositionLevels: number;
+			ChannelData: {
+				SignalRms: number;
+				ApproximationRms: number;
+				DecompositionRms: number[];
+				SignalQuantile: number;
+				ApproximationQuantile: number;
+				DecompositionQuantile: number[];
+			}[]
+		}
+	}
+}
+
 export interface IGetLastUpdateDataApiResponseFFT {
 	'data-by-timestamp': {
 		[dateStamp: string]: {
@@ -44,6 +61,23 @@ const GetLastUpdateDataApiWavelet: IGetLastUpdateDataApi = async (object, num_in
 	]
 	return {status: "ok", message: res.message, data: columnsData};
 }
+
+const GetLastUpdateDataApiWavelet3ch: IGetLastUpdateDataApi = async (object, num_intervals, chanel) => {
+	const res = await getApi<IGetLastUpdateDataApiResponseWavelet3ch>(
+		"get_current_data",
+		{id: object.id, num_intervals: num_intervals.toString()}
+	)
+	if (res.status != "ok" || res.data == undefined)
+		return {status: res.status, message: res.message};
+
+	const columnsData = [
+		Object.values(res.data['data-by-timestamp'])[0].ChannelData[chanel].SignalRms,
+		Object.values(res.data['data-by-timestamp'])[0].ChannelData[chanel].ApproximationRms,
+		...(Object.values(res.data['data-by-timestamp'])[0].ChannelData[chanel].DecompositionRms as number[])
+	]
+	return {status: "ok", message: res.message, data: columnsData};
+}
+
 
 const GetLastUpdateDataApiFFT: IGetLastUpdateDataApi = async (object, num_intervals, chanel) => {
 	const res = await getApi<IGetLastUpdateDataApiResponseFFT>(
@@ -80,8 +114,11 @@ const GetLastUpdateDataApiFFT3Ch: IGetLastUpdateDataApi = async (object, num_int
 
 
 export const GetLastUpdateDataApi: IGetLastUpdateDataApi = async (object, num_intervals, channel) => {
-	if (object.type === 'wavelet' || object.type === 'CheckerWavelet-3ch') {
+	if (object.type === 'wavelet') {
 		return await GetLastUpdateDataApiWavelet(object, num_intervals, channel);
+	}
+	if (object.type === 'CheckerWavelet-3ch') {
+		return await GetLastUpdateDataApiWavelet3ch(object, num_intervals, channel);
 	}
 	if (object.type == 'fft' || object.type == 'FFT_Checker') {
 		return await GetLastUpdateDataApiFFT(object, num_intervals, channel);
