@@ -22,3 +22,43 @@ export const GetAllObjectsApi: IGetAllObjectsApi = async () => {
 	}
 	return res;
 }
+export type AdminObject = {
+	"id": string;
+	"mac": string | undefined,
+	"type": string,
+	"user": string,
+	"isOnlineStatus": boolean,
+}
+
+type GetObjectAdminApi = {
+	(id: string): Promise<{
+		status: IApiResponseStatus,
+		message?: IApiResponseMessage,
+		object?: AdminObject
+	}>
+}
+
+interface IGetObjectAdminApiResponse {
+	"id": string;
+	"mac": string | null,
+	"type": string,
+	"user": string,
+	"isOnlineStatus": "true" | "false",
+}
+
+export const GetObjectAdminApi: GetObjectAdminApi = async (id) => {
+	const res = await getApi<IGetObjectAdminApiResponse>(
+		`admin/object/${id}`, undefined, undefined
+	);
+
+	if (!res.data || res.status !== "ok") {
+		return {status: res.status, message: res.message,}
+	}
+
+	const object = {
+		...res.data,
+		isOnlineStatus: res.data.isOnlineStatus == "true"
+	} as AdminObject;
+
+	return {status: res.status, message: res.message, object: object}
+};
