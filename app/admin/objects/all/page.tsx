@@ -42,7 +42,7 @@ export default function AdminAllObjectsPage() {
 	return (
 		<main className="flex flex-col container">
 			{loadingErrorMessages.map((errorText, index) =>
-				<ErrorMessage text={errorText}/>
+				<ErrorMessage text={errorText} key={index} />
 			)}
 			<table>
 				<thead>

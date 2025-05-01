@@ -9,7 +9,7 @@ import {AUTHORIZATION_SITE} from "@/config/links";
 import {FullObjectInfoCard} from "@/entities/ObjectInfoCards";
 import {IObject} from "@/types/registrator/Object";
 import {ObjectStateForm} from "@/entities/ObjectStateForm/ObjectStateForm";
-import {get_checker_state, update_checker_state} from "@/api/object_state";
+import {get_checker_state} from "@/api/object_state";
 import LastUpdateChart from "@/widgets/Charts/LastUpdateChart";
 import StatisticsDataChart from "@/widgets/Charts/StatisticsDataChart";
 import useObjects from "@/helpers/hooks/useObject";
@@ -44,15 +44,16 @@ export default function Page() {
 			setToLogin(true);
 			return
 		}
-		setObjectState(res.state.title);
+		setObjectState(res.state);
 	}
 	const updateState = async (newSate: string) => {
-		setObjectState(newSate);
-		const res = await update_checker_state(objectId, {title: newSate});
-		if (res.status == "unlogin") {
-			setToLogin(true);
-			return
-		}
+		// TODO
+		// setObjectState(newSate);
+		// const res = await update_checker_state(objectId, {title: newSate});
+		// if (res.status == "unlogin") {
+		// 	setToLogin(true);
+		// 	return
+		// }
 	}
 
 	if (toLogin || toLogin1) return redirect(AUTHORIZATION_SITE)
