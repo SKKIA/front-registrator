@@ -1,12 +1,15 @@
 'use client'
 
-import React, {useEffect, useState} from "react";
+import React, {useEffect, useMemo, useState} from "react";
 import ErrorMessage from "@/shared/message/error";
 import {AdminObject, GetAllObjectsApi, GetObjectAdminApi} from "@/api/admin/objects";
 import {GET_ADMIN_OBJECT_INFO_PAGE} from "@/config/links";
 import {CButton} from "@/shared/ui/button";
 import Link from "next/link";
 import {Status} from "@/shared/ui/signals/Status";
+import Image from "next/image";
+
+//const SortButton = ({onChange}:{onChange: ()})
 
 export default function AdminAllObjectsPage() {
 
@@ -14,6 +17,31 @@ export default function AdminAllObjectsPage() {
 	const [selectedObjects, setSelectedObjects] = useState<Set<string>>(new Set());
 	const [objectInfoLib, setObjectInfoLib] = useState<Map<string, AdminObject>>(new Map());
 	const [loadingErrorMessages, setLoadingErrorMessages] = useState<string[]>([]);
+	const [sortConfig, setSortConfig] = useState<{
+		key: keyof AdminObject;
+		direction: 'ascending' | 'descending';
+	}>({key: 'id', direction: 'ascending'});
+
+	const sortedObjectsIds = useMemo(() => {
+		const sortableItems = [...objectsIds];
+		sortableItems.sort((a, b) => {
+			const objectA = objectInfoLib.get(a);
+			const objectB = objectInfoLib.get(b);
+
+			// Для случаев когда данные могут быть undefined
+			const aValue = objectA?.[sortConfig.key] ?? '';
+			const bValue = objectB?.[sortConfig.key] ?? '';
+
+			if (aValue < bValue) {
+				return sortConfig.direction === 'ascending' ? -1 : 1;
+			}
+			if (aValue > bValue) {
+				return sortConfig.direction === 'ascending' ? 1 : -1;
+			}
+			return 0;
+		});
+		return sortableItems;
+	}, [objectsIds, objectInfoLib, sortConfig.key, sortConfig.direction]);
 
 	const loadObject = (id: string) => {
 		GetObjectAdminApi(id).then((res) => {
@@ -73,7 +101,9 @@ export default function AdminAllObjectsPage() {
 							deselectAll();
 						}
 					}}/></th>
-					<th> Статус (online)</th>
+					<th className={"flex"}> Статус (online)
+						<Image alt={"Сортировать"} src={"/icons/sort/upAndDown.svg"} height={24} width={24}/>
+					</th>
 					<th> Клиент</th>
 					<th> ID</th>
 					<th> MAC</th>
@@ -81,7 +111,7 @@ export default function AdminAllObjectsPage() {
 				</tr>
 				</thead>
 				<tbody>
-				{objectsIds.map((objectId) => {
+				{sortedObjectsIds.map((objectId) => {
 					const object = objectInfoLib.get(objectId);
 					return <tr key={objectId} className={"text-center"}>
 						<td>
