@@ -1,0 +1,2584 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Электромониторинг API",
+    "description": "API для системы мониторинга электроэнергии",
+    "contact": {
+      "name": "SKKIA",
+      "url": "https://skkia.ru",
+      "email": "contact@skkia.ru"
+    },
+    "license": {
+      "name": "Apache 2.0",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0"
+    },
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "/",
+      "description": "Основной сервер"
+    }
+  ],
+  "security": [
+    {
+      "cookieAuth": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "Устройства",
+      "description": "API для управления электрическими устройствами и объектами"
+    },
+    {
+      "name": "Аутентификация",
+      "description": "API для регистрации, авторизации и управления пользователями"
+    },
+    {
+      "name": "Тарифы",
+      "description": "API для управления тарифами электроэнергии"
+    },
+    {
+      "name": "Admin",
+      "description": "Администрирование системы"
+    }
+  ],
+  "paths": {
+    "/api/statistics/type/{name}": {
+      "get": {
+        "tags": [
+          "statistics-settings-controller"
+        ],
+        "operationId": "getStatisticsType",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "statistics-settings-controller"
+        ],
+        "operationId": "updateStatisticsType",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "string"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/object/{id}": {
+      "get": {
+        "tags": [
+          "Устройства"
+        ],
+        "summary": "Получить устройство по ID",
+        "description": "Возвращает подробную информацию об устройстве по его идентификатору",
+        "operationId": "getDeviceById",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Пользователь не авторизован",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Устройство не найдено",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Устройство успешно получено",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegistratorObjectDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка сервера",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Устройства"
+        ],
+        "summary": "Обновить устройство",
+        "description": "Обновляет информацию об устройстве по указанному ID",
+        "operationId": "updateDevice",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegistratorObjectDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "400": {
+            "description": "Некорректный запрос",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Пользователь не авторизован",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Устройство не найдено",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Устройство успешно обновлено",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "example": {
+                    "status": "Device updated successfully"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка сервера",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Устройства"
+        ],
+        "summary": "Удалить устройство",
+        "description": "Удаляет устройство по указанному ID",
+        "operationId": "deleteDevice",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Устройство успешно удалено",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "example": {
+                    "status": "Device deleted successfully"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Ошибка при удалении устройства",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Пользователь не авторизован",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Устройство не найдено",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка сервера",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/object/{id}/tariff/{name}": {
+      "get": {
+        "tags": [
+          "Тарифы"
+        ],
+        "summary": "Получить тариф по имени",
+        "description": "Возвращает информацию о конкретном тарифе по его имени для указанного объекта",
+        "operationId": "getTariffByName",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Пользователь не найден",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Тариф не найден",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Тариф успешно получен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TariffDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка сервера",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Тарифы"
+        ],
+        "summary": "Обновить тариф",
+        "description": "Обновляет информацию о существующем тарифе. Если имя тарифа в пути и теле запроса различаются, имя тарифа будет изменено на указанное в теле запроса",
+        "operationId": "updateTariff",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TariffDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Тариф успешно обновлен",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Ошибка при обновлении тарифа или пользователь не найден",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка сервера",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Тарифы"
+        ],
+        "summary": "Создать новый тариф",
+        "description": "Создает новый тариф для указанного объекта",
+        "operationId": "createTariff",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TariffDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Тариф успешно создан",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Ошибка при создании тарифа или пользователь не найден",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка сервера",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Тарифы"
+        ],
+        "summary": "Удалить тариф",
+        "description": "Удаляет тариф с указанным именем для указанного объекта",
+        "operationId": "deleteTariff",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Ошибка при удалении тарифа или пользователь не найден",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Тариф успешно удален",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка сервера",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/type": {
+      "put": {
+        "tags": [
+          "Admin"
+        ],
+        "operationId": "updateTypeConfig",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeviceTypeDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/object/{id}": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "operationId": "getObjectDetails",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Admin"
+        ],
+        "operationId": "updateObject",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ObjectUpdateDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/type/{name}": {
+      "get": {
+        "tags": [
+          "types-controller"
+        ],
+        "operationId": "getType",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "types-controller"
+        ],
+        "operationId": "updateType",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "string"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/system/metrics/api/collect": {
+      "post": {
+        "tags": [
+          "system-metrics-controller"
+        ],
+        "operationId": "collectMetrics",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemMetrics"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/user": {
+      "post": {
+        "tags": [
+          "Аутентификация"
+        ],
+        "summary": "Получение данных текущего пользователя",
+        "description": "Возвращает информацию о текущем авторизованном пользователе",
+        "operationId": "getUser",
+        "responses": {
+          "200": {
+            "description": "Информация о пользователе успешно получена",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка сервера",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "example": "An error occurred"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Пользователь не найден",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "example": "UserCustom not found"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/user/change_password": {
+      "post": {
+        "tags": [
+          "Аутентификация"
+        ],
+        "summary": "Изменение пароля пользователя",
+        "description": "Позволяет авторизованному пользователю изменить свой пароль",
+        "operationId": "setPassword",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangePasswordRequestDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "500": {
+            "description": "Внутренняя ошибка сервера",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "example": "An error occurred"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Пароль успешно изменен",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "example": "Password updated successfully"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Неверный пароль",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "example": "Invalid password"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/unauthenticated": {
+      "post": {
+        "tags": [
+          "Аутентификация"
+        ],
+        "summary": "Выход из системы",
+        "description": "Завершает сессию пользователя, удаляя токены авторизации из cookies",
+        "operationId": "logout",
+        "responses": {
+          "200": {
+            "description": "Успешный выход из системы"
+          }
+        }
+      }
+    },
+    "/api/register": {
+      "post": {
+        "tags": [
+          "Аутентификация"
+        ],
+        "summary": "Регистрация нового пользователя",
+        "description": "Регистрирует нового пользователя в системе",
+        "operationId": "register",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequestDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Пользователь успешно зарегистрирован",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "example": "Регистрация успешна"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные для регистрации",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "example": {
+                    "username": "must not be blank",
+                    "password": "must be at least 8 characters"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/login": {
+      "post": {
+        "tags": [
+          "Аутентификация"
+        ],
+        "summary": "Авторизация пользователя",
+        "description": "Авторизует пользователя и в случае успеха выдает JWT токены в cookies",
+        "operationId": "authenticate",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequestDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "401": {
+            "description": "Неверные учетные данные",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "example": "Incorrect login or password"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные аргументы",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "example": "Invalid arguments provided"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка сервера",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "example": "An error occurred"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Успешная авторизация, токены выданы в cookies",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/chart/latest_sensor_spectrum/{id}": {
+      "post": {
+        "tags": [
+          "chart-controller"
+        ],
+        "operationId": "getLatestSensorSpectrum",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SensorSpectrumRequestDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/chart/get_sensor_statistics/{id}": {
+      "post": {
+        "tags": [
+          "chart-controller"
+        ],
+        "operationId": "getSensorStatistics",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SensorStatisticsRequestDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/change_email": {
+      "post": {
+        "tags": [
+          "Аутентификация"
+        ],
+        "summary": "Изменение email пользователя",
+        "description": "Позволяет авторизованному пользователю изменить свой email",
+        "operationId": "setEmail",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "string"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Email успешно изменен",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "example": "Password updated successfully"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка сервера",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "example": "An error occurred"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Неверный email",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "example": "Invalid password"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/user/unban": {
+      "post": {
+        "tags": [
+          "Admin"
+        ],
+        "operationId": "unbanUser",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserRequestDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/user/ban": {
+      "post": {
+        "tags": [
+          "Admin"
+        ],
+        "operationId": "banUser",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserBanRequestDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/objects": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "operationId": "getAllObjects",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Admin"
+        ],
+        "operationId": "addObject",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ObjectRequestDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/devices/{id}/restore": {
+      "post": {
+        "tags": [
+          "Admin"
+        ],
+        "operationId": "restoreDevice",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/devices/{id}/delete": {
+      "post": {
+        "tags": [
+          "Admin"
+        ],
+        "operationId": "deleteDevice_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/device/bind": {
+      "post": {
+        "tags": [
+          "Admin"
+        ],
+        "operationId": "bindDeviceToUser",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeviceBindingRequestDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/system/metrics/api/summary": {
+      "get": {
+        "tags": [
+          "system-metrics-controller"
+        ],
+        "operationId": "getMetricsSummary",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/system/metrics/api/range": {
+      "get": {
+        "tags": [
+          "system-metrics-controller"
+        ],
+        "operationId": "getMetricsInRange",
+        "parameters": [
+          {
+            "name": "startDate",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "endDate",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "maxDataPoints",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SystemMetrics"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/system/metrics/api/latest": {
+      "get": {
+        "tags": [
+          "system-metrics-controller"
+        ],
+        "operationId": "getLatestMetrics",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemMetrics"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/system/metrics/api/history": {
+      "get": {
+        "tags": [
+          "system-metrics-controller"
+        ],
+        "operationId": "getMetricsHistory",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 10
+            }
+          },
+          {
+            "name": "maxDataPoints",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SystemMetrics"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/type/{name}": {
+      "get": {
+        "tags": [
+          "types-controller"
+        ],
+        "operationId": "getTypeFromApi",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/statistics/types": {
+      "get": {
+        "tags": [
+          "statistics-settings-controller"
+        ],
+        "operationId": "getAllStatisticsTypes",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/objects": {
+      "get": {
+        "tags": [
+          "Устройства"
+        ],
+        "summary": "Получить список всех устройств",
+        "description": "Возвращает список ID всех устройств, принадлежащих авторизованному пользователю",
+        "operationId": "getDevices",
+        "responses": {
+          "200": {
+            "description": "Список устройств успешно получен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "example": 2023012101
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Пользователь не авторизован",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка сервера",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/object/{id}/get_tariffs": {
+      "get": {
+        "tags": [
+          "Тарифы"
+        ],
+        "summary": "Получить все тарифы для объекта",
+        "description": "Возвращает список всех тарифов, установленных для указанного объекта",
+        "operationId": "getTariffsForObject",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Пользователь не найден",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Тарифы успешно получены",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TariffDto"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка сервера",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/object/state_for_neural_network/{id}": {
+      "get": {
+        "tags": [
+          "Устройства"
+        ],
+        "summary": "Получить состояние для нейронной сети",
+        "description": "Получает состояние для обучения нейронной сети по указанному ID устройства",
+        "operationId": "getNeuralNetworkState",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Пользователь не авторизован",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Устройство не найдено",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Состояние успешно получено",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка сервера",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/object/chart/{id}": {
+      "get": {
+        "tags": [
+          "Устройства"
+        ],
+        "summary": "Получить данные для графика",
+        "description": "Получает данные для построения графика по указанному ID устройства",
+        "operationId": "getDeviceChart",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "requestDto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/DeviceChartRequestDto"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Некорректный запрос",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Пользователь не авторизован",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Устройство не найдено",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Данные успешно получены",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeviceChartResponseDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка сервера",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/chart/device_data_date_ranges": {
+      "get": {
+        "tags": [
+          "chart-controller"
+        ],
+        "operationId": "getDevicesDataDateRanges",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/users": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "operationId": "getAllUsers",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/users/info": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "operationId": "getAllUsersInfo",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/user/objectIds": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "operationId": "getUserObjectIds",
+        "parameters": [
+          {
+            "name": "userRequest",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/UserRequestDto"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/user/login": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "operationId": "loginAsUser",
+        "parameters": [
+          {
+            "name": "username",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/types": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "operationId": "getAllTypes",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/type/{deviceId}": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "operationId": "getTypeConfig",
+        "parameters": [
+          {
+            "name": "deviceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/object/by_mac/{mac}": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "operationId": "getObjectByMac",
+        "parameters": [
+          {
+            "name": "mac",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/devices": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "operationId": "getAllDevices",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/devices/{id}/data": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "operationId": "getDeviceData",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "startDate",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "endDate",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/types": {
+      "get": {
+        "tags": [
+          "types-controller"
+        ],
+        "operationId": "getAllTypes_1",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "OnlineStateDto": {
+        "type": "object",
+        "properties": {
+          "howLong": {
+            "type": "integer",
+            "description": "Длительность (в секундах)",
+            "format": "int64",
+            "example": 3600
+          },
+          "online": {
+            "type": "boolean"
+          }
+        },
+        "description": "Состояние онлайн"
+      },
+      "RegistratorObjectDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Идентификатор объекта",
+            "example": "10012313"
+          },
+          "name": {
+            "type": "string",
+            "description": "Название объекта",
+            "example": "Подсобка 3"
+          },
+          "type": {
+            "type": "string",
+            "description": "Тип объекта",
+            "example": "fft"
+          },
+          "comment": {
+            "type": "string",
+            "description": "Комментарий",
+            "example": "В подвале кирпичного завода"
+          },
+          "address": {
+            "type": "string",
+            "description": "Адрес",
+            "example": "улица Софьи Ковалевской, 12, Екатеринбург, Свердловская область, 620049"
+          },
+          "onlineState": {
+            "$ref": "#/components/schemas/OnlineStateDto"
+          },
+          "memoryState": {
+            "type": "string",
+            "description": "Состояние памяти",
+            "enum": [
+              "MOUNT_ERROR",
+              "FILE_OPEN_ERROR",
+              "WRITE_ERROR",
+              "LOG_ROTATION_ERROR",
+              "OK"
+            ]
+          },
+          "periodCollectDate": {
+            "type": "integer",
+            "description": "Период сбора данных (секунды)",
+            "format": "int32",
+            "example": 60
+          },
+          "ratio": {
+            "type": "integer",
+            "description": "Коэффициент масштабирования",
+            "format": "int32",
+            "example": 10
+          },
+          "measurementUnit": {
+            "type": "string",
+            "description": "Единица измерения",
+            "example": "Вт"
+          },
+          "graphUpdateFrequency": {
+            "type": "integer",
+            "description": "Частота обновления графика (секунды)",
+            "format": "int32",
+            "example": 30
+          }
+        },
+        "description": "Объект регистратора"
+      },
+      "ErrorResponseDto": {
+        "type": "object",
+        "properties": {
+          "reasone": {
+            "type": "string",
+            "description": "Описание ошибки",
+            "example": "Invalid credentials"
+          }
+        },
+        "description": "Ответ об ошибке"
+      },
+      "TariffDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "id тарифа",
+            "example": "id"
+          },
+          "name": {
+            "type": "string",
+            "description": "Название тарифа",
+            "example": "Дневной"
+          },
+          "cost": {
+            "type": "number",
+            "description": "Стоимость (RUB per kWh)",
+            "format": "double",
+            "example": 4.3
+          },
+          "from": {
+            "type": "integer",
+            "description": "Начало действия тарифа (секунды с начала дня UTC+00:00)",
+            "format": "int64",
+            "example": 0
+          },
+          "to": {
+            "type": "integer",
+            "description": "Конец действия тарифа (секунды с начала дня UTC+00:00)",
+            "format": "int64",
+            "example": 0
+          }
+        },
+        "description": "Тариф"
+      },
+      "DeviceTypeDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "typeName": {
+            "type": "string"
+          }
+        },
+        "description": "УстройствоТип"
+      },
+      "ObjectUpdateDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "user": {
+            "type": "string"
+          }
+        }
+      },
+      "SystemMetrics": {
+        "type": "object",
+        "properties": {
+          "createdBy": {
+            "type": "string"
+          },
+          "createdDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "lastModifiedBy": {
+            "type": "string"
+          },
+          "lastModifiedDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "id": {
+            "pattern": "^[0-9A-Za-z#$]{16}$",
+            "type": "string"
+          },
+          "cpuUsagePercent": {
+            "type": "number",
+            "format": "double"
+          },
+          "memoryUsageMb": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "totalMemoryMb": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "javaHeapUsedMb": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "javaHeapMaxMb": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "javaNonHeapUsedMb": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "threadCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "systemLoadAverage": {
+            "type": "number",
+            "format": "double"
+          },
+          "gcCount": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "gcTimeMs": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "databaseSizeMb": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "osType": {
+            "type": "string"
+          },
+          "timestamp": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "UserDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "isAdmin": {
+            "type": "string"
+          }
+        },
+        "description": "Пользователь"
+      },
+      "ChangePasswordRequestDto": {
+        "type": "object",
+        "properties": {
+          "old_password": {
+            "type": "string",
+            "description": "Старый пароль",
+            "example": "oldPassword"
+          },
+          "new_password": {
+            "type": "string",
+            "description": "Новый пароль",
+            "example": "newPassword"
+          }
+        },
+        "description": "Запрос на смену пароля"
+      },
+      "LoginRequestDto": {
+        "required": [
+          "password",
+          "username"
+        ],
+        "type": "object",
+        "properties": {
+          "username": {
+            "type": "string",
+            "description": "Имя пользователя или email",
+            "example": "user@example.com"
+          },
+          "password": {
+            "maxLength": 2147483647,
+            "minLength": 8,
+            "type": "string",
+            "description": "Пароль пользователя (минимум 8 символов)",
+            "example": "password123"
+          }
+        },
+        "description": "DTO для запроса авторизации пользователя"
+      },
+      "SensorSpectrumRequestDto": {
+        "type": "object",
+        "properties": {
+          "chanel": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "segment": {
+            "type": "string",
+            "enum": [
+              "signalRms",
+              "intervalRms",
+              "intervalQuantile",
+              "CHECKER",
+              "COMBINED",
+              "approximationRms",
+              "decompositionRms",
+              "signalQuantile",
+              "approximationQuantile",
+              "decompositionQuantile"
+            ]
+          }
+        }
+      },
+      "SensorStatisticsRequestDto": {
+        "type": "object",
+        "properties": {
+          "chanel": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "segment": {
+            "type": "string",
+            "enum": [
+              "signalRms",
+              "intervalRms",
+              "intervalQuantile",
+              "CHECKER",
+              "COMBINED",
+              "approximationRms",
+              "decompositionRms",
+              "signalQuantile",
+              "approximationQuantile",
+              "decompositionQuantile"
+            ]
+          },
+          "interval": {
+            "type": "string"
+          },
+          "from": {
+            "type": "string",
+            "description": "Start time of the period",
+            "example": "2025-04-09T00:00:00+05:00",
+            "default": "Current day at 00:00"
+          },
+          "to": {
+            "type": "string",
+            "description": "End time of the period",
+            "example": "2025-04-09T23:59:59+05:00",
+            "default": "Current day at 23:59:59"
+          }
+        },
+        "description": "Request DTO for sensor statistics with default time range of current day"
+      },
+      "UserRequestDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "UserBanRequestDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      },
+      "ObjectRequestDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "mac": {
+            "type": "string"
+          },
+          "user": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        }
+      },
+      "DeviceBindingRequestDto": {
+        "type": "object",
+        "properties": {
+          "deviceId": {
+            "type": "string",
+            "description": "ID устройства",
+            "example": "device-123"
+          },
+          "userId": {
+            "type": "string",
+            "description": "ID пользователя",
+            "example": "user-456"
+          }
+        },
+        "description": "Запрос на привязку устройства к пользователю"
+      },
+      "DeviceChartRequestDto": {
+        "required": [
+          "chanel",
+          "chartType",
+          "segment"
+        ],
+        "type": "object",
+        "properties": {
+          "chartType": {
+            "type": "string",
+            "description": "Тип запроса графика",
+            "example": "latest_sensor_spectrum",
+            "enum": [
+              "latest_sensor_spectrum",
+              "get_sensor_statistics"
+            ]
+          },
+          "chanel": {
+            "type": "integer",
+            "description": "Номер канала",
+            "format": "int32",
+            "example": 0
+          },
+          "interval": {
+            "type": "string",
+            "description": "Интервал или ключ для данных графика",
+            "example": "0 или ОУ"
+          },
+          "segment": {
+            "type": "string",
+            "description": "Тип сегмента устройства",
+            "example": "signalRms",
+            "enum": [
+              "signalRms",
+              "intervalRms",
+              "intervalQuantile"
+            ]
+          }
+        },
+        "description": "DTO для запроса данных графика устройства"
+      },
+      "ChartDto": {
+        "type": "object",
+        "properties": {
+          "dateTime": {
+            "type": "string",
+            "description": "Дата и время измерения",
+            "format": "date-time",
+            "example": "2023-01-01T12:00:00+03:00"
+          },
+          "data": {
+            "type": "array",
+            "description": "Список числовых значений для графика",
+            "items": {
+              "type": "number",
+              "description": "Список числовых значений для графика",
+              "format": "float"
+            }
+          }
+        },
+        "description": "Данные для построения графика"
+      },
+      "DeviceChartResponseDto": {
+        "type": "object",
+        "properties": {
+          "chartData": {
+            "type": "array",
+            "description": "Данные графика",
+            "items": {
+              "$ref": "#/components/schemas/ChartDto"
+            }
+          },
+          "status": {
+            "type": "string",
+            "description": "Код состояния",
+            "example": "success"
+          },
+          "message": {
+            "type": "string",
+            "description": "Дополнительная информация",
+            "example": "Data for channel1"
+          }
+        },
+        "description": "DTO для ответа с данными графика устройства"
+      }
+    },
+    "securitySchemes": {
+      "cookieAuth": {
+        "type": "apiKey",
+        "name": "JSESSIONID",
+        "in": "cookie"
+      }
+    }
+  }
+}
