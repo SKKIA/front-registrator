@@ -11,6 +11,7 @@ import {Status} from "@/shared/ui/signals/Status";
 export default function AdminAllObjectsPage() {
 
 	const [objectsIds, setObjectsIds] = useState<string[]>([]);
+	const [selectedObjects, setSelectedObjects] = useState<Set<string>>(new Set());
 	const [objectInfoLib, setObjectInfoLib] = useState<Map<string, AdminObject>>(new Map());
 	const [loadingErrorMessages, setLoadingErrorMessages] = useState<string[]>([]);
 
@@ -26,7 +27,23 @@ export default function AdminAllObjectsPage() {
 				setLoadingErrorMessages(prev => [res.message!, ...prev]);
 			}
 		})
-	}
+	};
+
+	const handleSelect = (objectId: string, isChecked: boolean) => {
+		setSelectedObjects(prev => {
+			const newSelection = new Set(prev);
+			isChecked ? newSelection.add(objectId) : newSelection.delete(objectId);
+			return newSelection;
+		});
+	};
+
+	const selectAll = () => {
+		setSelectedObjects(new Set(objectsIds));
+	};
+	const deselectAll = () => {
+		setSelectedObjects(new Set());
+	};
+
 
 	useEffect(() => {
 		GetAllObjectsApi().then(res => {
@@ -49,7 +66,13 @@ export default function AdminAllObjectsPage() {
 			<table>
 				<thead>
 				<tr>
-					<th><input type="checkbox"/></th>
+					<th><input type="checkbox" onChange={e => {
+						if (e.target.checked) {
+							selectAll();
+						} else {
+							deselectAll();
+						}
+					}}/></th>
 					<th> Статус (online)</th>
 					<th> Клиент</th>
 					<th> ID</th>
@@ -61,7 +84,13 @@ export default function AdminAllObjectsPage() {
 				{objectsIds.map((objectId) => {
 					const object = objectInfoLib.get(objectId);
 					return <tr key={objectId} className={"text-center"}>
-						<td><input type="checkbox"/></td>
+						<td>
+							<input
+								type="checkbox"
+								checked={selectedObjects.has(objectId)}
+								onChange={(e) => handleSelect(objectId, e.target.checked)}
+							/>
+						</td>
 						<td className={"h-5 w-5"}>
 							<Status active={object?.isOnlineStatus ?? false}/>
 						</td>
