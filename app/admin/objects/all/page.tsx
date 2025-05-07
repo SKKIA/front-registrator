@@ -9,7 +9,21 @@ import Link from "next/link";
 import {Status} from "@/shared/ui/signals/Status";
 import Image from "next/image";
 
-//const SortButton = ({onChange}:{onChange: ()})
+const SortButton = ({onChange, value}: {//todo on hover and other file
+	onChange: (value: "ascending" | "descending" | undefined) => void,
+	value: "ascending" | "descending" | undefined
+}) => {
+	if (value == "ascending") {
+		return <Image alt={"Сортировать"} src={"/icons/sort/up.svg"} height={24} width={24}
+									onClick={() => onChange("descending")}/>
+	}
+	if (value == "descending") {
+		return <Image alt={"Сортировать"} src={"/icons/sort/down.svg"} height={24} width={24}
+									onClick={() => onChange(undefined)}/>
+	}
+	return <Image alt={"Сортировать"} src={"/icons/sort/upAndDown.svg"} height={24} width={24}
+								onClick={() => onChange("ascending")}/>
+}
 
 export default function AdminAllObjectsPage() {
 
@@ -19,11 +33,14 @@ export default function AdminAllObjectsPage() {
 	const [loadingErrorMessages, setLoadingErrorMessages] = useState<string[]>([]);
 	const [sortConfig, setSortConfig] = useState<{
 		key: keyof AdminObject;
-		direction: 'ascending' | 'descending';
+		direction: 'ascending' | 'descending' | undefined; // if undefined - no sort set, and sort by id
 	}>({key: 'id', direction: 'ascending'});
 
 	const sortedObjectsIds = useMemo(() => {
 		const sortableItems = [...objectsIds];
+		if (sortConfig.direction === undefined) {
+			return sortableItems.sort();
+		}
 		sortableItems.sort((a, b) => {
 			const objectA = objectInfoLib.get(a);
 			const objectB = objectInfoLib.get(b);
@@ -93,7 +110,7 @@ export default function AdminAllObjectsPage() {
 			)}
 			<table>
 				<thead>
-				<tr>
+				<tr className={""}>
 					<th><input type="checkbox" onChange={e => {
 						if (e.target.checked) {
 							selectAll();
@@ -101,11 +118,26 @@ export default function AdminAllObjectsPage() {
 							deselectAll();
 						}
 					}}/></th>
-					<th className={"flex"}> Статус (online)
-						<Image alt={"Сортировать"} src={"/icons/sort/upAndDown.svg"} height={24} width={24}/>
+					<th> Статус (online)
 					</th>
-					<th> Клиент</th>
-					<th> ID</th>
+					<th>
+						<div className="flex justify-between items-center">
+							<span className="flex-1 text-center">Клиент</span>
+							<SortButton
+								value={sortConfig.key === 'user' ? sortConfig.direction : undefined}
+								onChange={value => setSortConfig({key: "user", direction: value})}
+							/>
+						</div>
+					</th>
+					<th>
+						<div className="flex justify-between items-center">
+							<span className="flex-1 text-center">ID</span>
+							<SortButton
+								value={sortConfig.key == 'id' ? sortConfig.direction : undefined}
+								onChange={value => setSortConfig({key: "id", direction: value})}
+							/>
+						</div>
+					</th>
 					<th> MAC</th>
 					<th> Тип оборудования</th>
 				</tr>
