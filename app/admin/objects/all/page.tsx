@@ -4,26 +4,10 @@ import React, {useEffect, useMemo, useState} from "react";
 import ErrorMessage from "@/shared/message/error";
 import {AdminObject, GetAllObjectsApi, GetObjectAdminApi} from "@/api/admin/objects";
 import {GET_ADMIN_OBJECT_INFO_PAGE} from "@/config/links";
-import {CButton} from "@/shared/ui/button";
+import {CButton, SortButton} from "@/shared/ui/button";
 import Link from "next/link";
 import {Status} from "@/shared/ui/signals/Status";
-import Image from "next/image";
 
-const SortButton = ({onChange, value}: {//todo on hover and other file
-	onChange: (value: "ascending" | "descending" | undefined) => void,
-	value: "ascending" | "descending" | undefined
-}) => {
-	if (value == "ascending") {
-		return <Image alt={"Сортировать"} src={"/icons/sort/up.svg"} height={24} width={24}
-									onClick={() => onChange("descending")}/>
-	}
-	if (value == "descending") {
-		return <Image alt={"Сортировать"} src={"/icons/sort/down.svg"} height={24} width={24}
-									onClick={() => onChange(undefined)}/>
-	}
-	return <Image alt={"Сортировать"} src={"/icons/sort/upAndDown.svg"} height={24} width={24}
-								onClick={() => onChange("ascending")}/>
-}
 
 export default function AdminAllObjectsPage() {
 
@@ -138,8 +122,24 @@ export default function AdminAllObjectsPage() {
 							/>
 						</div>
 					</th>
-					<th> MAC</th>
-					<th> Тип оборудования</th>
+					<th>
+						<div className="flex justify-between items-center">
+							<span className="flex-1 text-center">MAC</span>
+							<SortButton
+								value={sortConfig.key == 'mac' ? sortConfig.direction : undefined}
+								onChange={value => setSortConfig({key: "mac", direction: value})}
+							/>
+						</div>
+					</th>
+					<th>
+						<div className="flex justify-between items-center">
+							<span className="flex-1 text-center">Тип оборудования</span>
+							<SortButton
+								value={sortConfig.key == 'type' ? sortConfig.direction : undefined}
+								onChange={value => setSortConfig({key: "type", direction: value})}
+							/>
+						</div>
+					</th>
 				</tr>
 				</thead>
 				<tbody>
