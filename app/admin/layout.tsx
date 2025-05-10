@@ -3,6 +3,7 @@ import React from "react";
 import {HeaderAdmin} from "@/widgets/Header/Header";
 import {Footer} from "@/entities/footer/Footer";
 import {PAGE_DESCRIPTION} from "@/config/text";
+import {CheckAdminPermission} from "@/app/admin/CheckAdminPermission";
 
 
 export const metadata: Metadata = {
@@ -15,6 +16,7 @@ export default function RootLayout({children}: {
 }) {
 	return (
 		<div className="h-screen flex flex-col">
+			<CheckAdminPermission />
 			<HeaderAdmin/>
 			<div className={"px-[100px] pt-[40px]"}>
 				{children}
