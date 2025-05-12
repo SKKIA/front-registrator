@@ -1,28 +1,16 @@
-import type {Metadata} from 'next'
-import React from "react";
-import {HeaderAdmin} from "@/widgets/Header/Header";
-import {Footer} from "@/entities/footer/Footer";
-import {PAGE_DESCRIPTION} from "@/config/text";
-import {CheckAdminPermission} from "@/app/admin/CheckAdminPermission";
-
+import type { Metadata } from 'next'
+import { Suspense } from 'react'
+import AdminLayoutContent from './AdminLayoutContent'
 
 export const metadata: Metadata = {
 	title: 'Админка',
-	description: PAGE_DESCRIPTION
+	description: 'PAGE_DESCRIPTION' // Замените на вашу константу
 }
 
-export default function RootLayout({children}: {
-	children: React.ReactNode
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
 	return (
-		<div className="h-screen flex flex-col">
-			<CheckAdminPermission />
-			<HeaderAdmin/>
-			<div className={"px-[100px] pt-[40px]"}>
-				{children}
-			</div>
-			<Footer/>
-		</div>
-
+		<Suspense fallback={<div>Загрузка...</div>}>
+			<AdminLayoutContent>{children}</AdminLayoutContent>
+		</Suspense>
 	)
 }
