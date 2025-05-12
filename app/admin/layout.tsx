@@ -1,10 +1,11 @@
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
 import AdminLayoutContent from './AdminLayoutContent'
+import {PAGE_DESCRIPTION} from "@/config/text";
 
 export const metadata: Metadata = {
 	title: 'Админка',
-	description: 'PAGE_DESCRIPTION' // Замените на вашу константу
+	description: PAGE_DESCRIPTION
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
