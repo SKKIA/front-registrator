@@ -70,7 +70,9 @@ export default function StatisticsDataChart({objectId}: { objectId: string }) {
 		})); // with ratio and timezone
 
 		setIsLoading(false);
-		setChartData(data.map((d) => ({utsDate: d.date, value: d.value})));
+		setChartData(data
+			.map((d) => ({utsDate: d.date, value: d.value}))
+			.sort((a, b) => a.utsDate - b.utsDate));
 	};
 
 	// Дебаунс обёртка для loadData

@@ -13,13 +13,8 @@ type GetStatisticsLineDataApi = {
 };
 
 type GetStatisticsLineDataApiApiResponse = {
-	"createdBy": string,
-	"createdDate": string,
-	"lastModifiedBy": string,
-	"lastModifiedDate": string,
-	"id": string,
-	"valueType": string,
-	"value": number[],
+	"datetime": string,
+	"val": number,
 }[]
 
 
@@ -44,8 +39,8 @@ export const GetStatisticsLineDataApi: GetStatisticsLineDataApi = async (
 	}
 	userStore.updateLastCheck();
 	const data = res.data.map(item => ({
-		date: item.createdDate,
-		value: item.value[0],
+		date: item.datetime,
+		value: item.val,
 	}));
 	return {status: "ok", data: data};
 };

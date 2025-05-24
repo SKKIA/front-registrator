@@ -46,11 +46,10 @@ export function LineChart(
 
 		const xAxis = chart.xAxes.push(
 			am5xy.DateAxis.new(root, {
-				min: data.at(0) ? data.at(0)!.utsDate : 0,
-				max: data.at(-1) ? data.at(-1)!.utsDate : 0,
+				autoZoom: true,
 				baseInterval: {
 					timeUnit: 'second',
-					count: 5,
+					count: 1,
 				},
 				renderer: am5xy.AxisRendererX.new(root, {}),
 				tooltip: am5.Tooltip.new(root, {}),
@@ -113,5 +112,5 @@ export function LineChart(
 		};
 	}, [data, animation]);
 
-	return <div ref={chartRef} style={{width: size?.width, height: size?.height}}/>;
+	return <div ref={chartRef} style={{width: size?.width, height: size?.height, marginBottom: 30}}/>;
 }

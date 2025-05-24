@@ -7,9 +7,11 @@ type IStatisticsLineProps = {
 }
 
 const StatisticsLine = ({inputData, measurementUnit}: IStatisticsLineProps) =>
-	<LineChart
-		data={inputData}
-		size={{width: "100%", height: 400}}
-		animation={true} measurementUnit={measurementUnit}
-	/>
+	<div className="w-full h-[450px]">
+		<LineChart
+			data={inputData}
+			size={{width: "100%", height: 400}}
+			animation={false} measurementUnit={measurementUnit}
+		/>
+	</div>
 export default StatisticsLine;

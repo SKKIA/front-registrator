@@ -21,15 +21,15 @@ const WaveletSettingsDTO: IStatisticsLineChartObjectConfigDTO = {
 	channelsCnt: 1,
 	defaultSettings: {
 		chanel: 0,
-		intervalsCategoryOptionsKey: "7iv",
+		intervalsCategoryOptionsKey: "decompositionQuantile",
 		intervalsOptionsKey: "ОУ",
 		dateInterval: ["one_day_ago", "now"],
 	},
 	intervalsOptions: [
-		{intervalsCnt: 7, key: "7iv", label: "7 интервалов"}
+		{intervalsCnt: 7, key: "decompositionQuantile", label: "СКЗ"}
 	],
 	partitionLabels: {
-		"7iv": [
+		"decompositionQuantile": [
 			{key: "ОУ", label: 'СКЗ Общего уровня'},
 			{key: "a7", label: 'СКЗ a7'},
 			{key: "d7", label: 'СКЗ d7'},
