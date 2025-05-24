@@ -85,3 +85,18 @@ export const BanUserApi: BanUserApi = async (name, reason = "Not implement") => 
 	}
 	return res;
 }
+
+type UnBanUserApi = {
+	(name: string): Promise<{
+		status: IApiResponseStatus,
+		message?: IApiResponseMessage,
+	}>
+};
+
+export const UnBanUserApi: UnBanUserApi = async (name) => {
+	const res = await postApi<string[]>("admin/user/unban", undefined, {name: name})
+	if (res.status == 'ok') {
+		userStore.updateLastCheck();
+	}
+	return res;
+}

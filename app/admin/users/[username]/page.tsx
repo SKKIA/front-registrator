@@ -3,7 +3,7 @@ import {useParams} from "next/navigation";
 import {Typography} from "@/shared/ui/typography";
 import {CButton} from "@/shared/ui/button";
 import React, {useEffect, useState} from "react";
-import {GetAllUserInfoApi, GetUserObjectsApi} from "@/api/admin/users";
+import {BanUserApi, GetAllUserInfoApi, GetUserObjectsApi, UnBanUserApi} from "@/api/admin/users";
 import Link from "next/link";
 import DataRowRead from "@/shared/ui/dataRow/DataRowRead";
 
@@ -33,10 +33,25 @@ export default function AdminUserInfoPage() {
 
 	}, []);
 
-	const banUser = () => {
-		if (confirm("Подтвердите удаление")) {
-			{
-				// TODO: Implement ban user logic
+	const banUser = async () => {
+		const reason = prompt('Напишите причину', "Not implement");
+		if (reason !== null) {
+			const res = await BanUserApi(username, reason);
+			if (res.status === "ok") {
+				alert("BAN - успешно");
+			} else {
+				alert("Что то пошло не так: " + res.message);
+			}
+		}
+	}
+
+	const unbanUser = async () => {
+		if (confirm("Подтвердите UnBAN")) {
+			const res = await UnBanUserApi(username);
+			if (res.status === "ok") {
+				alert("UnBAN - успешно");
+			} else {
+				alert("Что то пошло не так: " + res.message);
 			}
 		}
 	}
@@ -51,6 +66,9 @@ export default function AdminUserInfoPage() {
 		<div className={"flex flex-col gap-1"}>
 			<CButton size="sm" variant="danger" className={"w-[200px]"} onClick={banUser}>
 				BAN
+			</CButton>
+			<CButton size="sm" variant="danger" className={"w-[200px]"} onClick={unbanUser}>
+				UnBAN
 			</CButton>
 			<CButton size="sm" variant="primary" className={"w-[300px]"} onClick={() => alert("Не реализовано")}>
 				Зайти в систему под этим именем
