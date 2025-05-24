@@ -170,15 +170,15 @@ const WaveletSettings: ILastUpdateChartObjectConfigDto = {
 	channelsCnt: 1,
 	defaultSettings: {
 		chanel: 0,
-		intervalsCategoryOptionsKey: "7iv",
+		intervalsCategoryOptionsKey: "decompositionQuantile",
 		autoupdate: {autoupdate: true, timeout: 60},
 		showIntervals: undefined,
 	},
 	intervalsOptions: [
-		{intervalsCnt: 7, key: "7iv", label: "7 интервалов"}
+		{intervalsCnt: 7, key: "decompositionQuantile", label: "7 интервалов"}
 	],
 	columnLabels: {
-		"7iv": [
+		"decompositionQuantile": [
 			'СКЗ Общего уровня',
 			'СКЗ a7',
 			'СКЗ d7',

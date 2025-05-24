@@ -34,7 +34,10 @@ export default function LastUpdateChart({objectId}: { objectId: string }) {
 		if (!object.data) return;
 
 		const res = await GetLastUpdateDataApi(object.data, _settings.intervalsCategoryOptionsKey, _settings.chanel);
-		if (res.status !== "ok" || !res.data) return;
+		if (res.status !== "ok" || !res.data) {
+			setErrorMessage(res.message);
+			return;
+		}
 
 		let data = res.data.map(t => t * object.data!.ratio); // with ratio
 		if (_settings.showIntervals)

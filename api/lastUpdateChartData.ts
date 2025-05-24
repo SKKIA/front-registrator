@@ -1,6 +1,5 @@
 import {IApiResponseMessage, IApiResponseStatus, postApi} from "@/api/base";
 import {IObject} from "@/types/registrator/Object";
-import {userStore} from "@/stores";
 
 type GetLastUpdateDataApi = {
 	(object: IObject, segment: string, channel: number): Promise<{
@@ -46,14 +45,9 @@ export const GetLastUpdateDataApi: GetLastUpdateDataApi = async (object, segment
 	if (res.status !== "ok" || !res.data) {
 		return {status: res.status, message: res.message};
 	}
-	userStore.updateLastCheck();
 
 	const data = res.data.find((t) => t.valueType === segment);
 	return !data || !Array.isArray(data.value)
-		? {
-			status: "error", message: "Invalid data format received from server",
-		}
+		? {status: "error", message: "Invalid data format received from server"}
 		: {status: "ok", message: res.message, data: data.value};
-
-
 };
