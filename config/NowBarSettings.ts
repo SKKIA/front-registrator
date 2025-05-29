@@ -211,9 +211,9 @@ export const convertNowBarSettingsDto = (dto: ILastUpdateChartObjectConfigDto): 
 }
 
 export const LastUpdateChartObjectConfigsDict = {
-	"fft": convertNowBarSettingsDto(fftSettings),
-	"fft-3ch": convertNowBarSettingsDto(fft3chSettings),
-	"FFT_Checker": convertNowBarSettingsDto(CheckerSettings),
+	"_fft": convertNowBarSettingsDto(fftSettings),
+	"_fft-3ch": convertNowBarSettingsDto(fft3chSettings),
+	"fft": convertNowBarSettingsDto(CheckerSettings),
 	"Checker-3ch": convertNowBarSettingsDto(Checker3chSettings),
 	"wavelet": convertNowBarSettingsDto(WaveletSettings)
 } as { [key: string]: ILastUpdateChartObjectConfig };
