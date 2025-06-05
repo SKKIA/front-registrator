@@ -3,9 +3,18 @@ import {useParams} from "next/navigation";
 import {Typography} from "@/shared/ui/typography";
 import {CButton} from "@/shared/ui/button";
 import React, {useEffect, useState} from "react";
-import {BanUserApi, GetAllUserInfoApi, GetUserObjectsApi, UnBanUserApi} from "@/api/admin/users";
+import {BanUserApi, GetAllUserInfoApi, GetUserBanStatusApi, GetUserObjectsApi, UnBanUserApi} from "@/api/admin/users";
 import Link from "next/link";
 import DataRowRead from "@/shared/ui/dataRow/DataRowRead";
+
+const UserObjects = ({userObjects}: { userObjects: string[] }) =>
+	<div className={"flex flex-col gap-1"}>
+		{userObjects.map((object, index) =>
+			<div className={"flex flex-row gap-4"} key={index}>
+				<Typography size={"h3"}> {object} </Typography>
+				<Link href={""}><CButton size={"sm"}> Найти </CButton></Link> {/*TODo fix Link*/}
+			</div>)}
+	</div>
 
 export default function AdminUserInfoPage() {
 	const urlParams = useParams()
@@ -29,6 +38,10 @@ export default function AdminUserInfoPage() {
 			if (res.status === "ok") {
 				setUserObjects(res.data!)
 			}
+		})
+
+		GetUserBanStatusApi(username).then(res=>{
+			console.log(res)
 		})
 
 	}, []);
@@ -75,11 +88,6 @@ export default function AdminUserInfoPage() {
 			</CButton>
 		</div>
 		<Typography size="h2"> Объекты пользователя</Typography>
-		{userObjects.map((object, index) =>
-			<div className={"flex flex-row gap-4"} key={index}>
-				<Typography size={"h3"}> {object} </Typography>
-				<Link href={""}><CButton size={"sm"}> Найти </CButton></Link> {/*TODo fix Link*/}
-			</div>)}
-
+		<UserObjects userObjects={userObjects}/>
 	</main>
 }

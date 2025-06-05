@@ -100,3 +100,16 @@ export const UnBanUserApi: UnBanUserApi = async (name) => {
 	}
 	return res;
 }
+
+type GetUserBanStatusApi = {
+	(name: string): Promise<{
+		status: IApiResponseStatus,
+		message?: IApiResponseMessage,
+		banned?: boolean,
+	}>
+};
+
+export const GetUserBanStatusApi: GetUserBanStatusApi = async (name) => {
+	const res = await getApi<boolean>("admin/user/baned", {name: name})
+	return {status: res.status, message: res.message, banned: res.data};
+}
