@@ -9,15 +9,7 @@ type GetLastUpdateDataApi = {
 	}>
 };
 
-export type GetLastUpdateDataApiResponse = {
-	"createdBy": string,
-	"createdDate": string,
-	"lastModifiedBy": string,
-	"lastModifiedDate": string,
-	"id": string,
-	"valueType": string,
-	"value": number[],
-}[]
+export type GetLastUpdateDataApiResponse = number[];
 
 /**
  * Fetches the latest sensor spectrum data for a given object, segment and channel
@@ -46,8 +38,8 @@ export const GetLastUpdateDataApi: GetLastUpdateDataApi = async (object, segment
 		return {status: res.status, message: res.message};
 	}
 
-	const data = res.data.find((t) => t.valueType === segment);
-	return !data || !Array.isArray(data.value)
+	const data = res.data;
+	return !data || !Array.isArray(data)
 		? {status: "error", message: "Invalid data format received from server"}
-		: {status: "ok", message: res.message, data: data.value};
+		: {status: "ok", message: res.message, data: data};
 };
