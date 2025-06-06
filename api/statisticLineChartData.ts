@@ -29,7 +29,7 @@ export const GetStatisticsLineDataApi: GetStatisticsLineDataApi = async (
 	const res = await postApi<GetStatisticsLineDataApiApiResponse>(`chart/get_sensor_statistics/${object.id}`, undefined, {
 		chanel: channel,
 		segment: intervalsCategoryOptionsKey,
-		interval: intervalsOptionsKey,
+		interval: object.type == "fft" ? parseInt(intervalsOptionsKey) : intervalsOptionsKey,
 		from: dateInterval[0].toISOString(),
 		to: dateInterval[1].toISOString(),
 	})
