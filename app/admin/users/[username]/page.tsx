@@ -1,5 +1,5 @@
 'use client'
-import {useParams} from "next/navigation";
+import {useParams, useRouter} from "next/navigation";
 import {Typography} from "@/shared/ui/typography";
 import {CButton} from "@/shared/ui/button";
 import React, {useEffect, useState} from "react";
@@ -17,6 +17,7 @@ const UserObjects = ({userObjects}: { userObjects: string[] }) =>
 	</div>
 
 export default function AdminUserInfoPage() {
+	const router = useRouter();
 	const urlParams = useParams()
 	const username = urlParams.username as string;
 
@@ -26,6 +27,7 @@ export default function AdminUserInfoPage() {
 		email: "Грузим"
 	});
 	const [userObjects, setUserObjects] = useState<string[]>([]);
+	const [isBanned, setIsBanned] = useState<boolean>();
 
 	useEffect(() => {
 		GetAllUserInfoApi().then(res => {
@@ -40,8 +42,8 @@ export default function AdminUserInfoPage() {
 			}
 		})
 
-		GetUserBanStatusApi(username).then(res=>{
-			console.log(res)
+		GetUserBanStatusApi(username).then(res => {
+			setIsBanned(res.banned)
 		})
 
 	}, []);
@@ -56,6 +58,7 @@ export default function AdminUserInfoPage() {
 				alert("Что то пошло не так: " + res.message);
 			}
 		}
+		router.refresh();
 	}
 
 	const unbanUser = async () => {
@@ -67,6 +70,7 @@ export default function AdminUserInfoPage() {
 				alert("Что то пошло не так: " + res.message);
 			}
 		}
+		router.refresh();
 	}
 
 	return <main className="flex flex-col container gap-10">
@@ -75,14 +79,18 @@ export default function AdminUserInfoPage() {
 			<DataRowRead label={"id"} value={userInfo.id}/>
 			<DataRowRead label={"login"} value={userInfo.login}/>
 			<DataRowRead label={"email"} value={userInfo.email}/>
+			<DataRowRead label={"Ban"} value={isBanned?"Забанен": "НеЗабанен"}/>
 		</div>
 		<div className={"flex flex-col gap-1"}>
-			<CButton size="sm" variant="danger" className={"w-[200px]"} onClick={banUser}>
-				BAN
-			</CButton>
-			<CButton size="sm" variant="danger" className={"w-[200px]"} onClick={unbanUser}>
-				UnBAN
-			</CButton>
+			{isBanned ?
+				<CButton size="sm" variant="danger" className={"w-[200px]"} onClick={unbanUser}>
+					UnBAN
+				</CButton>
+				:
+				<CButton size="sm" variant="danger" className={"w-[200px]"} onClick={banUser}>
+					BAN
+				</CButton>
+			}
 			<CButton size="sm" variant="primary" className={"w-[300px]"} onClick={() => alert("Не реализовано")}>
 				Зайти в систему под этим именем
 			</CButton>

@@ -110,6 +110,6 @@ type GetUserBanStatusApi = {
 };
 
 export const GetUserBanStatusApi: GetUserBanStatusApi = async (name) => {
-	const res = await getApi<boolean>("admin/user/baned", {name: name})
-	return {status: res.status, message: res.message, banned: res.data};
+	const res = await getApi<{ banned: boolean, username: string }>("admin/user/banned", {name: name})
+	return {status: res.status, message: res.message, banned: res.data?.banned};
 }
