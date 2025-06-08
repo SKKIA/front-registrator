@@ -20,6 +20,8 @@ export const ADMIN_OBJECTS_ADD_PAGE = "/admin/objects/add"
 export const ADMIN_CONFIGS_PAGE = "/admin/configs"
 export const GET_ADMIN_CONFIG_INFO_PAGE = (configName: string) => `/admin/configs/${configName}`
 
+export const ADMIN_LOGS_PAGE = "/admin/logs"
+
 export const AUTHORIZATION_SITE = "/login"
 export const REGISTRATION_SITE = "/register"
 export const FROM_AUTH_REDIRECT = OBJECTS_SITE
