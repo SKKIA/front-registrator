@@ -62,3 +62,33 @@ export const GetObjectAdminApi: GetObjectAdminApi = async (id) => {
 
 	return {status: res.status, message: res.message, object: object}
 };
+
+type GetIdByMacApi = {
+	(mac: string): Promise<{
+		status: IApiResponseStatus,
+		message?: IApiResponseMessage,
+		id?: string
+	}>
+}
+
+
+type GetIdByMacApiResponse = {
+	"id": string,
+	"mac": string,
+	"type": string,
+	"user": string,
+	"isOnlineStatus": string
+}
+
+export const GetIdByMacApi: GetIdByMacApi = async (mac: string) => {
+	const res = await getApi<GetIdByMacApiResponse>(
+		`admin/object/by_mac/${mac}`, undefined, undefined
+	);
+
+	if (!res.data || res.status !== "ok") {
+		return {status: res.status, message: res.message,}
+	}
+
+	return {status: res.status, message: res.message, id: res.data.id}
+
+}

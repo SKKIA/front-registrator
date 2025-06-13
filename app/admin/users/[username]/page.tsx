@@ -6,13 +6,14 @@ import React, {useEffect, useState} from "react";
 import {BanUserApi, GetAllUserInfoApi, GetUserBanStatusApi, GetUserObjectsApi, UnBanUserApi} from "@/api/admin/users";
 import Link from "next/link";
 import DataRowRead from "@/shared/ui/dataRow/DataRowRead";
+import {GET_ADMIN_OBJECT_INFO_PAGE} from "@/config/links";
 
 const UserObjects = ({userObjects}: { userObjects: string[] }) =>
 	<div className={"flex flex-col gap-1"}>
 		{userObjects.map((object, index) =>
 			<div className={"flex flex-row gap-4"} key={index}>
 				<Typography size={"h3"}> {object} </Typography>
-				<Link href={""}><CButton size={"sm"}> Найти </CButton></Link> {/*TODo fix Link*/}
+				<Link href={GET_ADMIN_OBJECT_INFO_PAGE(object)}><CButton size={"sm"}> Найти </CButton></Link>
 			</div>)}
 	</div>
 
@@ -79,7 +80,7 @@ export default function AdminUserInfoPage() {
 			<DataRowRead label={"id"} value={userInfo.id}/>
 			<DataRowRead label={"login"} value={userInfo.login}/>
 			<DataRowRead label={"email"} value={userInfo.email}/>
-			<DataRowRead label={"Ban"} value={isBanned?"Забанен": "НеЗабанен"}/>
+			<DataRowRead label={"Ban"} value={isBanned ? "Забанен" : "НеЗабанен"}/>
 		</div>
 		<div className={"flex flex-col gap-1"}>
 			{isBanned ?
