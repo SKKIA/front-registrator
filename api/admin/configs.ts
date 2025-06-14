@@ -1,5 +1,6 @@
-import {getApi, IApiResponseMessage, IApiResponseStatus, putApi} from "@/api";
+import {getApi, getApiData, IApiResponseMessage, IApiResponseStatus} from "@/api";
 import {userStore} from "@/stores";
+import {BACK_API_SITE} from "@/config/links";
 
 type GetAllConfigsApi = {
 	(): Promise<{
@@ -35,7 +36,7 @@ type GetAllConfigsApi = {
  * });
  */
 export const GetAllConfigsApi: GetAllConfigsApi = async () => {
-	const res = await getApi<string[]>("admin/types");
+	const res = await getApi<string[]>("config/admin/types");
 	if (res.status == 'ok') {
 		userStore.updateLastCheck();
 		res.data = res.data!.filter(t => t);
@@ -76,12 +77,11 @@ type GetConfigApi = {
  * });
  */
 export const GetConfigApi: GetConfigApi = async (name: string) => {
-	const res = await getApi<string>(`admin/type/${name}`)
-	if (res.status == 'ok') {
-		userStore.updateLastCheck();
-		return {status: res.status, message: res.message, data: res.data};
+	const res = await getApi<string>(`config/admin/type/${name}`)
+	if (res.status !=="ok" || !res.data) {
+		return {status: res.status, message: res.message};
 	}
-	return {status: res.status, message: res.message};
+	return {status: res.status, message: res.message, data: res.data};
 }
 
 type SetConfigApi = {
@@ -113,9 +113,18 @@ type SetConfigApi = {
  * });
  */
 export const SetConfigApi: SetConfigApi = async (name, config) => {
-	const res = await putApi<string>(`admin/type/${name}`, undefined, config)
-	if (res.status == 'ok') {
-		userStore.updateLastCheck();
-	}
+	const res = await getApiData<string>({
+		back_api_site: BACK_API_SITE + `config/admin/type/${name}`,
+		RequestInit: {
+			method: "PUT",
+			cache: "no-store",
+			credentials: 'include',
+			body: config,
+			headers: {
+				'Accept': 'application/json',
+				'Content-Type': 'application/json'
+			},
+		}
+	})
 	return {status: res.status, message: res.message};
 }

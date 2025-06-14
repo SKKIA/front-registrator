@@ -38,6 +38,7 @@ export default function AdminObjectInfoPage() {
 		} else {
 			setLoadingErrorMessage(res.message);
 		}
+		setIsEditMode(false);
 	};
 
 	return (
