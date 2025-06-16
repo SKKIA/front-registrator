@@ -20,7 +20,7 @@ export default function AdminConfigsPage() {
 	}
 
 	return <main className="flex flex-col container">
-		<Typography size={"h1"}> Панель администратора - Все типы </Typography>\
+		<Typography size={"h1"}> Панель администратора - Все типы </Typography>
 		<div className={"flex flex-col gap-2 mt-10"}>
 			{data.map((config, index) =>
 				<div className={"flex flex-row gap-2"} key={index}>
