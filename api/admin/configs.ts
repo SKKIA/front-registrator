@@ -1,48 +1,25 @@
 import {getApi, getApiData, IApiResponseMessage, IApiResponseStatus} from "@/api";
-import {userStore} from "@/stores";
 import {BACK_API_SITE} from "@/config/links";
 
-type GetAllConfigsApi = {
-	(): Promise<{
-		status: IApiResponseStatus,
-		message?: IApiResponseMessage,
-		data?: string[]
-	}>
-};
+import {useEffect} from 'react';
+import useApi from "@/api/useApi";
 
-/**
- * Получает все доступные типы конфигураций из API администратора.
- *
- * @async
- * @function GetAllConfigsApi
- * @returns {Promise<{
- *   status: IApiResponseStatus,
- *   message?: IApiResponseMessage,
- *   data?: string[]
- * }>} Promise, который возвращает объект ответа API, содержащий:
- * - `status`: Статус ответа ('ok' или 'error')
- * - `message`: Необязательное сообщение от API
- * - `data`: Необязательный массив строк с типами конфигураций (отфильтрованы пустые значения)
- *
- * @description Отправляет GET-запрос на эндпоинт 'admin/types'. При успешном ответе обновляет метку времени последней проверки в `userStore` и удаляет пустые значения из полученных данных.
- *
- * @example
- * GetAllConfigsApi().then(response => {
- *   if (response.status === 'ok') {
- *     console.log('Доступные типы конфигураций:', response.data);
- *   } else {
- *     console.error('Ошибка:', response.message);
- *   }
- * });
- */
-export const GetAllConfigsApi: GetAllConfigsApi = async () => {
-	const res = await getApi<string[]>("config/admin/types");
-	if (res.status == 'ok') {
-		userStore.updateLastCheck();
-		res.data = res.data!.filter(t => t);
-	}
-	return res;
+export function useAllConfigsApi() {
+	const api = useApi<string[]>('config/admin/types',
+		'GET', 'json', undefined, null,
+	);
+
+	useEffect(() => {
+		api.execute();
+
+		return () => {
+			api.cancel();
+		};
+	}, []);
+
+	return api;
 }
+
 
 type GetConfigApi = {
 	(name: string): Promise<{
@@ -78,7 +55,7 @@ type GetConfigApi = {
  */
 export const GetConfigApi: GetConfigApi = async (name: string) => {
 	const res = await getApi<string>(`config/admin/type/${name}`)
-	if (res.status !=="ok" || !res.data) {
+	if (res.status !== "ok" || !res.data) {
 		return {status: res.status, message: res.message};
 	}
 	return {status: res.status, message: res.message, data: res.data};

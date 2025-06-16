@@ -1,0 +1,136 @@
+import {useCallback, useMemo, useRef, useState} from 'react';
+import {BACK_API_SITE} from "@/config/links";
+import {getApiQueue} from "@/api/base";
+
+type ApiResponse<T> = {
+	status: number | null;
+	text: string | null;
+	data: T | null;
+	cancel: () => void;
+	isLoading: boolean;
+	execute: () => Promise<void>;
+};
+
+type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
+
+function useApi<T>(
+	address: string,
+	method: HttpMethod = 'GET',
+	responseType: 'json' | 'text' | 'blob' = 'json',
+	queue: { [key: string]: any } | undefined,
+	body: any = null,
+): ApiResponse<T> {
+	const [status, setStatus] = useState<number | null>(null);
+	const [text, setText] = useState<string | null>(null);
+	const [data, setData] = useState<T | null>(null);
+	const [isLoading, setIsLoading] = useState<boolean>(false);
+
+	const abortControllerRef = useRef<AbortController | null>(null);
+
+	const fullUrl = useMemo(() => {
+		const _queue = (queue === undefined) ? "" : "?" + getApiQueue(queue);
+		return `${BACK_API_SITE}${address}${_queue}`;
+	}, [address, queue]);
+
+	const execute = useCallback(async () => {
+		if (abortControllerRef.current) {
+			abortControllerRef.current.abort();
+		}
+
+		const abortController = new AbortController();
+		abortControllerRef.current = abortController;
+
+		setIsLoading(true);
+		setStatus(null);
+		setText(null);
+		setData(null);
+
+		try {
+			const headers: HeadersInit = {};
+			let requestBody: BodyInit | null = null;
+
+			if (responseType === 'json') {
+				headers['Accept'] = 'application/json';
+			}
+
+			if (body) {
+				if (typeof body === 'object' && !(body instanceof FormData)) {
+					headers['Content-Type'] = 'application/json';
+					requestBody = JSON.stringify(body);
+				} else {
+					requestBody = body;
+				}
+			}
+
+			const response = await fetch(fullUrl, {
+				method,
+				headers,
+				body: requestBody,
+				signal: abortController.signal,
+				credentials: 'include',
+			});
+
+			if (abortController.signal.aborted) return;
+
+			setStatus(response.status);
+
+			let responseData: any = null;
+
+			if (response.ok) {
+				switch (responseType) {
+					case 'json':
+						try {
+							responseData = await response.json();
+							setText(JSON.stringify(responseData));
+						} catch {
+							responseData = null;
+							setText(null);
+						}
+						break;
+					case 'text':
+						responseData = await response.text();
+						setText(responseData);
+						break;
+					case 'blob':
+						responseData = await response.blob();
+						setText(null);
+						break;
+				}
+			} else {
+				const fallbackText = await response.text();
+				setText(fallbackText);
+			}
+
+			setData(responseData);
+		} catch (error: any) {
+			if (error.name !== 'AbortError') {
+				setStatus(500);
+				setText(error.message || 'Unknown error');
+			}
+		} finally {
+			if (!abortController.signal.aborted) {
+				setIsLoading(false);
+				abortControllerRef.current = null;
+			}
+		}
+	}, [fullUrl, method, body, responseType]);
+
+	const cancel = useCallback(() => {
+		if (abortControllerRef.current) {
+			abortControllerRef.current.abort();
+			setIsLoading(false);
+			abortControllerRef.current = null;
+		}
+	}, []);
+
+	return {
+		status,
+		text,
+		data,
+		isLoading,
+		cancel,
+		execute,
+	};
+}
+
+export default useApi;
