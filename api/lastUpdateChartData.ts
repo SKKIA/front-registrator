@@ -32,6 +32,7 @@ export const GetLastUpdateDataApi: GetLastUpdateDataApi = async (object, segment
 	const res = await postApi<GetLastUpdateDataApiResponse>(`chart/latest_sensor_spectrum/${object.id}`, undefined, {
 		chanel: channel,
 		segment: segment,
+		waveletFormat: object.type === "wavelet",
 	})
 
 	if (res.status !== "ok" || !res.data) {

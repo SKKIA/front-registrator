@@ -170,16 +170,15 @@ const WaveletSettings: ILastUpdateChartObjectConfigDto = {
 	channelsCnt: 1,
 	defaultSettings: {
 		chanel: 0,
-		intervalsCategoryOptionsKey: "intervalRms",
+		intervalsCategoryOptionsKey: "signalRms",
 		autoupdate: {autoupdate: true, timeout: 60},
 		showIntervals: undefined,
 	},
 	intervalsOptions: [
-		{intervalsCnt: 7, key: "intervalRms", label: "7 интервалов"}
+		{intervalsCnt: 7, key: "signalRms", label: "7 интервалов"}
 	],
 	columnLabels: {
-		"intervalRms": [
-			'СКЗ Общего уровня',
+		"signalRms": [
 			'СКЗ a7',
 			'СКЗ d7',
 			'СКЗ d6',
