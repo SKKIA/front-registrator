@@ -80,7 +80,7 @@ export default function AdminUserInfoPage() {
 			<DataRowRead label={"id"} value={userInfo.id}/>
 			<DataRowRead label={"login"} value={userInfo.login}/>
 			<DataRowRead label={"email"} value={userInfo.email}/>
-			<DataRowRead label={"Ban"} value={isBanned ? "Забанен" : "НеЗабанен"}/>
+			<DataRowRead label={"Ban"} value={isBanned ? "Забанен" : "Не Забанен"}/>
 		</div>
 		<div className={"flex flex-col gap-1"}>
 			{isBanned ?
