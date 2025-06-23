@@ -13,6 +13,17 @@ type ApiResponse<T> = {
 
 type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
+/**
+ * Custom React hook for making API requests with support for cancellation and loading state.
+ *
+ * @template T - The type of the response data.
+ * @param {string} address - The endpoint address for the API request.
+ * @param {HttpMethod} [method='GET'] - The HTTP method to use for the request.
+ * @param {'json' | 'text' | 'blob'} [responseType='json'] - The expected response type.
+ * @param {{ [key: string]: any } | undefined} queue - Optional query parameters for the request.
+ * @param {any} [body=null] - The request body, if applicable.
+ * @returns {ApiResponse<T>} An object containing the API response status, data, text, loading state, and control functions.
+ */
 function useApi<T>(
 	address: string,
 	method: HttpMethod = 'GET',
