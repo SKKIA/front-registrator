@@ -1,4 +1,4 @@
-import {getApi, getApiData, IApiResponseMessage, IApiResponseStatus} from "@/api";
+import {getApiData, IApiResponseMessage, IApiResponseStatus} from "@/api";
 import {BACK_API_SITE} from "@/config/links";
 
 import {useEffect} from 'react';
@@ -21,44 +21,20 @@ export function useAllConfigsApi() {
 }
 
 
-type GetConfigApi = {
-	(name: string): Promise<{
-		status: IApiResponseStatus,
-		message?: IApiResponseMessage,
-		data?: string
-	}>
-};
+export const useConfigByNameByAdminApi = (name: string) => {
+	const api = useApi<string>(`config/admin/type/${name}`,
+		'GET', 'text', undefined, null,
+	);
 
-/**
- * Получает данные конфигурации по её названию из API администратора.
- *
- * @async
- * @function GetConfigApi
- * @param {string} name - Название типа конфигурации, которую необходимо получить.
- * @returns {Promise<{
- *   status: IApiResponseStatus,
- *   message?: IApiResponseMessage,
- *   data?: string
- * }>} Promise, который возвращает объект ответа API, содержащий:
- * - `status`: Статус ответа
- * - `message`: Необязательное сообщение от API
- * - `data`: Конфигурационные данные, если они есть
- *
- * @example
- * GetConfigApi("example").then(response => {
- *   if (response.status === 'ok') {
- *     console.log('Информация о типе:', response.data);
- *   } else {
- *     console.error('Ошибка:', response.message);
- *   }
- * });
- */
-export const GetConfigApi: GetConfigApi = async (name: string) => {
-	const res = await getApi<string>(`config/admin/type/${name}`)
-	if (res.status !== "ok" || !res.data) {
-		return {status: res.status, message: res.message};
-	}
-	return {status: res.status, message: res.message, data: res.data};
+	useEffect(() => {
+		api.execute();
+
+		return () => {
+			api.cancel();
+		};
+	}, [name]);
+
+	return api;
 }
 
 type SetConfigApi = {

@@ -1,35 +1,27 @@
 'use client'
 import {useParams} from "next/navigation";
 import React, {useEffect, useState} from "react";
-import {GetConfigApi, SetConfigApi} from "@/api/admin/configs";
+import {SetConfigApi, useConfigByNameByAdminApi} from "@/api/admin/configs";
 import ErrorMessage from "@/shared/message/error";
 import SuccessMessage from "@/shared/message/success";
 import {TextAreaInput} from "@/shared/ui/input/TextArea";
 import {CButton} from "@/shared/ui/button";
+import SimpleLoader from "@/shared/ui/loader/Simple";
 
 export default function AdminObjectInfoPage() {
 	const urlParams = useParams()
 	const configName = urlParams.configName as string;
 
-	const [config, setConfig] = useState<string>();
 	const [editedConfig, setEditedConfig] = useState("");
 	const [isEditMode, setIsEditMode] = useState(false);
 	const [loadingErrorMessage, setLoadingErrorMessage] = useState<string>();
 	const [successMessage, setSuccessMessage] = useState<string>();
 
-	useEffect(() => {
-		setEditedConfig(config || "");
-	}, [config, isEditMode]);
+	const useConfig = useConfigByNameByAdminApi(configName);
 
 	useEffect(() => {
-		GetConfigApi(configName).then(res => {
-			if (res.status === "ok") {
-				setConfig(JSON.stringify(res.data, null, 2));
-			} else {
-				setLoadingErrorMessage(res.message)
-			}
-		})
-	}, []);
+		setEditedConfig(useConfig.data || "");
+	}, [useConfig.data, isEditMode]);
 
 	const saveConfig = async () => {
 		const res = await SetConfigApi(configName, editedConfig);
@@ -41,11 +33,19 @@ export default function AdminObjectInfoPage() {
 		setIsEditMode(false);
 	};
 
+	if (useConfig.isLoading) {
+		return <SimpleLoader height={50} width={50}/>
+	}
+
+	if (useConfig.status !== 200 || !useConfig.data) {
+		return <ErrorMessage text={useConfig.text || `Неизвестная ошибка - код ${useConfig.status}`}/>
+	}
+
 	return (
 		<main className="flex flex-col container gap-1">
-			{loadingErrorMessage && <ErrorMessage text={loadingErrorMessage} />}
-			{successMessage && <SuccessMessage text={successMessage} />}
-			{config && isEditMode ? (
+			{loadingErrorMessage && <ErrorMessage text={loadingErrorMessage}/>}
+			{successMessage && <SuccessMessage text={successMessage}/>}
+			{isEditMode ? (
 				<>
 					<TextAreaInput
 						style={{height: 200}}
@@ -56,12 +56,10 @@ export default function AdminObjectInfoPage() {
 					<CButton variant={"link"} onClick={() => setIsEditMode(false)}>Отменить</CButton>
 				</>
 			) : (
-				config && (
 					<>
-						<div className="whitespace-pre-wrap">{config}</div>
+						<div className="whitespace-pre-wrap">{useConfig.data}</div>
 						<CButton variant={"primary"} onClick={() => setIsEditMode(true)}>Изменить</CButton>
 					</>
-				)
 			)}
 		</main>
 	);
