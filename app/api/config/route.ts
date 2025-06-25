@@ -4,6 +4,7 @@ import axios from 'axios';
 import * as https from "node:https";
 import path from "node:path";
 import {readFileSync} from "node:fs";
+import {withCache} from "@/helpers/withCache";
 
 const username = process.env.AUTH_LOGIN;
 const password = process.env.AUTH_PASSWORD;
@@ -18,6 +19,7 @@ const httpsAgent = new https.Agent({
 
 const GetAuthCookie = async () => {
 
+	console.log("GetAuthCookie");
 	const authResponse = await axios.post(
 		BACK_API_SITE + 'login',
 		{username, password},
@@ -37,27 +39,40 @@ const GetAuthCookie = async () => {
 	return setCookieHeader.map((c: string) => c.split(';')[0]).join('; ');
 }
 
+const GetAuthCookieCache = withCache<string>(GetAuthCookie, 1000 * 60 * 30); // 30 min
+
+const GetConfigFromBackend = async (typeName: string) => {
+
+	const cookieString = await GetAuthCookieCache();
+	const response = await axios.get(
+		BACK_API_SITE + `config/admin/type/${typeName}`,
+		{
+			httpsAgent: httpsAgent,
+			headers: {
+				'Content-Type': 'application/json',
+				'Accept': '*/*',
+				'Cookie': cookieString,
+			},
+			withCredentials: true,
+		}
+	);
+
+	return response.data;
+}
+
 export async function GET(request: NextRequest) {
 	try {
 		const searchParams = request.nextUrl.searchParams;
 		const typeName = searchParams.get('typeName');
 
-		const cookieString = await GetAuthCookie();
+		if (!typeName) {
+			return new Response('Missing required parameter: typeName', {status: 400});
+		}
 
-		const response = await axios.get(
-			BACK_API_SITE + `config/admin/type/${typeName}`,
-			{
-				httpsAgent: httpsAgent,
-				headers: {
-					'Content-Type': 'application/json',
-					'Accept': '*/*',
-					'Cookie': cookieString,
-				},
-				withCredentials: true,
-			}
-		);
+		const config = await GetConfigFromBackend(typeName);
 
-		return Response.json(response.data);
+		return Response.json(config);
+
 	} catch (reason) {
 		const message = reason instanceof Error ? reason.message : 'Unexpected error';
 		return new Response(message, {status: 500});
