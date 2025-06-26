@@ -5,6 +5,7 @@ import * as https from "node:https";
 import path from "node:path";
 import {readFileSync} from "node:fs";
 import {withCache} from "@/helpers/withCache";
+import {GetAuthCookieCacheTTl, GetConfigFromBackendCacheTTl} from "@/config/times";
 
 const username = process.env.AUTH_LOGIN;
 const password = process.env.AUTH_PASSWORD;
@@ -39,7 +40,7 @@ const GetAuthCookie = async () => {
 	return setCookieHeader.map((c: string) => c.split(';')[0]).join('; ');
 }
 
-const GetAuthCookieCache = withCache<string>(GetAuthCookie, 1000 * 60 * 30); // 30 min
+const GetAuthCookieCache = withCache<string>(GetAuthCookie, GetAuthCookieCacheTTl);
 
 const GetConfigFromBackend = async (typeName: string) => {
 
@@ -61,7 +62,7 @@ const GetConfigFromBackend = async (typeName: string) => {
 	return response.data;
 }
 
-const GetConfigFromBackendCache = withCache<object>(GetConfigFromBackend, 1000 * 60); // 1 min
+const GetConfigFromBackendCache = withCache<object>(GetConfigFromBackend, GetConfigFromBackendCacheTTl);
 
 export async function GET(request: NextRequest) {
 	try {
