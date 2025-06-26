@@ -43,6 +43,7 @@ const GetAuthCookieCache = withCache<string>(GetAuthCookie, 1000 * 60 * 30); // 
 
 const GetConfigFromBackend = async (typeName: string) => {
 
+	console.log("GetConfigFromBackend");
 	const cookieString = await GetAuthCookieCache();
 	const response = await axios.get(
 		BACK_API_SITE + `config/admin/type/${typeName}`,
@@ -60,6 +61,8 @@ const GetConfigFromBackend = async (typeName: string) => {
 	return response.data;
 }
 
+const GetConfigFromBackendCache = withCache<object>(GetConfigFromBackend, 1000 * 60); // 1 min
+
 export async function GET(request: NextRequest) {
 	try {
 		const searchParams = request.nextUrl.searchParams;
@@ -69,7 +72,7 @@ export async function GET(request: NextRequest) {
 			return new Response('Missing required parameter: typeName', {status: 400});
 		}
 
-		const config = await GetConfigFromBackend(typeName);
+		const config = await GetConfigFromBackendCache(typeName);
 
 		return Response.json(config);
 
