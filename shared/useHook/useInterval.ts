@@ -1,10 +1,11 @@
 import {useEffect, useRef} from 'react';
 
-function useInterval(callback: () => void, interval: number): () => void {
+function useInterval(callback: () => void, interval?: number): () => void {
 	// Хук для хранения ID таймера
 	const timerIdRef = useRef<NodeJS.Timeout | null>(null);
 
 	useEffect(() => {
+		if (!interval) return
 		// Устанавливаем таймер с заданным интервалом
 		timerIdRef.current = setInterval(callback, interval);
 

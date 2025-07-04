@@ -1,6 +1,6 @@
 import {useCallback, useMemo, useRef, useState} from 'react';
 import {BACK_API_SITE} from "@/config/links";
-import {getApiQueue} from "@/api/base";
+import {getApiQueueMap} from "@/api/base";
 
 type ApiResponse<T> = {
 	status: number | null;
@@ -22,14 +22,16 @@ type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
  * @param {'json' | 'text' | 'blob'} [responseType='json'] - The expected response type.
  * @param {{ [key: string]: any } | undefined} queue - Optional query parameters for the request.
  * @param {any} [body=null] - The request body, if applicable.
+ * @param params
  * @returns {ApiResponse<T>} An object containing the API response status, data, text, loading state, and control functions.
  */
 function useApi<T>(
 	address: string,
 	method: HttpMethod = 'GET',
 	responseType: 'json' | 'text' | 'blob' = 'json',
-	queue: { [key: string]: any } | undefined,
+	queue: Map<string, string> | undefined,
 	body: any = null,
+	params: {BACK_API_SITE: string} = {BACK_API_SITE: BACK_API_SITE},
 ): ApiResponse<T> {
 	const [status, setStatus] = useState<number | null>(null);
 	const [text, setText] = useState<string | null>(null);
@@ -39,8 +41,11 @@ function useApi<T>(
 	const abortControllerRef = useRef<AbortController | null>(null);
 
 	const fullUrl = useMemo(() => {
-		const _queue = (queue === undefined) ? "" : "?" + getApiQueue(queue);
-		return `${BACK_API_SITE}${address}${_queue}`;
+        if (queue === undefined) {
+            return `${params.BACK_API_SITE}${address}`;
+        }
+		const _queue = "?" + getApiQueueMap(queue);
+		return `${params.BACK_API_SITE}${address}${_queue}`;
 	}, [address, queue]);
 
 	const execute = useCallback(async () => {

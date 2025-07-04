@@ -75,7 +75,13 @@ export async function GET(request: NextRequest) {
 
 		const config = await GetConfigFromBackendCache(typeName);
 
-		return Response.json(config);
+		return Response.json(config, {
+			headers: {
+				'Access-Control-Allow-Origin': '*',
+				'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
+				'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+			},
+		});
 
 	} catch (reason) {
 		const message = reason instanceof Error ? reason.message : 'Unexpected error';

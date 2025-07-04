@@ -12,6 +12,16 @@ export const getApiQueue = (queue: { [key: string]: any } | undefined) => {
 	return queueParams.join("&")
 }
 
+export const getApiQueueMap = (queue: Map<string, string> | undefined) => {
+	if (!queue) return "";
+	const queueParams: string[] = [];
+	queue.forEach((value, key) => {
+		queueParams.push(`${key}=${value}`);
+	});
+	return queueParams.join("&");
+}
+
+
 export type IApiResponseStatus = 'ok' | 'unlogin' | 'error';
 export type IApiResponseMessage = string | undefined;
 type IResult<T> = {
