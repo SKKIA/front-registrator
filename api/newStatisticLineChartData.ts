@@ -1,5 +1,22 @@
 import {getApi, postApi, IApiResponseMessage, IApiResponseStatus} from "@/api/base";
 
+// Chart component interfaces
+export interface ILineDataItem {
+    utsDate: number;
+    value: number;
+}
+
+export interface IColumn {
+    name: string;
+    values: { [keys: string]: number };
+}
+
+export interface IColumnsConfig {
+    key: string;
+    name?: string;
+    color?: string;
+}
+
 // Types for the new chart API
 export interface IDeviceInfo {
     id: string;
