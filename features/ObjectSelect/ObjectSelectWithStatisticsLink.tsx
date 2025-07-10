@@ -1,10 +1,11 @@
 import {IObjectSelectProps, ObjectSelect} from "@/features/ObjectSelect/ObjectSelect";
 import {useState} from "react";
 import {StatisticsLinkButton} from "@/features/ObjectSelect/StatisticsLinkButton";
+import {NewChartLinkButton} from "@/features/ObjectSelect/NewChartLinkButton";
 
 /**
- * The ObjectSelectWithStatisticsLink component combines the ObjectSelect component and a link button to the statistics page.
- * It allows users to select an object from a dropdown menu and provides a button that redirects to the statistics page for the selected object.
+ * The ObjectSelectWithStatisticsLink component combines the ObjectSelect component and link buttons to the statistics and new chart pages.
+ * It allows users to select an object from a dropdown menu and provides buttons that redirect to the statistics page and new chart page for the selected object.
  *
  * @param objects - An array of strings representing the IDs of registrator objects. Must contain at least one object.
  * @param onSelect - Callback function triggered when an object is selected from the dropdown. The selected object's ID is passed as a string.
@@ -25,7 +26,10 @@ export function ObjectSelectWithStatisticsLink({objects, onSelect, defaultObject
 				setSelectedObject(o);
 				onSelect(o);
 			}}/>
-			<StatisticsLinkButton object={selectedObject}/>
+			<div className="flex flex-col space-y-2">
+				<StatisticsLinkButton object={selectedObject}/>
+				<NewChartLinkButton object={selectedObject}/>
+			</div>
 		</div>
 	);
 }

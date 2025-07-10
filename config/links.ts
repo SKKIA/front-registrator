@@ -6,6 +6,7 @@ export const PROFILE_SITE = "/profile"
 export const LANDING_PAGE = "/land/1"
 export const OBJECTS_SITE = "/objects"
 export const STATISTICS_SITE = "/statistics"
+export const NEW_CHARTS_SITE = "/statistics/new-charts"
 
 export const ADMIN_MAIN_PAGE = "/admin"
 export const ADMIN_USERS_PAGE = "/admin/users"
