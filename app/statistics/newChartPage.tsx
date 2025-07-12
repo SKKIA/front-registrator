@@ -15,6 +15,7 @@ import DateRangeSelection from './components/DateRangeSelection';
 import LatestDataDisplay from './components/LatestDataDisplay';
 import ChartDisplay from './components/ChartDisplay';
 import WaveletSpectrumDisplay from './components/WaveletSpectrumDisplay';
+import SignalAnalysisComponent from './components/SignalAnalysisComponent';
 
 interface NewChartPageProps {
     objectId?: string;
@@ -24,6 +25,9 @@ const NewChartPage: React.FC<NewChartPageProps> = ({ objectId }) => {
     // Date range state
     const [fromDate, setFromDate] = useState<string>('');
     const [toDate, setToDate] = useState<string>('');
+
+    // Signal analysis visibility state
+    const [isAnalysisVisible, setIsAnalysisVisible] = useState<boolean>(false);
 
     // Initialize device data hook
     const deviceData = useDeviceData(objectId);
@@ -143,6 +147,15 @@ const NewChartPage: React.FC<NewChartPageProps> = ({ objectId }) => {
                     deviceType={deviceData.getSelectedDeviceInfo()?.type}
                     selectedChannel={deviceData.selectedChannel}
                     chartTypeDisplayName={deviceData.getSelectedChartTypeInfo()?.displayName || ''}
+                />
+            )}
+
+            {/* Signal Analysis Component */}
+            {chartData.chartData && (
+                <SignalAnalysisComponent
+                    chartData={chartData.chartData}
+                    isVisible={isAnalysisVisible}
+                    onToggle={() => setIsAnalysisVisible(!isAnalysisVisible)}
                 />
             )}
         </div>
