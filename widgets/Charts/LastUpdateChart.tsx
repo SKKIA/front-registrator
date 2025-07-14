@@ -11,25 +11,21 @@ import ErrorMessage from "@/shared/message/error";
 import useInterval from "@/shared/useHook/useInterval";
 
 export default function LastUpdateChart({objectId}: { objectId: string }) {
-    // All hooks called unconditionally at the top
     const object = objectsStore.objects.find((object) => object.id === objectId);
     const config = useNowBarSettings(object?.data?.type);
 
-    // Safely initialize settings
-    const defaultSettings = object?.data
-        ? LastUpdateChartObjectConfigsDict[object.data.type]?.defaultSettings
-        : undefined;
-    const [settings, setSettings] = useState<INowBarSettings | undefined>(defaultSettings);
+    const [settings, setSettings] = useState<INowBarSettings | undefined>(undefined);
     const [columnsData, setColumnsData] = useState<number[]>([]);
     const [errorMessage, setErrorMessage] = useState<string>();
 
     // Initialize settings on mount
     useEffect(() => {
-        if (object?.data && !settings) {
-            const newSettings = LastUpdateChartObjectConfigsDict[object.data.type]?.defaultSettings;
+        if (config.data && !settings) {
+            const newSettings = config.data.defaultSettings;
             setSettings(newSettings);
         }
-    }, [object, settings]);
+    }, [config.data, settings]);
+
 
     // Auto-update interval
     const stopIntervalAutoupdate = useInterval(
@@ -102,6 +98,8 @@ export default function LastUpdateChart({objectId}: { objectId: string }) {
         ? LastUpdateChartObjectConfigsDict[object.data.type]?.columnLabels?.[settings.intervalsCategoryOptionsKey]
             .slice(settings.showIntervals[0], settings.showIntervals[1])
         : undefined;
+
+    console.log(settings, columnLabels);
 
     return (
         <div className={"LastUpdateChart flex flex-col items-center w-full gap-7"}>
