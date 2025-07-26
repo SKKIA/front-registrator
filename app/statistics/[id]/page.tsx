@@ -101,7 +101,7 @@ export default function Page() {
             </section>
             <div className="charts flex flex-col w-full sm:px-5">
                 {charts.length > 0 ? charts.map(chart =>
-                    <Chart chart={chart} objectId={objectId}/>
+                    <Chart chart={chart} objectId={objectId} key={chart.id}/>
                 ) : <Typography size="h1">Грузим графики - обычно это долго</Typography>}
             </div>
         </main>
