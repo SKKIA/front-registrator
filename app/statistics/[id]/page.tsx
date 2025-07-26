@@ -11,21 +11,18 @@ import {IObject} from "@/types/registrator/Object";
 import {ObjectStateForm} from "@/entities/ObjectStateForm/ObjectStateForm";
 import {get_checker_state} from "@/api/object_state";
 import useObjects from "@/helpers/hooks/useObject";
-import SimpleLoader from "@/shared/ui/loader/Simple";
-import dynamic from "next/dynamic";
-import {getApi, postApi} from "@/api";
+import {getApi} from "@/api";
+import {Chart} from "@/app/statistics/[id]/widgets/Chart";
 
 
-type ChartLite = {
+export type ChartLite = {
     id: string;
     name: string,
     type: "LINEAR" | "",
-    settings: { [key: string]: string[]; }
-}
-
-type ChartConfig = ChartLite & {
-    messageUnit: string[];
-    data: { [key: string]: number };
+    settings: {
+        channel: number[],
+        interval: number,
+    }
 }
 
 export default function Page() {
@@ -75,12 +72,6 @@ export default function Page() {
     }
     const updateState = async (newSate: string) => {
         // TODO
-        // setObjectState(newSate);
-        // const res = await update_checker_state(objectId, {title: newSate});
-        // if (res.status == "unlogin") {
-        // 	setToLogin(true);
-        // 	return
-        // }
     }
 
     if (toLogin || toLogin1) return redirect(AUTHORIZATION_SITE)
@@ -108,65 +99,12 @@ export default function Page() {
                     {object && <FullObjectInfoCard object={object}/>}
                 </div>
             </section>
-            {charts.length > 0 && charts.map(chart => <Chart chart={chart} objectId={objectId}/>)}
-            {/*<section className="pt-20 w-full px-10 md:px-[100px]">*/}
-            {/*    <LastUpdateChart objectId={objectId}/>*/}
-            {/*</section>*/}
-            {/*<section className="pt-20 w-full px-10 md:px-[100px]">*/}
-            {/*    <StatisticsDataChart objectId={objectId}/>*/}
-            {/*</section>*/}
+            <div className="charts flex flex-col w-full sm:px-5">
+                {charts.length > 0 ? charts.map(chart =>
+                    <Chart chart={chart} objectId={objectId}/>
+                ) : <Typography size="h1">Грузим графики - обычно это долго</Typography>}
+            </div>
         </main>
     )
 }
 
-const StatisticsLineChart = dynamic(() => import("@/entities/Chart/StatisticsLine"), {
-    loading: () => <p>Loading...</p>,
-    ssr: false,
-});
-
-const Chart = ({chart, objectId}: { chart: ChartLite, objectId: string }) => {
-
-    const [chartConfig, setChartConfig] = useState<ChartConfig>();
-
-    const loadChart = async () => {
-        const res = await postApi<ChartConfig>(
-            `user_charts/chart-data`,
-            undefined,
-            {
-                "deviceId": objectId,
-                "chartTypeId": chart.id,
-                "channel": 0,
-                "interval": 1,
-                "from": "2025-07-11T01:01:00.001Z",
-                "to": "2025-07-11T23:00:00.000Z"
-            }
-        );
-        console.log(res)
-        if (res.status === "ok") {
-            setChartConfig(res.data!)
-        } else {
-            console.log(`user_chart/${objectId}/${chart.id}: ` + res.message)
-        }
-    }
-
-    useEffect(() => {
-        loadChart();
-    }, [objectId, chart.id]);
-
-    if (!chart) return null;
-    if (!chartConfig) {
-        return <SimpleLoader height={50} width={50}/>
-    }
-
-    if (chart.type === "LINEAR") {
-        return (
-            <StatisticsLineChart
-                measurementUnit={chartConfig.messageUnit[0]}
-                inputData={Object.entries(chartConfig.data).map(([key, value]) => ({
-                    utsDate: new Date(key).getTime(), value: value
-                }))}
-            />
-        )
-    }
-    return null
-}
