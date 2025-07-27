@@ -5,6 +5,9 @@ import SimpleLoader from "@/shared/ui/loader/Simple";
 import {Typography} from "@/shared/ui/typography";
 import Select from "@/shared/ui/input/Select";
 import {ChartLite} from "@/app/statistics/[id]/page";
+import {DataRange} from "@/shared/ui/input";
+import {convertRelativeDateToMoment} from "@/types/RelativeDate/RelativeDate";
+import ErrorMessage from "@/shared/message/error";
 
 const StatisticsLineChart = dynamic(() => import("@/entities/Chart/StatisticsLine"), {
     loading: () => <p>Loading...</p>,
@@ -23,8 +26,17 @@ export const Chart = ({chart, objectId}: { chart: ChartLite, objectId: string })
         channel: chart.settings.channel[0],
         interval: 0,
     });
+    const [dateInterval, setDateInterval] = useState<[Date | undefined, Date | undefined]>([
+        convertRelativeDateToMoment("one_day_ago").toDate(),
+        convertRelativeDateToMoment("now").toDate()
+    ])
+    const [errorText, setErrorText] = useState<string>();
 
     const loadChart = async () => {
+        if (!dateInterval || !dateInterval[0] || !dateInterval[1]) {
+            setErrorText("Invalid date interval");
+            return;
+        }
         const res = await postApi<ChartConfig>(
             `user_charts/chart-data`,
             undefined,
@@ -33,20 +45,20 @@ export const Chart = ({chart, objectId}: { chart: ChartLite, objectId: string })
                 "chartTypeId": chart.id,
                 "channel": settings.channel,
                 "interval": settings.interval,
-                "from": "2025-07-11T01:01:00.001Z",
-                "to": "2025-07-11T23:00:00.000Z"
+                "from": dateInterval[0].toISOString(),
+                "to": dateInterval[1]!.toISOString()
             }
         );
         if (res.status === "ok") {
             setChartConfig(res.data!)
         } else {
-            console.log(`user_chart/${objectId}/${chart.id}: ` + res.message)
+            console.error(`user_chart/${objectId}/${chart.id}: ` + res.message)
         }
     }
 
     useEffect(() => {
         loadChart();
-    }, [objectId, chart.id, settings]);
+    }, [objectId, chart.id, settings, dateInterval[0], dateInterval[1]]);
 
     if (!chart) return null;
     if (!chartConfig) {
@@ -80,6 +92,9 @@ export const Chart = ({chart, objectId}: { chart: ChartLite, objectId: string })
                             value: (t - 1).toString()
                         }))}/>
                 </div>
+                <DataRange setRange={setDateInterval} defaultValue={[new Date(), new Date()]}/>
+
+                {errorText && <ErrorMessage text={errorText}/>}
 
                 <StatisticsLineChart
                     measurementUnit={chartConfig.messageUnit[0]}
