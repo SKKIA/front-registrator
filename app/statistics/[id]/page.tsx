@@ -91,15 +91,16 @@ export default function Page() {
                             defaultObjectId={objectId}
                         />
                     </div>
-                    {objectState &&
-                        <ObjectStateForm state={objectState} ObjectStateFormSubmit={updateState}/>
-                    }
+                    {objectState && <ObjectStateForm
+                        state={objectState}
+                        ObjectStateFormSubmit={updateState}
+                    />}
                 </div>
                 <div>
                     {object && <FullObjectInfoCard object={object}/>}
                 </div>
             </section>
-            <div className="charts flex flex-col w-full sm:px-5">
+            <div className="charts flex flex-col w-full px-5 sm:px-12 md:px-[100px]">
                 {charts.length > 0 ? charts.map(chart =>
                     <Chart chart={chart} objectId={objectId} key={chart.id}/>
                 ) : <Typography size="h1">Грузим графики - обычно это долго</Typography>}
