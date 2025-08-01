@@ -5,7 +5,7 @@ import {ObjectSelectWithStatisticsLink} from "@/features/ObjectSelect/ObjectSele
 import React, {useEffect, useState} from "react";
 import {objectsStore} from "@/stores";
 import {redirect, useParams} from "next/navigation";
-import {AUTHORIZATION_SITE} from "@/config/links";
+import {AUTHORIZATION_SITE, STATISTICS_SITE} from "@/config/links";
 import {FullObjectInfoCard} from "@/entities/ObjectInfoCards";
 import {IObject} from "@/types/registrator/Object";
 import {ObjectStateForm} from "@/entities/ObjectStateForm/ObjectStateForm";
@@ -13,6 +13,7 @@ import {get_checker_state} from "@/api/object_state";
 import useObjects from "@/helpers/hooks/useObject";
 import {getApi} from "@/api";
 import {Chart} from "@/app/statistics/[id]/widgets/Chart";
+import { ObjectSelect } from "@/features/ObjectSelect/ObjectSelect";
 
 
 export type ChartLite = {
@@ -31,9 +32,11 @@ export default function Page() {
     const objectId = urlParams.id as string;
 
     const [isLoadingObjects, toLogin1, objectIds] = useObjects();
+    const [toStatisticsId, setToStatisticsId] = useState<string>();
     const [toLogin, setToLogin] = useState(false);
     const [object, setObject] = useState<IObject>();
     const [objectState, setObjectState] = useState<string>();
+    const [isLoadingCharts, setIsLoadingCharts] = useState(true);
     const [charts, setCharts] = useState<ChartLite[]>([]);
 
     useEffect(() => {
@@ -43,6 +46,7 @@ export default function Page() {
     }, [objectIds])
 
     const loadCharts = async () => {
+        setIsLoadingCharts(true);
         const res = await getApi<ChartLite[]>(
             `user_charts/${objectId}`
         );
@@ -51,6 +55,7 @@ export default function Page() {
         } else {
             console.log("user_charts error: " + res.message)
         }
+        setIsLoadingCharts(false);
     }
 
     const loadObject = async () => {
@@ -75,19 +80,19 @@ export default function Page() {
     }
 
     if (toLogin || toLogin1) return redirect(AUTHORIZATION_SITE)
+    if (toStatisticsId) return  redirect(`${STATISTICS_SITE}/${toStatisticsId}`)
     if (isLoadingObjects || objectIds.length === 0) return "loading objects";
     return (
-        <main className="flex flex-col w-full">
-            <section className={"top-section flex flex-wrap flex-row justify-between items-start border-b " +
-                "border-main/30 py-12 px-5 md:px-[100px]"}>
+        <main className="flex flex-col w-full px-5 md:px-[100px]">
+            <section className={"top-section flex flex-wrap flex-row justify-between items-start py-12"}>
                 <div className="flex flex-col w-max">
                     <div className="text-center sm:text-left">
                         <Typography size="h1">Данные</Typography>
                     </div>
                     <div className="mt-14 max-w-[310px]">
-                        <ObjectSelectWithStatisticsLink
+                        <ObjectSelect
                             objects={objectIds}
-                            onSelect={() => void 0}
+                            onSelect={o =>setToStatisticsId(o)}
                             defaultObjectId={objectId}
                         />
                     </div>
@@ -100,11 +105,28 @@ export default function Page() {
                     {object && <FullObjectInfoCard object={object}/>}
                 </div>
             </section>
-            <div className="charts flex flex-col w-full px-5 sm:px-12 md:px-[100px]">
-                {charts.length > 0 ? charts.map(chart =>
-                    <Chart chart={chart} objectId={objectId} key={chart.id}/>
-                ) : <Typography size="h1">Грузим графики - обычно это долго</Typography>}
-            </div>
+            {isLoadingCharts ? (
+                <div className="flex flex-col items-center justify-center py-12 bg-white rounded-lg shadow-sm border border-gray-200">
+                    <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500"></div>
+                    <Typography size="p" className="mt-4 text-gray-600">
+                        Загрузка графиков...
+                    </Typography>
+                </div>
+            ) : charts.length > 0 ? (
+                <div className="grid grid-cols-1 gap-6">
+                    {charts.map(chart => (
+                        <div key={chart.id} className="bg-white rounded-xl shadow-sm p-4 border border-gray-200">
+                            <Chart chart={chart} objectId={objectId} />
+                        </div>
+                    ))}
+                </div>
+            ) : (
+                <div className="bg-white rounded-lg shadow-sm p-8 text-center border border-gray-200">
+                    <Typography size="h1" className="text-gray-500">
+                        Нет доступных графиков для отображения
+                    </Typography>
+                </div>
+            )}
         </main>
     )
 }

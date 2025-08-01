@@ -61,38 +61,66 @@ export const Chart = ({chart, objectId}: { chart: ChartLite, objectId: string })
     }, [objectId, chart.id, settings, dateInterval[0], dateInterval[1]]);
 
     if (!chart) return null;
+
     if (!chartConfig) {
-        return <SimpleLoader height={50} width={50}/>
+        return (
+            <div className="bg-white rounded-lg shadow p-6 border border-gray-200">
+                <div className="flex flex-col items-center justify-center h-64">
+                    <SimpleLoader height={50} width={50}/>
+                    <Typography size="h4" className="mt-4 text-gray-600">{chart.name}</Typography>
+                </div>
+            </div>
+        );
     }
 
     if (chart.type === "LINEAR") {
         return (
             <section className="flex flex-col gap-2">
-                <Typography size="h4" style={{padding: 10}}> {chart.name} </Typography>
-                <div className="flex flex-col gap-1">
-                    <Typography size="p" bold style={{paddingLeft: 10}}> Канал </Typography>
-                    <Select
-                        onChange={t => {
-                            const newSettings = {...settings};
-                            newSettings.channel = parseInt(t.value);
-                            setSettings(newSettings)
-                        }}
-                        options={chart.settings.channel.map(t => ({label: `${t} канал`, value: t.toString()}))}/>
+                <Typography className="text-2xl font-semibold text-gray-800">
+                    {chart.name}
+                </Typography>
+                {/* Управляющие элементы */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div className="space-y-2">
+                        <Typography size="p" className="font-medium text-gray-700">Канал</Typography>
+                        <Select
+                            onChange={t => {
+                                const newSettings = {...settings};
+                                newSettings.channel = parseInt(t.value);
+                                setSettings(newSettings);
+                            }}
+                            options={chart.settings.channel.map(t => ({
+                                label: `Канал ${t}`,
+                                value: t.toString()
+                            }))}
+                            className="w-full"
+                        />
+                    </div>
+
+                    <div className="space-y-2">
+                        <Typography size="p" className="font-medium text-gray-700">Интервал</Typography>
+                        <Select
+                            onChange={t => {
+                                const newSettings = {...settings};
+                                newSettings.interval = parseInt(t.value);
+                                setSettings(newSettings);
+                            }}
+                            options={Array.from({length: chart.settings.interval}, (_, i) => i + 1).map(t => ({
+                                label: `Интервал ${t}`,
+                                value: (t - 1).toString()
+                            }))}
+                            className="w-full"
+                        />
+                    </div>
+
+                    <div className="space-y-2">
+                        <Typography size="p" className="font-medium text-gray-700">Диапазон дат</Typography>
+                        <DataRange
+                            setRange={setDateInterval}
+                            defaultValue={[new Date(), new Date()]}
+                        />
+                    </div>
                 </div>
-                <div className="flex flex-col gap-1">
-                    <Typography size="p" bold style={{paddingLeft: 10}}> Интервал </Typography>
-                    <Select
-                        onChange={t => {
-                            const newSettings = {...settings};
-                            newSettings.interval = parseInt(t.value);
-                            setSettings(newSettings)
-                        }}
-                        options={Array.from({length: chart.settings.interval}, (_, i) => i + 1).map(t => ({
-                            label: `${t} интервал`,
-                            value: (t - 1).toString()
-                        }))}/>
-                </div>
-                <DataRange setRange={setDateInterval} defaultValue={[new Date(), new Date()]}/>
 
                 {errorText && <ErrorMessage text={errorText}/>}
 
