@@ -45,9 +45,9 @@ export default function DataRowEdit({label, value, setNewValueCallback}: {
 
 	if (status == "read") {
 		return (
-			<div className="DataRow flex h-8 items-center gap-1">
+			<div className="DataRow flex min-h-8 h-max items-center gap-1">
 				<Typography size={'p'} bold>{label}:</Typography>
-				<Typography size={'p'}>{value}</Typography>
+				<Typography size={'p'} style={{height:"min-content"}}>{value}</Typography>
 				<Image className="cursor-pointer" src={"/icons/PencilSquare.svg"} alt={"toEdit"}
 							 width={20} height={20} onClick={() => setStatus("edit")}
 				/>
@@ -58,7 +58,7 @@ export default function DataRowEdit({label, value, setNewValueCallback}: {
 		return (
 			<div className="DataRow flex h-8 items-center gap-1">
 				<Typography size={'p'} bold>{label}:</Typography>
-				<TextInput className="w-[150px]" onChange={e => setNewValue(e.target.value)} placeholder={value}/>
+				<TextInput className="w-[200px]" onChange={e => setNewValue(e.target.value)} placeholder={value}/>
 				<Image className="cursor-pointer" src={"/icons/CheckSquare.svg"} alt={"toRead"}
 							 width={20} height={20}
 							 onClick={saveClick}
