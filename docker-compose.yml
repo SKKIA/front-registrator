@@ -1,0 +1,20 @@
+version: '3.9'
+
+networks:
+  app-network:
+    driver: bridge
+
+services:
+  web:
+    restart: always
+    profiles: [ 'cheker_api' ]
+    build:
+      context: .
+      dockerfile: Dockerfile
+    expose:
+      - "3005"
+    environment:
+      NODE_ENV: production
+    networks:
+      - app-network
+
