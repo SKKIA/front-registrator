@@ -235,7 +235,7 @@ export const useNowBarSettings = (typeName?: string) => {
         [capitalizedTypeName]
     );
 
-    const api = useApi<string[]>(
+    const api = useApi<ILastUpdateChartObjectConfigDto>(
         capitalizedTypeName ? 'api/config' : '',
         'GET',
         'json',
@@ -254,5 +254,5 @@ export const useNowBarSettings = (typeName?: string) => {
         };
     }, [capitalizedTypeName, api.execute]);
 
-    return api;
+    return {...api, data: api.data && convertNowBarSettingsDto(api.data)};
 }

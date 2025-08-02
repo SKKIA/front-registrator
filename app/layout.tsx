@@ -15,8 +15,8 @@ export default function RootLayout(
 	{children}: { children: ReactNode }
 ) {
 	return (
-		<html lang="en">
-		<body className={openSans.className}>{children}</body>
+		<html lang="en" className={"flex align-center justify-center"}>
+		<body className={openSans.className} style={{maxWidth: 1920}}>{children}</body>
 		</html>
 	)
 }
