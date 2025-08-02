@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 
 interface UserChartConfiguration {
-    id: number;
+    id: string;
     userId: string;
     chartType: string;
     deviceId?: string;
@@ -96,7 +96,7 @@ export default function ChartSettingsPage() {
         }
     };
 
-    const handleDeleteConfiguration = async (configId: number) => {
+    const handleDeleteConfiguration = async (configId: string) => {
         if (!confirm('Are you sure you want to delete this configuration?')) {
             return;
         }
