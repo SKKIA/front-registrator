@@ -1,12 +1,12 @@
 'use client'
 
-import React from 'react';
+import React, { Suspense } from 'react';
 import Link from 'next/link';
 import { STATISTICS_SITE, NEW_CHARTS_SITE } from '@/config/links';
 import ChartSettings from '../components/ChartSettings';
 import { useSearchParams } from 'next/navigation';
 
-export default function SettingsPage() {
+function SettingsContent() {
     const searchParams = useSearchParams();
     const deviceId = searchParams.get('deviceId');
 
@@ -33,5 +33,17 @@ export default function SettingsPage() {
                 />
             </div>
         </div>
+    );
+}
+
+export default function SettingsPage() {
+    return (
+        <Suspense fallback={
+            <div className="min-h-screen bg-gray-50 py-8 flex items-center justify-center">
+                <div className="text-lg">Загрузка...</div>
+            </div>
+        }>
+            <SettingsContent />
+        </Suspense>
     );
 }
