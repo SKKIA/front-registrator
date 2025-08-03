@@ -19,7 +19,7 @@ import { ObjectSelect } from "@/features/ObjectSelect/ObjectSelect";
 export type ChartLite = {
     id: string;
     name: string,
-    type: "LINEAR" | "",
+    type: "LINEAR" | "BAR" | "PIE" | "AREA" | "SCATTER" | "",
     settings: {
         channel: number[],
         interval: number,
