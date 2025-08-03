@@ -27,6 +27,10 @@ interface AdminChartConfiguration {
     active: boolean;
 }
 
+interface AllUsersSettings {
+    [userId: string]: UserChartConfiguration[];
+}
+
 interface CreateUserChartConfiguration {
     chartType: string;
     deviceId?: string;
@@ -49,6 +53,7 @@ export default function ChartSettingsPage() {
     const router = useRouter();
     const [configurations, setConfigurations] = useState<UserChartConfiguration[]>([]);
     const [adminConfigurations, setAdminConfigurations] = useState<AdminChartConfiguration[]>([]);
+    const [allUsersSettings, setAllUsersSettings] = useState<AllUsersSettings>({});
     const [deviceTypes, setDeviceTypes] = useState<DeviceType>({});
     const [chartTypes, setChartTypes] = useState<ChartTypeOption>({});
     const [loading, setLoading] = useState(true);
@@ -94,13 +99,13 @@ export default function ChartSettingsPage() {
                 setChartTypes(chartTypesData);
             }
 
-            // Fetch user configurations
-            const userConfigResponse = await fetch('/api/statistics/user/configurations', {
+            // Fetch user's effective settings (current parameters with admin defaults)
+            const userEffectiveResponse = await fetch('/api/statistics/user/effective-settings', {
                 credentials: 'include'
             });
-            if (userConfigResponse.ok) {
-                const userData = await userConfigResponse.json();
-                setConfigurations(userData);
+            if (userEffectiveResponse.ok) {
+                const effectiveData = await userEffectiveResponse.json();
+                setConfigurations(effectiveData);
             }
 
             // Try to fetch admin configurations to determine if user is admin
