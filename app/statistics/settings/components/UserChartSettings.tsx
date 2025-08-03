@@ -188,7 +188,7 @@ export const UserChartSettings: React.FC<UserChartSettingsProps> = ({ userInfo }
       setIsSaving(true);
       
       // Delete user override to fall back to admin default
-      const res = await deleteApi(`statistics-settings/user/configurations/${valDeviceType}`);
+      const res = await deleteApi(`statistics-settings/user/configurations/by-type/${valDeviceType}`);
       
       if (res.status === 'ok') {
         setSuccessMessage('Настройки сброшены к значениям по умолчанию');
