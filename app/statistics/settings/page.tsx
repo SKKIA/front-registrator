@@ -16,6 +16,17 @@ interface UserChartConfiguration {
     active: boolean;
 }
 
+interface AdminChartConfiguration {
+    id: string;
+    valDeviceType: string;
+    chartName: string;
+    xAxisLabel?: string;
+    yAxisLabel?: string;
+    measurementUnit?: string;
+    chartType: string;
+    active: boolean;
+}
+
 interface CreateUserChartConfiguration {
     chartType: string;
     deviceId?: string;
@@ -26,28 +37,42 @@ interface CreateUserChartConfiguration {
     configurationJson?: string;
 }
 
-const CHART_TYPES = [
-    { value: 'WaveletStat', label: 'Wavelet Statistics (1 Channel)' },
-    { value: 'Wavelet3ChStat', label: 'Wavelet Statistics (3 Channels)' },
-    { value: 'fftStat', label: 'FFT Statistics (1 Channel)' },
-    { value: 'fft3chStat', label: 'FFT Statistics (3 Channels)' }
-];
+interface DeviceType {
+    [key: string]: string;
+}
+
+interface ChartTypeOption {
+    [key: string]: string;
+}
 
 export default function ChartSettingsPage() {
     const router = useRouter();
     const [configurations, setConfigurations] = useState<UserChartConfiguration[]>([]);
+    const [adminConfigurations, setAdminConfigurations] = useState<AdminChartConfiguration[]>([]);
+    const [deviceTypes, setDeviceTypes] = useState<DeviceType>({});
+    const [chartTypes, setChartTypes] = useState<ChartTypeOption>({});
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
+    const [isAdmin, setIsAdmin] = useState(false);
     const [editingConfig, setEditingConfig] = useState<UserChartConfiguration | null>(null);
+    const [editingAdminConfig, setEditingAdminConfig] = useState<AdminChartConfiguration | null>(null);
     const [showCreateForm, setShowCreateForm] = useState(false);
     const [formData, setFormData] = useState<CreateUserChartConfiguration>({
-        chartType: 'WaveletStat',
+        chartType: '',
         deviceId: '',
         chartTitle: '',
         xAxisLabel: '',
         yAxisLabel: '',
         measurementUnit: '',
         configurationJson: ''
+    });
+    const [adminFormData, setAdminFormData] = useState({
+        valDeviceType: '',
+        chartName: '',
+        xAxisLabel: '',
+        yAxisLabel: '',
+        measurementUnit: '',
+        chartType: 'LINEAR'
     });
 
     useEffect(() => {
@@ -56,15 +81,46 @@ export default function ChartSettingsPage() {
 
     const fetchConfigurations = async () => {
         try {
-            const response = await fetch('/api/statistics/user/configurations', {
+            // Fetch device types and chart types
+            const [deviceTypesResponse, chartTypesResponse] = await Promise.all([
+                fetch('/api/statistics/device-types', { credentials: 'include' }),
+                fetch('/api/statistics/chart-types', { credentials: 'include' })
+            ]);
+
+            if (deviceTypesResponse.ok && chartTypesResponse.ok) {
+                const deviceTypesData = await deviceTypesResponse.json();
+                const chartTypesData = await chartTypesResponse.json();
+                setDeviceTypes(deviceTypesData);
+                setChartTypes(chartTypesData);
+            }
+
+            // Fetch user configurations
+            const userConfigResponse = await fetch('/api/statistics/user/configurations', {
                 credentials: 'include'
             });
-            if (response.ok) {
-                const data = await response.json();
-                setConfigurations(data);
-            } else {
-                setError('Failed to fetch configurations');
+            if (userConfigResponse.ok) {
+                const userData = await userConfigResponse.json();
+                setConfigurations(userData);
             }
+
+            // Try to fetch admin configurations to determine if user is admin
+            try {
+                const adminConfigResponse = await fetch('/api/statistics/admin/configurations', {
+                    credentials: 'include'
+                });
+                if (adminConfigResponse.ok) {
+                    const adminData = await adminConfigResponse.json();
+                    setAdminConfigurations(adminData);
+                    setIsAdmin(true);
+                } else if (adminConfigResponse.status === 403) {
+                    // User is not admin
+                    setIsAdmin(false);
+                }
+            } catch (adminErr) {
+                // User is not admin or admin endpoints are not accessible
+                setIsAdmin(false);
+            }
+
         } catch (err) {
             setError('Error fetching configurations');
         } finally {
@@ -143,15 +199,77 @@ export default function ChartSettingsPage() {
         }
     };
 
+    // Admin form handling functions
+    const handleSaveAdminConfiguration = async () => {
+        try {
+            const params = new URLSearchParams({
+                chartName: adminFormData.chartName,
+                chartType: adminFormData.chartType
+            });
+            
+            if (adminFormData.xAxisLabel) params.append('xAxisLabel', adminFormData.xAxisLabel);
+            if (adminFormData.yAxisLabel) params.append('yAxisLabel', adminFormData.yAxisLabel);
+            if (adminFormData.measurementUnit) params.append('measurementUnit', adminFormData.measurementUnit);
+
+            const response = await fetch(`/api/statistics/admin/configurations/${adminFormData.valDeviceType}?${params}`, {
+                method: 'PUT',
+                credentials: 'include'
+            });
+
+            if (response.ok) {
+                await fetchConfigurations();
+                setShowCreateForm(false);
+                setEditingAdminConfig(null);
+                resetAdminForm();
+            } else {
+                setError('Failed to save admin configuration');
+            }
+        } catch (err) {
+            setError('Error saving admin configuration');
+        }
+    };
+
+    const handleResetAdminConfiguration = async (valDeviceType: string) => {
+        if (!confirm('Are you sure you want to reset this admin configuration to defaults?')) {
+            return;
+        }
+
+        try {
+            const response = await fetch(`/api/statistics/admin/configurations/${valDeviceType}/reset`, {
+                method: 'POST',
+                credentials: 'include'
+            });
+
+            if (response.ok) {
+                await fetchConfigurations();
+            } else {
+                setError('Failed to reset admin configuration');
+            }
+        } catch (err) {
+            setError('Error resetting admin configuration');
+        }
+    };
+
     const resetForm = () => {
         setFormData({
-            chartType: 'WaveletStat',
+            chartType: Object.keys(deviceTypes)[0] || '',
             deviceId: '',
             chartTitle: '',
             xAxisLabel: '',
             yAxisLabel: '',
             measurementUnit: '',
             configurationJson: ''
+        });
+    };
+
+    const resetAdminForm = () => {
+        setAdminFormData({
+            valDeviceType: '',
+            chartName: '',
+            xAxisLabel: '',
+            yAxisLabel: '',
+            measurementUnit: '',
+            chartType: 'LINEAR'
         });
     };
 
@@ -169,6 +287,19 @@ export default function ChartSettingsPage() {
         setShowCreateForm(true);
     };
 
+    const startEditAdmin = (config: AdminChartConfiguration) => {
+        setEditingAdminConfig(config);
+        setAdminFormData({
+            valDeviceType: config.valDeviceType,
+            chartName: config.chartName,
+            xAxisLabel: config.xAxisLabel || '',
+            yAxisLabel: config.yAxisLabel || '',
+            measurementUnit: config.measurementUnit || '',
+            chartType: config.chartType
+        });
+        setShowCreateForm(true);
+    };
+
     if (loading) {
         return <div className="p-6">Loading...</div>;
     }
@@ -176,7 +307,12 @@ export default function ChartSettingsPage() {
     return (
         <div className="p-6 max-w-6xl mx-auto">
             <div className="flex justify-between items-center mb-6">
-                <h1 className="text-2xl font-bold">Chart Configuration Settings</h1>
+                <div>
+                    <h1 className="text-2xl font-bold">Chart Configuration Settings</h1>
+                    {isAdmin && (
+                        <p className="text-sm text-blue-600 mt-1">Administrator Mode - You can configure all chart settings</p>
+                    )}
+                </div>
                 <div className="space-x-2">
                     <button
                         onClick={() => router.back()}
@@ -184,15 +320,29 @@ export default function ChartSettingsPage() {
                     >
                         Back
                     </button>
+                    {isAdmin && (
+                        <button
+                            onClick={() => {
+                                setShowCreateForm(true);
+                                setEditingConfig(null);
+                                setEditingAdminConfig(null);
+                                resetAdminForm();
+                            }}
+                            className="px-4 py-2 bg-red-500 text-white rounded hover:bg-red-600"
+                        >
+                            Configure Admin Settings
+                        </button>
+                    )}
                     <button
                         onClick={() => {
                             setShowCreateForm(true);
                             setEditingConfig(null);
+                            setEditingAdminConfig(null);
                             resetForm();
                         }}
                         className="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600"
                     >
-                        Add Configuration
+                        Add User Configuration
                     </button>
                 </div>
             </div>
@@ -207,79 +357,163 @@ export default function ChartSettingsPage() {
             {showCreateForm && (
                 <div className="mb-6 p-6 bg-gray-50 rounded-lg border">
                     <h2 className="text-lg font-semibold mb-4">
-                        {editingConfig ? 'Edit Configuration' : 'Create New Configuration'}
+                        {editingAdminConfig ? 'Edit Admin Configuration' : 
+                         editingConfig ? 'Edit User Configuration' : 
+                         (adminFormData.valDeviceType ? 'Create Admin Configuration' : 'Create User Configuration')}
                     </h2>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div>
-                            <label className="block text-sm font-medium mb-1">Chart Type</label>
-                            <select
-                                value={formData.chartType}
-                                onChange={(e) => setFormData({ ...formData, chartType: e.target.value })}
-                                className="w-full p-2 border rounded"
-                                disabled={!!editingConfig}
-                            >
-                                {CHART_TYPES.map(type => (
-                                    <option key={type.value} value={type.value}>
-                                        {type.label}
-                                    </option>
-                                ))}
-                            </select>
+                    
+                    {/* Admin Configuration Form */}
+                    {(editingAdminConfig || adminFormData.valDeviceType) && (
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label className="block text-sm font-medium mb-1">Device Type</label>
+                                <select
+                                    value={adminFormData.valDeviceType}
+                                    onChange={(e) => setAdminFormData({ ...adminFormData, valDeviceType: e.target.value })}
+                                    className="w-full p-2 border rounded"
+                                    disabled={!!editingAdminConfig}
+                                >
+                                    <option value="">Select Device Type</option>
+                                    {Object.entries(deviceTypes).map(([key, label]) => (
+                                        <option key={key} value={key}>
+                                            {label}
+                                        </option>
+                                    ))}
+                                </select>
+                            </div>
+                            <div>
+                                <label className="block text-sm font-medium mb-1">Chart Type</label>
+                                <select
+                                    value={adminFormData.chartType}
+                                    onChange={(e) => setAdminFormData({ ...adminFormData, chartType: e.target.value })}
+                                    className="w-full p-2 border rounded"
+                                >
+                                    {Object.entries(chartTypes).map(([key, label]) => (
+                                        <option key={key} value={key}>
+                                            {label}
+                                        </option>
+                                    ))}
+                                </select>
+                            </div>
+                            <div>
+                                <label className="block text-sm font-medium mb-1">Chart Name</label>
+                                <input
+                                    type="text"
+                                    value={adminFormData.chartName}
+                                    onChange={(e) => setAdminFormData({ ...adminFormData, chartName: e.target.value })}
+                                    className="w-full p-2 border rounded"
+                                    placeholder="Human-readable chart name"
+                                />
+                            </div>
+                            <div>
+                                <label className="block text-sm font-medium mb-1">Measurement Unit</label>
+                                <input
+                                    type="text"
+                                    value={adminFormData.measurementUnit}
+                                    onChange={(e) => setAdminFormData({ ...adminFormData, measurementUnit: e.target.value })}
+                                    className="w-full p-2 border rounded"
+                                    placeholder="e.g., Hz, V, A, %"
+                                />
+                            </div>
+                            <div>
+                                <label className="block text-sm font-medium mb-1">X-Axis Label</label>
+                                <input
+                                    type="text"
+                                    value={adminFormData.xAxisLabel}
+                                    onChange={(e) => setAdminFormData({ ...adminFormData, xAxisLabel: e.target.value })}
+                                    className="w-full p-2 border rounded"
+                                    placeholder="X-axis label"
+                                />
+                            </div>
+                            <div>
+                                <label className="block text-sm font-medium mb-1">Y-Axis Label</label>
+                                <input
+                                    type="text"
+                                    value={adminFormData.yAxisLabel}
+                                    onChange={(e) => setAdminFormData({ ...adminFormData, yAxisLabel: e.target.value })}
+                                    className="w-full p-2 border rounded"
+                                    placeholder="Y-axis label"
+                                />
+                            </div>
                         </div>
-                        <div>
-                            <label className="block text-sm font-medium mb-1">Device ID (Optional)</label>
-                            <input
-                                type="text"
-                                value={formData.deviceId}
-                                onChange={(e) => setFormData({ ...formData, deviceId: e.target.value })}
-                                className="w-full p-2 border rounded"
-                                placeholder="Leave empty for global configuration"
-                                disabled={!!editingConfig}
-                            />
+                    )}
+
+                    {/* User Configuration Form */}
+                    {(editingConfig || (!adminFormData.valDeviceType && !editingAdminConfig)) && (
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label className="block text-sm font-medium mb-1">Chart Type</label>
+                                <select
+                                    value={formData.chartType}
+                                    onChange={(e) => setFormData({ ...formData, chartType: e.target.value })}
+                                    className="w-full p-2 border rounded"
+                                    disabled={!!editingConfig}
+                                >
+                                    <option value="">Select Chart Type</option>
+                                    {Object.entries(deviceTypes).map(([key, label]) => (
+                                        <option key={key} value={key}>
+                                            {label}
+                                        </option>
+                                    ))}
+                                </select>
+                            </div>
+                            <div>
+                                <label className="block text-sm font-medium mb-1">Device ID (Optional)</label>
+                                <input
+                                    type="text"
+                                    value={formData.deviceId}
+                                    onChange={(e) => setFormData({ ...formData, deviceId: e.target.value })}
+                                    className="w-full p-2 border rounded"
+                                    placeholder="Leave empty for global configuration"
+                                    disabled={!!editingConfig}
+                                />
+                            </div>
+                            <div>
+                                <label className="block text-sm font-medium mb-1">Chart Title</label>
+                                <input
+                                    type="text"
+                                    value={formData.chartTitle}
+                                    onChange={(e) => setFormData({ ...formData, chartTitle: e.target.value })}
+                                    className="w-full p-2 border rounded"
+                                    placeholder="Custom chart title"
+                                />
+                            </div>
+                            <div>
+                                <label className="block text-sm font-medium mb-1">Measurement Unit</label>
+                                <input
+                                    type="text"
+                                    value={formData.measurementUnit}
+                                    onChange={(e) => setFormData({ ...formData, measurementUnit: e.target.value })}
+                                    className="w-full p-2 border rounded"
+                                    placeholder="e.g., Hz, V, A"
+                                />
+                            </div>
+                            <div>
+                                <label className="block text-sm font-medium mb-1">X-Axis Label</label>
+                                <input
+                                    type="text"
+                                    value={formData.xAxisLabel}
+                                    onChange={(e) => setFormData({ ...formData, xAxisLabel: e.target.value })}
+                                    className="w-full p-2 border rounded"
+                                    placeholder="Custom X-axis label"
+                                />
+                            </div>
+                            <div>
+                                <label className="block text-sm font-medium mb-1">Y-Axis Label</label>
+                                <input
+                                    type="text"
+                                    value={formData.yAxisLabel}
+                                    onChange={(e) => setFormData({ ...formData, yAxisLabel: e.target.value })}
+                                    className="w-full p-2 border rounded"
+                                    placeholder="Custom Y-axis label"
+                                />
+                            </div>
                         </div>
-                        <div>
-                            <label className="block text-sm font-medium mb-1">Chart Title</label>
-                            <input
-                                type="text"
-                                value={formData.chartTitle}
-                                onChange={(e) => setFormData({ ...formData, chartTitle: e.target.value })}
-                                className="w-full p-2 border rounded"
-                                placeholder="Custom chart title"
-                            />
-                        </div>
-                        <div>
-                            <label className="block text-sm font-medium mb-1">Measurement Unit</label>
-                            <input
-                                type="text"
-                                value={formData.measurementUnit}
-                                onChange={(e) => setFormData({ ...formData, measurementUnit: e.target.value })}
-                                className="w-full p-2 border rounded"
-                                placeholder="e.g., Hz, V, A"
-                            />
-                        </div>
-                        <div>
-                            <label className="block text-sm font-medium mb-1">X-Axis Label</label>
-                            <input
-                                type="text"
-                                value={formData.xAxisLabel}
-                                onChange={(e) => setFormData({ ...formData, xAxisLabel: e.target.value })}
-                                className="w-full p-2 border rounded"
-                                placeholder="Custom X-axis label"
-                            />
-                        </div>
-                        <div>
-                            <label className="block text-sm font-medium mb-1">Y-Axis Label</label>
-                            <input
-                                type="text"
-                                value={formData.yAxisLabel}
-                                onChange={(e) => setFormData({ ...formData, yAxisLabel: e.target.value })}
-                                className="w-full p-2 border rounded"
-                                placeholder="Custom Y-axis label"
-                            />
-                        </div>
-                    </div>
+                    )}
+
                     <div className="mt-4 flex space-x-2">
                         <button
-                            onClick={handleSaveConfiguration}
+                            onClick={editingAdminConfig || adminFormData.valDeviceType ? handleSaveAdminConfiguration : handleSaveConfiguration}
                             className="px-4 py-2 bg-green-500 text-white rounded hover:bg-green-600"
                         >
                             Save Configuration
@@ -288,7 +522,9 @@ export default function ChartSettingsPage() {
                             onClick={() => {
                                 setShowCreateForm(false);
                                 setEditingConfig(null);
+                                setEditingAdminConfig(null);
                                 resetForm();
+                                resetAdminForm();
                             }}
                             className="px-4 py-2 bg-gray-500 text-white rounded hover:bg-gray-600"
                         >
@@ -298,18 +534,73 @@ export default function ChartSettingsPage() {
                 </div>
             )}
 
-            {/* Configurations List */}
+            {/* Admin Configurations List */}
+            {isAdmin && (
+                <div className="space-y-4 mb-8">
+                    <h2 className="text-lg font-semibold text-red-600">Admin Chart Configurations</h2>
+                    <p className="text-sm text-gray-600">These settings control the default appearance and behavior for all users.</p>
+                    {adminConfigurations.length === 0 ? (
+                        <p className="text-gray-500">No admin configurations found.</p>
+                    ) : (
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            {adminConfigurations.map((config) => (
+                                <div key={config.id} className="p-4 bg-red-50 border border-red-200 rounded-lg shadow-sm">
+                                    <div className="flex justify-between items-start mb-2">
+                                        <h3 className="font-medium text-lg text-red-800">
+                                            {config.chartName}
+                                        </h3>
+                                        <span className="text-xs bg-red-100 text-red-600 px-2 py-1 rounded">
+                                            {chartTypes[config.chartType] || config.chartType}
+                                        </span>
+                                    </div>
+                                    <p className="text-sm text-gray-600 mb-2">
+                                        Type: {deviceTypes[config.valDeviceType] || config.valDeviceType}
+                                    </p>
+                                    <div className="text-sm space-y-1">
+                                        {config.measurementUnit && (
+                                            <div><span className="font-medium">Unit:</span> {config.measurementUnit}</div>
+                                        )}
+                                        {config.xAxisLabel && (
+                                            <div><span className="font-medium">X-Axis:</span> {config.xAxisLabel}</div>
+                                        )}
+                                        {config.yAxisLabel && (
+                                            <div><span className="font-medium">Y-Axis:</span> {config.yAxisLabel}</div>
+                                        )}
+                                    </div>
+                                    <div className="flex space-x-2 mt-3">
+                                        <button
+                                            onClick={() => startEditAdmin(config)}
+                                            className="px-3 py-1 bg-red-500 text-white text-sm rounded hover:bg-red-600"
+                                        >
+                                            Edit
+                                        </button>
+                                        <button
+                                            onClick={() => handleResetAdminConfiguration(config.valDeviceType)}
+                                            className="px-3 py-1 bg-yellow-500 text-white text-sm rounded hover:bg-yellow-600"
+                                        >
+                                            Reset
+                                        </button>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    )}
+                </div>
+            )}
+
+            {/* User Configurations List */}
             <div className="space-y-4">
-                <h2 className="text-lg font-semibold">Your Chart Configurations</h2>
+                <h2 className="text-lg font-semibold">Your Personal Chart Configurations</h2>
+                <p className="text-sm text-gray-600">These settings override the admin defaults for your personal use.</p>
                 {configurations.length === 0 ? (
-                    <p className="text-gray-500">No custom configurations found. Charts will use default settings.</p>
+                    <p className="text-gray-500">No custom configurations found. Charts will use admin default settings.</p>
                 ) : (
                     configurations.map((config) => (
                         <div key={config.id} className="p-4 bg-white border rounded-lg shadow-sm">
                             <div className="flex justify-between items-start">
                                 <div className="flex-1">
                                     <h3 className="font-medium text-lg">
-                                        {CHART_TYPES.find(t => t.value === config.chartType)?.label || config.chartType}
+                                        {deviceTypes[config.chartType] || config.chartType}
                                     </h3>
                                     {config.deviceId && (
                                         <p className="text-sm text-gray-600">Device: {config.deviceId}</p>
