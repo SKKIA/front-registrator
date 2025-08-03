@@ -609,7 +609,7 @@ export default function ChartSettingsPage() {
             {/* All Users Settings (Admin Only) */}
             {isAdmin && Object.keys(allUsersSettings).length > 0 && (
                 <div className="space-y-4 mb-8">
-                    <h2 className="text-lg font-semibold text-purple-600">All Users' Settings</h2>
+                    <h2 className="text-lg font-semibold text-purple-600">All Users&apos; Settings</h2>
                     <p className="text-sm text-gray-600">View and manage chart settings for all users in the system.</p>
                     {Object.entries(allUsersSettings).map(([userId, userConfigs]) => (
                         <div key={userId} className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
