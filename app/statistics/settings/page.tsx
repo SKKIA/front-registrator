@@ -117,6 +117,19 @@ export default function ChartSettingsPage() {
                     const adminData = await adminConfigResponse.json();
                     setAdminConfigurations(adminData);
                     setIsAdmin(true);
+
+                    // If user is admin, also fetch all users' settings
+                    try {
+                        const allUsersResponse = await fetch('/api/statistics/admin/users-settings', {
+                            credentials: 'include'
+                        });
+                        if (allUsersResponse.ok) {
+                            const allUsersData = await allUsersResponse.json();
+                            setAllUsersSettings(allUsersData);
+                        }
+                    } catch (usersErr) {
+                        console.error('Failed to fetch all users settings:', usersErr);
+                    }
                 } else if (adminConfigResponse.status === 403) {
                     // User is not admin
                     setIsAdmin(false);
@@ -593,12 +606,53 @@ export default function ChartSettingsPage() {
                 </div>
             )}
 
+            {/* All Users Settings (Admin Only) */}
+            {isAdmin && Object.keys(allUsersSettings).length > 0 && (
+                <div className="space-y-4 mb-8">
+                    <h2 className="text-lg font-semibold text-purple-600">All Users' Settings</h2>
+                    <p className="text-sm text-gray-600">View and manage chart settings for all users in the system.</p>
+                    {Object.entries(allUsersSettings).map(([userId, userConfigs]) => (
+                        <div key={userId} className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                            <h3 className="font-medium text-lg text-purple-800 mb-3">
+                                User ID: {userId} ({userConfigs.length} custom settings)
+                            </h3>
+                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                                {userConfigs.map((config) => (
+                                    <div key={config.id} className="p-3 bg-white border border-purple-100 rounded shadow-sm">
+                                        <div className="text-sm">
+                                            <div className="font-medium text-purple-700">
+                                                {deviceTypes[config.chartType] || config.chartType}
+                                            </div>
+                                            {config.deviceId && (
+                                                <div className="text-gray-600">Device: {config.deviceId}</div>
+                                            )}
+                                            {config.chartTitle && (
+                                                <div><span className="font-medium">Title:</span> {config.chartTitle}</div>
+                                            )}
+                                            {config.measurementUnit && (
+                                                <div><span className="font-medium">Unit:</span> {config.measurementUnit}</div>
+                                            )}
+                                            {config.xAxisLabel && (
+                                                <div><span className="font-medium">X-Axis:</span> {config.xAxisLabel}</div>
+                                            )}
+                                            {config.yAxisLabel && (
+                                                <div><span className="font-medium">Y-Axis:</span> {config.yAxisLabel}</div>
+                                            )}
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            )}
+
             {/* User Configurations List */}
             <div className="space-y-4">
-                <h2 className="text-lg font-semibold">Your Personal Chart Configurations</h2>
-                <p className="text-sm text-gray-600">These settings override the admin defaults for your personal use.</p>
+                <h2 className="text-lg font-semibold">Your Current Chart Settings</h2>
+                <p className="text-sm text-gray-600">These are your current effective settings. Values shown are either your custom settings or admin defaults.</p>
                 {configurations.length === 0 ? (
-                    <p className="text-gray-500">No custom configurations found. Charts will use admin default settings.</p>
+                    <p className="text-gray-500">Loading your current settings...</p>
                 ) : (
                     configurations.map((config) => (
                         <div key={config.id} className="p-4 bg-white border rounded-lg shadow-sm">
