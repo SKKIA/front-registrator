@@ -318,7 +318,7 @@ export const UserChartSettings: React.FC<UserChartSettingsProps> = ({ userInfo }
                       </label>
                       <Select
                         options={CHART_TYPE_OPTIONS}
-                        value={editingConfig.chartType || defaultConfig?.chartType || 'LINEAR'}
+                        initValue={CHART_TYPE_OPTIONS.find(opt => opt.value === (editingConfig.chartType || defaultConfig?.chartType || 'LINEAR'))}
                         onChange={(option) => setEditingConfig({
                           ...editingConfig,
                           chartType: option.value as ChartType

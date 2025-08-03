@@ -213,7 +213,7 @@ export const AdminChartSettings: React.FC = () => {
                     </label>
                     <Select
                       options={CHART_TYPE_OPTIONS}
-                      value={editingConfig.chartType}
+                      initValue={CHART_TYPE_OPTIONS.find(opt => opt.value === editingConfig.chartType)}
                       onChange={(option) => setEditingConfig({
                         ...editingConfig,
                         chartType: option.value as ChartType
