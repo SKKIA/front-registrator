@@ -48,7 +48,7 @@ export const getApiData = async <T>({back_api_site, RequestInit}: IProps): Promi
 
 async function requestApi<ApiResult>(
 	address: string,
-	method: 'GET' | 'POST' | 'PUT' | 'DELETE',
+	method: 'GET' | 'POST' | 'PUT',
 	queue?: { [key: string]: string } | undefined,
 	body?: Object | undefined,
 ): Promise<IResult<ApiResult>> {
@@ -89,12 +89,4 @@ export async function putApi<ApiResult>(
 	body?: Object | undefined,
 ): Promise<IResult<ApiResult>> {
 	return requestApi(address, "PUT", queue, body);
-}
-
-export async function deleteApi<ApiResult>(
-	address: string,
-	queue?: { [key: string]: string } | undefined,
-	body?: Object | undefined,
-): Promise<IResult<ApiResult>> {
-	return requestApi(address, "DELETE", queue, body);
 }

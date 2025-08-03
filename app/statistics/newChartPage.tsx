@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { STATISTICS_SITE, CHART_SETTINGS_SITE } from '@/config/links';
+import { STATISTICS_SITE } from '@/config/links';
 import { styles } from './styles/styles';
 
 // Custom hooks
@@ -67,23 +67,10 @@ const NewChartPage: React.FC<NewChartPageProps> = ({ objectId }) => {
 
     return (
         <div style={styles.container}>
-            {/* Back Navigation and Settings */}
-            <div style={{ marginBottom: '20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            {/* Back Navigation */}
+            <div style={{ marginBottom: '20px' }}>
                 <Link href={STATISTICS_SITE} style={styles.backLink}>
                     ← Вернуться к данным
-                </Link>
-                <Link 
-                    href={`${CHART_SETTINGS_SITE}${deviceData.selectedDevice ? `?deviceId=${deviceData.selectedDevice}` : ''}`}
-                    style={{
-                        ...styles.backLink,
-                        backgroundColor: '#3b82f6',
-                        color: 'white',
-                        padding: '8px 16px',
-                        borderRadius: '6px',
-                        textDecoration: 'none'
-                    }}
-                >
-                    ⚙️ Настройки графиков
                 </Link>
             </div>
 
