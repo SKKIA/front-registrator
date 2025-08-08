@@ -42,19 +42,18 @@ export type ValDeviceType =
 	| 'approximationQuantile'
 	| 'decompositionQuantile';
 
-
+export type ChartType = 'LINEAR' | 'BAR' | 'PIE' | 'AREA' | 'SCATTER';
 
 export type ChartSetting = {
-	active: boolean
-	chartName?: string | undefined | null
-	chartType: ValDeviceType
-	configurationJson: string
-	deviceId?: string | undefined | null
 	id: string
+	chartName?: string | undefined | null
+	chartType: ChartType;
+	valDeviceType: ValDeviceType
+	configurationJson: string
 	measurementUnit?: string | undefined | null
-	userId: string
 	xaxisLabel?: string | undefined | null
 	yaxisLabel?: string | undefined | null
+	active: boolean
 }
 
 export type ChartSettings = ChartSetting[]
