@@ -1,9 +1,10 @@
-import {ReactNode} from "react";
+import {HTMLAttributes, ReactNode} from "react";
 
 type IInfoCardParam = { name: string, value: string }
 type IInfoCardProps = {
     title: string,
     params: IInfoCardParam[]
+    children?: ReactNode
 }
 
 function InfoCard(props: IInfoCardProps) {
@@ -17,23 +18,24 @@ function InfoCard(props: IInfoCardProps) {
                     <span className='text-lg sm:text-right pl-1'> {param.value}</span>
                 </p>
             )}
+            {props.children}
         </section>
     );
 }
 
 
 type ICardsProps_InfoCard = { variant: 'InfoCard' } & IInfoCardProps;
-type ICardsProps_Card = { variant: 'Card' } & { children: ReactNode };
+type ICardsProps_Card = { variant: 'Card' } & { children: ReactNode } & HTMLAttributes<HTMLElement>;
 type ICardsProps = ICardsProps_InfoCard | ICardsProps_Card;
 
 export function Cards(props: ICardsProps) {
     if (props.variant == "InfoCard")
-        return <InfoCard params={props.params} title={props.title}/>
+        return <InfoCard params={props.params} title={props.title} children={props.children}/>
     else
         return (
             <section
+                {...props}
                 className='w-full sm:w-max h-max px-12 py-5 bg-white rounded-xl shadow-md flex-col justify-start items-center gap-4 inline-flex'>
-                {props.children}
             </section>
         )
 }

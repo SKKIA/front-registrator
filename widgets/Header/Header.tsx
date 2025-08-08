@@ -29,7 +29,7 @@ function HeaderUnlogin() {
 function HeaderLogin() {
 	return (
 		<div
-			className={"HeaderUnlogin flex flex-row items-center justify-between px-2.5 md:px-24 h-14 md:h-20 border-b-2 border-main/30 bg-white"}>
+			className={"HeaderLogin flex flex-row items-center justify-between px-2.5 md:px-24 h-14 md:h-20 border-b-2 border-main/30 bg-white"}>
 			<Logo/>
 			<NavigationBase links={[
 				{title: "Объекты", src: OBJECTS_SITE},

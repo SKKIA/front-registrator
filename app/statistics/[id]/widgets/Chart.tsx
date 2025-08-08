@@ -64,11 +64,9 @@ export const Chart = ({chart, objectId}: { chart: ChartLite, objectId: string })
 
     if (!chartConfig) {
         return (
-            <div className="bg-white rounded-lg shadow p-6 border border-gray-200">
-                <div className="flex flex-col items-center justify-center h-64">
-                    <SimpleLoader height={50} width={50}/>
-                    <Typography size="h4" className="mt-4 text-gray-600">{chart.name}</Typography>
-                </div>
+            <div className="flex flex-col items-center justify-center h-64">
+                <SimpleLoader height={50} width={50}/>
+                <Typography size="h4" className="mt-4 text-gray-600">{chart.name}</Typography>
             </div>
         );
     }

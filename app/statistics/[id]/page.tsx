@@ -1,7 +1,6 @@
 'use client'
 
 import {Typography} from "@/shared/ui/typography";
-import {ObjectSelectWithStatisticsLink} from "@/features/ObjectSelect/ObjectSelectWithStatisticsLink";
 import React, {useEffect, useState} from "react";
 import {objectsStore} from "@/stores";
 import {redirect, useParams} from "next/navigation";
@@ -85,11 +84,11 @@ export default function Page() {
     return (
         <main className="flex flex-col w-full px-5 md:px-[100px]">
             <section className={"top-section flex flex-wrap flex-row justify-between items-start py-12"}>
-                <div className="flex flex-col w-max">
+                <div className="flex flex-col w-max gap-10">
                     <div className="text-center sm:text-left">
                         <Typography size="h1">Данные</Typography>
                     </div>
-                    <div className="mt-14 max-w-[310px]">
+                    <div className="max-w-[310px]">
                         <ObjectSelect
                             objects={objectIds}
                             onSelect={o =>setToStatisticsId(o)}
@@ -101,7 +100,7 @@ export default function Page() {
                         ObjectStateFormSubmit={updateState}
                     />}
                 </div>
-                <div>
+                <div className="flex flex-col w-max items-end gap-2">
                     {object && <FullObjectInfoCard object={object}/>}
                 </div>
             </section>
