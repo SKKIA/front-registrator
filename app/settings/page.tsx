@@ -7,7 +7,7 @@ import useAdminChartSettings from "@/api/settings/admin";
 import {ChartSetting} from "@/types/ChartSettings/ChartSettings";
 import {TextInput} from "@/shared/ui/input";
 import Image from 'next/image'
-import {putApi} from "@/api";
+import {postApi, putApi} from "@/api";
 
 export default function SettingsPage() {
     return <main className={"flex flex-col px-10 md:px-[100px] pt-10 w-full h-full gap-10"}>
@@ -19,11 +19,24 @@ export default function SettingsPage() {
 
 function UserChartsSettings() {
 
-    const {isLoading, data, status, text} = useUserChartSettings()
+    const {isLoading, data, status, text, execute} = useUserChartSettings()
 
-    useEffect(() => {
-        console.log(data)
-    }, [data]);
+    const update = async (config: ChartSetting) => {
+        const configData = {
+            chartType: config.valDeviceType,
+            deviceId: null, // Global user setting
+            configurationJson: JSON.stringify({
+                chartName: config.chartName,
+                chartType: config.chartType,
+                xAxisLabel: config.xaxisLabel,
+                yAxisLabel: config.yaxisLabel,
+                measurementUnit: config.measurementUnit
+            })
+        };
+
+        const res = await postApi('statistics-settings/user/configurations', undefined, configData);
+        await execute();
+    }
 
     if (isLoading) {
         return <Typography size={"h1"}>Загрузка ...</Typography>;
@@ -50,9 +63,7 @@ function UserChartsSettings() {
                     if (!config.active)
                         return null
                     return (
-                        <Cards variant={"Card"}>
-                            {config.id}
-                        </Cards>
+                        <ConfigCard config={config} key={config.id} update={update}/>
                     )
                 })}
             </Cards>
