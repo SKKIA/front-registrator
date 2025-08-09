@@ -4,7 +4,7 @@ import {Typography} from "@/shared/ui/typography";
 import {ObjectSelectWithStatisticsLink} from "@/features/ObjectSelect/ObjectSelectWithStatisticsLink";
 import React, {useEffect, useState} from "react";
 import {objectsStore} from "@/stores";
-import {redirect, useParams} from "next/navigation";
+import {redirect, useParams, useRouter} from "next/navigation";
 import {AUTHORIZATION_SITE, STATISTICS_SITE} from "@/config/links";
 import {FullObjectInfoCard} from "@/entities/ObjectInfoCards";
 import {IObject} from "@/types/registrator/Object";
@@ -19,7 +19,7 @@ import { ObjectSelect } from "@/features/ObjectSelect/ObjectSelect";
 export type ChartLite = {
     id: string;
     name: string,
-    type: "LINEAR" | "",
+    type: "LINEAR" | "BAR" | "PIE" | "AREA" | "SCATTER" | "",
     settings: {
         channel: number[],
         interval: number,
@@ -27,7 +27,7 @@ export type ChartLite = {
 }
 
 export default function Page() {
-
+    const router = useRouter();
     const urlParams = useParams()
     const objectId = urlParams.id as string;
 
@@ -86,8 +86,15 @@ export default function Page() {
         <main className="flex flex-col w-full px-5 md:px-[100px]">
             <section className={"top-section flex flex-wrap flex-row justify-between items-start py-12"}>
                 <div className="flex flex-col w-max">
-                    <div className="text-center sm:text-left">
+                    <div className="text-center sm:text-left flex items-center gap-4">
                         <Typography size="h1">Данные</Typography>
+                        <button
+                            onClick={() => router.push('/statistics/settings')}
+                            className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors text-sm"
+                            title="Настройки графиков"
+                        >
+                            ⚙️ Настройки
+                        </button>
                     </div>
                     <div className="mt-14 max-w-[310px]">
                         <ObjectSelect
