@@ -33,7 +33,6 @@ type IGetObjectApi = {
 }
 
 interface IGetObjectApiResponse {
-	"id": string, //"10012313"
 	"name": string, //"Подсобка 3"
 	"type": string, //"fft"
 	"comment": string,// "В подвале кирпичного завода"
@@ -64,7 +63,7 @@ export const GetObjectApi: IGetObjectApi = async (id) => {
 	}
 
 	const object: IObject = {
-		id: res.data.id,
+		id: id,
 		name: res.data.name,
 		state: state,
 		type: res.data.type,

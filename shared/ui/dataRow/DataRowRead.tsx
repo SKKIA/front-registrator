@@ -18,9 +18,9 @@ import {Typography} from "@/shared/ui/typography";
  */
 export default function DataRowRead({label, value}: { label: string, value: string }) {
 	return (
-		<div className="DataRow flex h-8 items-center gap-1">
+		<div className="DataRow flex min-h-8 h-max items-center gap-1">
 			<Typography size={'p'} bold>{label}:</Typography>
-			<Typography size={'p'}>{value}</Typography>
+			<Typography size={'p'} style={{height:"min-content"}}>{value}</Typography>
 		</div>
 	)
 }
