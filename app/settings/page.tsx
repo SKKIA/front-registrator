@@ -2,12 +2,13 @@
 import {Typography} from "@/shared/ui/typography";
 import {Cards} from "@/shared/ui/cards";
 import useUserChartSettings from "@/api/settings/user";
-import React, {useEffect, useState} from "react";
+import React, {useState} from "react";
 import useAdminChartSettings from "@/api/settings/admin";
-import {ChartSetting} from "@/types/ChartSettings/ChartSettings";
+import {ChartSetting, ChartSettingsUnit} from "@/types/ChartSettings/ChartSettings";
 import {TextInput} from "@/shared/ui/input";
 import Image from 'next/image'
-import {postApi, putApi} from "@/api";
+import {postApi} from "@/api";
+import SelectInput from "@/shared/ui/input/Select";
 
 export default function SettingsPage() {
     return <main className={"flex flex-col px-10 md:px-[100px] pt-10 w-full h-full gap-10"}>
@@ -23,15 +24,8 @@ function UserChartsSettings() {
 
     const update = async (config: ChartSetting) => {
         const configData = {
-            chartType: config.valDeviceType,
-            deviceId: null, // Global user setting
-            configurationJson: JSON.stringify({
-                chartName: config.chartName,
-                chartType: config.chartType,
-                xAxisLabel: config.xaxisLabel,
-                yAxisLabel: config.yaxisLabel,
-                measurementUnit: config.measurementUnit
-            })
+            chart: config.chart,
+            settings: config.settings.filter(t => t.editable),
         };
 
         const res = await postApi('statistics-settings/user/configurations', undefined, configData);
@@ -58,14 +52,10 @@ function UserChartsSettings() {
                 Если настройка не переопределена, используется значение по умолчанию.
             </Typography>
 
-            <Cards variant={"Card"}>
-                {data?.map(config => {
-                    if (!config.active)
-                        return null
-                    return (
-                        <ConfigCard config={config} key={config.id} update={update}/>
-                    )
-                })}
+            <Cards variant={"Card"} style={{width: "100%", maxWidth: 1000}}>
+                {data?.map(config =>
+                    <ConfigCard config={config} key={config.chart} update={update}/>
+                )}
             </Cards>
         </section>
     )
@@ -76,17 +66,12 @@ function AdminChartsSettings() {
     const {isLoading, data, status, text, execute} = useAdminChartSettings()
 
     const update = async (config: ChartSetting) => {
-        const res = await putApi(
-            `statistics-settings/admin/configurations/${config.valDeviceType}`,
-            undefined,
-            {
-                chartName: config.chartName,
-                chartType: config.chartType,
-                xAxisLabel: config.xaxisLabel,
-                yAxisLabel: config.yaxisLabel,
-                measurementUnit: config.measurementUnit
-            }
-        );
+        const configData = {
+            chart: config.chart,
+            settings: config.settings.filter(t => t.editable),
+        };
+
+        const res = await postApi('statistics-settings/admin/configurations', undefined, configData);
         await execute();
     }
 
@@ -109,14 +94,10 @@ function AdminChartsSettings() {
                 Здесь вы можете переопределить настройки графиков для всех(значения по умолчанию).
             </Typography>
 
-            <Cards variant={"Card"} style={{width: "100%"}}>
-                {data?.map(config => {
-                    if (!config.active)
-                        return null
-                    return (
-                        <ConfigCard config={config} key={config.id} update={update}/>
-                    )
-                })}
+            <Cards variant={"Card"} style={{width: "100%", maxWidth: 1000}}>
+                {data?.map(config =>
+                    <ConfigCard config={config} key={config.chart} update={update}/>
+                )}
             </Cards>
         </section>
     )
@@ -125,103 +106,103 @@ function AdminChartsSettings() {
 const ConfigCard = ({config, update}: { config: ChartSetting, update: (config: ChartSetting) => void }) => {
 
     const [isEditMode, setEditMode] = useState(false);
-    const [editingConfig, setEditingConfig] = useState<ChartSetting>(config);
+    const [editingConfig, setEditingConfig] = useState<ChartSettingsUnit[]>(config.settings);
 
     const reset = () => {
         setEditMode(false);
-        setEditingConfig(config);
+        setEditingConfig(config.settings);
     }
 
     const save = () => {
         setEditMode(false);
-        update(editingConfig)
-    }
-
-    if (isEditMode) {
-        return <Cards variant={"Card"} style={{width: 600}}>
-            <div className="flex flex-col w-full h-full relative gap-3">
-                <div className="absolute right-0 top-0 translate-x-10 -translate-y-1 flex flex-row gap-3">
-                    <Image
-                        className="cursor-pointer" src={"/icons/reset.svg"}
-                        alt={"reset"} width={30} height={30}
-                        onClick={reset}
-                    />
-                    <Image
-                        className="cursor-pointer" src={"/icons/CheckSquare.svg"}
-                        alt={"save"} width={30} height={30}
-                        onClick={save}
-                    />
-                </div>
-                <div className="flex flex-row w-full gap-3">
-                    <span className="font-bold">Ихменить график:</span>
-                    <p>{config.chartName}</p>
-                </div>
-                <TextInput
-                    labelText={"Новое название графика"}
-                    value={editingConfig.chartName || ''}
-                    onChange={(e) => setEditingConfig({
-                        ...editingConfig,
-                        chartName: e.target.value
-                    })}
-                />
-                <TextInput
-                    labelText={"Ось X"}
-                    value={editingConfig.xaxisLabel || ''}
-                    onChange={(e) => setEditingConfig({
-                        ...editingConfig,
-                        xaxisLabel: e.target.value
-                    })}
-                />
-                <TextInput
-                    labelText={"Ось Y"}
-                    value={editingConfig.yaxisLabel || ''}
-                    onChange={(e) => setEditingConfig({
-                        ...editingConfig,
-                        yaxisLabel: e.target.value
-                    })}
-                />
-                <TextInput
-                    labelText={"Единица измерения"}
-                    value={editingConfig.measurementUnit || ''}
-                    onChange={(e) => setEditingConfig({
-                        ...editingConfig,
-                        measurementUnit: e.target.value
-                    })}
-                />
-            </div>
-
-        </Cards>
+        update({...config, settings: editingConfig});
     }
 
     return <Cards variant={"Card"} style={{width: 600}}>
-        <div className="flex flex-col w-full h-full relative">
-            <div className="absolute right-0 top-0 translate-x-10 -translate-y-1">
-                <Image
-                    className="cursor-pointer" src={"/icons/PencilSquare.svg"}
-                    alt={"toEdit"} width={30} height={30}
-                    onClick={() => setEditMode(true)}
-                />
+        <div className="flex flex-col w-full h-full relative gap-3">
+            <div className="absolute right-0 top-0 translate-x-10 -translate-y-1 flex flex-row gap-3">
+                {isEditMode ? (
+                    <>
+                        <Image
+                            className="cursor-pointer" src={"/icons/reset.svg"}
+                            alt={"reset"} width={30} height={30}
+                            onClick={reset}
+                        />
+                        <Image
+                            className="cursor-pointer" src={"/icons/CheckSquare.svg"}
+                            alt={"save"} width={30} height={30}
+                            onClick={save}
+                        /></>
+                ) : (
+                    <Image
+                        className="cursor-pointer" src={"/icons/PencilSquare.svg"}
+                        alt={"toEdit"} width={30} height={30}
+                        onClick={() => setEditMode(true)}
+                    />
+                )}
             </div>
             <div className="flex flex-row w-full gap-3">
-                <span className="font-bold">Название:</span>
-                <p>{config.chartName}</p>
+                <span className="font-bold">Изменить график:</span>
+                <p>{config.chart}</p>
             </div>
-            <div className="flex flex-row w-full gap-3 mt-3">
-                <span className="font-semibold">Тип:</span>
-                <p>{config.chartType}</p>
-            </div>
-            <div className="flex flex-row w-full gap-3">
-                <span className="font-semibold">Ось X:</span>
-                <p>{config.xaxisLabel}</p>
-            </div>
-            <div className="flex flex-row w-full gap-3">
-                <span className="font-semibold">Ось Y:</span>
-                <p>{config.yaxisLabel}</p>
-            </div>
-            <div className="flex flex-row w-full gap-3">
-                <span className="font-semibold">Единица измерения:</span>
-                <p>{config.measurementUnit}</p>
-            </div>
+
+            {config.settings.length > 0 && (
+                config.settings.map((settingsUnit) => (
+                    <SettingsUnitRow
+                        isEdit={isEditMode} key={settingsUnit.id} settingsUnit={settingsUnit}
+                        onEdit={unit => (setEditingConfig(prev =>
+                            [
+                                ...prev.filter(t => t.id !== settingsUnit.id),
+                                unit
+                            ]
+                        ))}
+                    />
+                ))
+            )}
         </div>
+
     </Cards>
+}
+
+
+const SettingsUnitRow = ({settingsUnit, isEdit, onEdit}: {
+    settingsUnit: ChartSettingsUnit,
+    isEdit: boolean,
+    onEdit: (chartSetting: ChartSettingsUnit) => void
+}) => {
+
+    if (isEdit && settingsUnit.editable) {
+        switch (settingsUnit.type) {
+            case "number":
+                return (
+                    <TextInput
+                        type={"number"} labelText={settingsUnit.label}
+                        onChange={t => onEdit({...settingsUnit, value: parseFloat(t.target.value)})}
+                    />
+                )
+            case "options":
+                return (
+                    <>
+                        <label className="block mb-2 text-sm font-medium text-gray-900">
+                            {settingsUnit.label}
+                        </label>
+                        <SelectInput
+                            options={settingsUnit.possibleValues.map(t => ({value: t, label: t}))}
+                            onChange={t => onEdit({...settingsUnit, value: t.value})}
+                        />
+                    </>
+                )
+            case "string":
+            default:
+                return (<TextInput
+                    labelText={settingsUnit.label}
+                    onChange={t => onEdit({...settingsUnit, value: t.target.value})}
+                />)
+        }
+    } else {
+        return <div className="flex flex-row w-full gap-3">
+            <span className="font-semibold">{settingsUnit.label}</span>
+            <p>{settingsUnit.value.toString()}</p>
+        </div>
+    }
 }
