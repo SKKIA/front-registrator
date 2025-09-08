@@ -25,26 +25,17 @@ const fakeData: ChartSettings = [{
 
 
 export default function useAdminChartSettings() {
-    // const api = useApi<ChartSettings>(
-    //     'statistics-settings/admin/configurations',
-    //     'GET',
-    //     'json',
-    //     undefined,
-    // );
-    //
-    // useEffect(() => {
-    //     api.execute();
-    //     return api.cancel
-    // }, []);
-    //
-    // return api;
+    const api = useApi<ChartSettings>(
+        'statistics-settings/admin/configurations',
+        'GET',
+        'json',
+        undefined,
+    );
 
-    return {
-        status: 200,
-        text: "",
-        data: fakeData,
-        cancel: () => "",
-        isLoading: false,
-        execute: () => Promise<void>,
-    }
+    useEffect(() => {
+        api.execute();
+        return api.cancel
+    }, []);
+
+    return api;
 }

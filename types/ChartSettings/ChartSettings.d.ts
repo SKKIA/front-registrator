@@ -46,6 +46,6 @@ export type ChartSettingsUnit = (ChartSettingsUnitNumber | ChartSettingsUnitStin
     id: string,
 };
 
-export type ChartSetting = { chart: string; owner: string | "admin", settings: ChartSettingsUnit[] };
+export type ChartSetting = { chart: string; chartDisplayName?: string; owner: string | "admin", settings: ChartSettingsUnit[] };
 
 export type ChartSettings = ChartSetting[]

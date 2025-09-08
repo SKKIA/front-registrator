@@ -50,7 +50,7 @@ function useApi<T>(
 
 	const execute = useCallback(async () => {
 		if (abortControllerRef.current) {
-			abortControllerRef.current.abort();
+			try { abortControllerRef.current.abort(); } catch (e) { /* ignore AbortError */ }
 		}
 
 		const abortController = new AbortController();
@@ -124,8 +124,10 @@ function useApi<T>(
 				setText(error.message || 'Unknown error');
 			}
 		} finally {
-			if (!abortController.signal.aborted) {
-				setIsLoading(false);
+			// Always end loading state, even on abort to avoid dangling isLoading=true
+			setIsLoading(false);
+			// Clear the ref only if it still points to this controller to avoid races
+			if (abortControllerRef.current === abortController) {
 				abortControllerRef.current = null;
 			}
 		}
@@ -133,7 +135,7 @@ function useApi<T>(
 
 	const cancel = useCallback(() => {
 		if (abortControllerRef.current) {
-			abortControllerRef.current.abort();
+			try { abortControllerRef.current.abort(); } catch (e) { /* ignore AbortError */ }
 			setIsLoading(false);
 			abortControllerRef.current = null;
 		}
