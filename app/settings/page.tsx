@@ -143,7 +143,7 @@ const ConfigCard = ({config, update}: { config: ChartSetting, update: (config: C
             </div>
             <div className="flex flex-row w-full gap-3">
                 <span className="font-bold">Изменить график:</span>
-                <p>{config.chart}</p>
+                <p>{config.chartDisplayName ?? config.chart}</p>
             </div>
 
             {config.settings.length > 0 && (
@@ -177,6 +177,7 @@ const SettingsUnitRow = ({settingsUnit, isEdit, onEdit}: {
                 return (
                     <TextInput
                         type={"number"} labelText={settingsUnit.label}
+                        defaultValue={settingsUnit.value as unknown as number}
                         onChange={t => onEdit({...settingsUnit, value: parseFloat(t.target.value)})}
                     />
                 )
@@ -196,6 +197,7 @@ const SettingsUnitRow = ({settingsUnit, isEdit, onEdit}: {
             default:
                 return (<TextInput
                     labelText={settingsUnit.label}
+                    defaultValue={settingsUnit.value as unknown as string}
                     onChange={t => onEdit({...settingsUnit, value: t.target.value})}
                 />)
         }
