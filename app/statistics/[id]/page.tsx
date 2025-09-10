@@ -59,11 +59,16 @@ export default function Page() {
 	if (isLoadingObjects || objectIds.length === 0) return "loading objects";
 	return (
 		<main className="flex flex-col w-full">
+			<div className="block px-5 lg:mt-12  xl:hidden text-center  sm:text-left">
+						<Typography className="md:text-center font-bold text-4xl sm:text-3xl" >Данные</Typography>
+					</div>
 			<section
-				className="top-section flex flex-wrap flex-row justify-between items-end border-b border-main/30 pb-12 px-5 md:px-[150px]">
-				<div className="flex flex-col w-max">
-					<div className="mt-12 text-center sm:text-left">
-						<Typography size="h1">Данные</Typography>
+				className="mt-12   sm:justify-between md:justify-center  
+				top-section flex flex-wrap-reverse xl:flex-wrap flex-row  lg:justify-around
+				items-end border-b border-main/30 pb-12 px-5 md:px-[150px]">
+				<div className="flex flex-col w-max ">
+					<div className="hidden lg:mt-12  xl:block text-center  sm:text-left">
+						<Typography className="font-bold text-4xl sm:text-3xl" >Данные</Typography>
 					</div>
 					<div className="mt-14 max-w-[550px]">
 						<ObjectSelectWithStatisticsLink
@@ -76,9 +81,10 @@ export default function Page() {
               <ObjectStateForm state={objectState} ObjectStateFormSubmit={updateState}/>
 					}
 				</div>
-				<div>
+				<div className="w-full lg:w-auto">
 					{object && <FullObjectInfoCard object={object}/>}
 				</div>
+				
 			</section>
 			<section className="pt-20 w-full px-10 md:px-[150px]">
 				<LastUpdateChart objectId={objectId}/>

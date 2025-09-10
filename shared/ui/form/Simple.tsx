@@ -5,7 +5,7 @@ export const ParamName = ({children}: { children: ReactNode }) =>
 	<Typography className="font-semibold text-lg">{children} </Typography>
 
 export const ParamRow = ({label, children}: { label: string, children: ReactNode }) =>
-	<div className={`SimpleObjectEdit_${label} sm:inline-flex h-max w-max items-center gap-5 justify-end`}>
+	<div className={`SimpleObjectEdit_${label} sm:inline-flex h-max w-max items-center gap-5 justify-end mt-3`}>
 		<ParamName>{label}: </ParamName>
 		{children}
 	</div>

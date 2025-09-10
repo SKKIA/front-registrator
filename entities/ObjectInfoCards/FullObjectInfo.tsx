@@ -13,7 +13,7 @@ type IObjectInfoCardObject = {
 export function FullObjectInfoCard({object}: { object: IObjectInfoCardObject }) {
 
 	return (
-		<Cards variant={"InfoCard"} title={`Информация о ${object.name}`} params={[
+		<Cards variant={"InfoCard"} title={`${object.name}`} params={[
 			{name: "ID регистратора", value: object.id},
 			{name: "Состояние", value: RegistratorStateToString(object.state)},
 			{name: "Тип оборудования", value: object.type},

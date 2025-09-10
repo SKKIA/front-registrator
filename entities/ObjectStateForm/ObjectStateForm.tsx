@@ -9,12 +9,12 @@ export function ObjectStateForm({state, ObjectStateFormSubmit}: {
 }) {
 	const [newState, setNewState] = useState("");
 	return (
-		<div className="max-w-[600px] w-full flex justify-center align-middle pt-12">
+		<div className="max-w-[600px] w-full flex  align-middle sm:pt-12">
 			<form className={"w-max flex flex-col gap-3"}>
 				<ParamRow label={"Текущее состояние"}>
-					<p className={"sm:w-[300px] mt-3 text-right"}>{state}</p>
+					<p className={"sm:w-[300px]  text-right"}>{state}</p>
 				</ParamRow>
-				<ParamRow label={"Укажите состояние"}>
+				<ParamRow label={"Укажите состояние"}  >
 					<TextInput
 						required={true}
 						className={"sm:w-[300px]"}

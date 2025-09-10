@@ -9,10 +9,11 @@ type IInfoCardProps = {
 function InfoCard(props: IInfoCardProps) {
 	return (
 		<section
-			className=' max-w-max h-max px-2 md:px-12 py-5 bg-white rounded-xl shadow-md flex-col justify-start items-center gap-4 inline-flex'>
-			<h6 className='h-max text-center text-black text-2xl font-bold'>{props.title}</h6>
+			className=' w-full h-max px-2 md:px-12 py-5 bg-white rounded-xl shadow-md flex-col justify-start items-center gap-4 inline-flex'>
+			<h6 className='h-max text-center text-black text-2xl font-bold'>Информация о</h6>
+			<h5 className='text-lg font-semibold'>{props.title}</h5>
 			{props.params.map((param, index) =>
-				<p key={index} className='flex flex-col sm:flex-row w-full justify-between'>
+				<p key={index} className='flex flex-col sm:flex-row w-full '>
 					<span className='text-lg font-semibold'>{param.name}:</span>
 					<span className='text-lg sm:text-right pl-1'> {param.value}</span>
 				</p>
