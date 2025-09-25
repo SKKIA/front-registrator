@@ -143,7 +143,7 @@ const ConfigCard = ({config, update}: { config: ChartSetting, update: (config: C
             </div>
             <div className="flex flex-row w-full gap-3">
                 <span className="font-bold">Изменить график:</span>
-                <p>{config.chartDisplayName ?? config.chart}</p>
+                <p>{config.chart} {config.chartDisplayName ? `- ${config.chartDisplayName}` : ''}</p>
             </div>
 
             {config.settings.length > 0 && (

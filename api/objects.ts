@@ -48,38 +48,40 @@ interface IGetObjectApiResponse {
 	"graphUpdateFrequency": number, // 30
 }
 
-export const GetObjectApi: IGetObjectApi = async (id) => {
-	const res = await getApi<IGetObjectApiResponse>(
-		`object/${id}`, undefined, undefined
-	);
+	export const GetObjectApi: IGetObjectApi = async (id) => {
+		const res = await getApi<IGetObjectApiResponse>(
+			`object/${id}`, undefined, undefined
+		);
 
-	if (!res.data) {
-		return {status: res.status, message: res.message,}
-	}
+		if (!res.data) {
+			return {status: res.status, message: res.message,}
+		}
 
-	const state: IRegistratorState = {
-		isOnline: res.data.onlineState.online,
-		onlineUpdateTime: moment(res.data.onlineState.howLong)
-	}
+		// Guard against missing onlineState from backend
+		const os = res.data.onlineState ?? { online: false, howLong: 0 } as { online: boolean, howLong: number };
+		const state: IRegistratorState = {
+			isOnline: os.online,
+			onlineUpdateTime: moment(os.howLong)
+		}
 
-	const object: IObject = {
-		id: id,
-		name: res.data.name,
-		state: state,
-		type: res.data.type,
+		const object: IObject = {
+			id: id,
+			name: res.data.name,
+			state: state,
+			type: res.data.type,
 
-		comment: res.data.comment,
-		address: res.data.address,
-		memoryState: SdStateFromDto(res.data.memoryState),
-		periodCollectDate: res.data.periodCollectDate,
-		ratio: res.data.ratio,
+			comment: res.data.comment,
+			address: res.data.address,
+			memoryState: SdStateFromDto(res.data.memoryState),
+			periodCollectDate: res.data.periodCollectDate,
+			ratio: res.data.ratio,
 
-		measurementUnit: res.data.measurementUnit,
-		graphUpdateFrequency: res.data.graphUpdateFrequency,
-	}
+			measurementUnit: res.data.measurementUnit,
+			graphUpdateFrequency: res.data.graphUpdateFrequency,
+		}
 
-	return {status: res.status, message: res.message, object: object}
-};
+		return {status: res.status, message: res.message, object: object}
+	};
 
 export async function UpdateObjectApi(object: IObject) {
 	const res = await putApi(
