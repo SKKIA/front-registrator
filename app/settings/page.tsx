@@ -2,19 +2,45 @@
 import {Typography} from "@/shared/ui/typography";
 import {Cards} from "@/shared/ui/cards";
 import useUserChartSettings from "@/api/settings/user";
-import React, {useState} from "react";
+import React, {useEffect, useState} from "react";
 import useAdminChartSettings from "@/api/settings/admin";
 import {ChartSetting, ChartSettingsUnit} from "@/types/ChartSettings/ChartSettings";
 import {TextInput} from "@/shared/ui/input";
 import Image from 'next/image'
 import {postApi} from "@/api";
 import SelectInput from "@/shared/ui/input/Select";
+import {userStore} from "@/stores";
+import {AUTHORIZATION_SITE} from "@/config/links";
+import {useRouter} from "next/navigation";
+import SimpleLoader from "@/shared/ui/loader/Simple";
 
 export default function SettingsPage() {
+    const router = useRouter()
+
+    useEffect(() => {
+        if (!userStore.isLoading && (!userStore.isAuthenticated)) {
+            router.replace(AUTHORIZATION_SITE);
+        }
+    }, [userStore.isLoading, userStore.isAuthenticated, userStore.isAdmin, router])
+
+    if (userStore.isLoading) {
+        return <SimpleLoader width={40} height={40}/>
+    }
+
+    if (!userStore.isAuthenticated) {
+        return null
+    }
+
+    if (userStore.isAdmin) {
+        return <main className={"flex flex-col px-10 md:px-[100px] pt-10 w-full h-full gap-10"}>
+            <Typography size="h1">Настройки</Typography>
+            <UserChartsSettings/>
+            <AdminChartsSettings/>
+        </main>
+    }
+
     return <main className={"flex flex-col px-10 md:px-[100px] pt-10 w-full h-full gap-10"}>
-        <Typography size="h1">Настройки</Typography>
         <UserChartsSettings/>
-        <AdminChartsSettings/>
     </main>
 }
 
@@ -45,18 +71,16 @@ function UserChartsSettings() {
     }
 
     return (
-        <section className={"flex flex-col w-full h-full"}>
+        <section className={"flex flex-col w-full h-full gap-4"}>
             <Typography size="h2">Настройки графиков</Typography>
             <Typography size={"p"}>
                 Здесь вы можете переопределить настройки графиков только для себя.
                 Если настройка не переопределена, используется значение по умолчанию.
             </Typography>
 
-            <Cards variant={"Card"} style={{width: "100%", maxWidth: 1000}}>
-                {data?.map(config =>
-                    <ConfigCard config={config} key={config.chart} update={update}/>
-                )}
-            </Cards>
+            {data?.map(config =>
+                <ConfigCard config={config} key={config.chart} update={update}/>
+            )}
         </section>
     )
 }
@@ -88,17 +112,15 @@ function AdminChartsSettings() {
     }
 
     return (
-        <section className={"flex flex-col w-full h-full"}>
+        <section className={"flex flex-col w-full h-full gap-4"}>
             <Typography size="h2">Настройки графиков (admin)</Typography>
             <Typography size={"p"}>
                 Здесь вы можете переопределить настройки графиков для всех(значения по умолчанию).
             </Typography>
 
-            <Cards variant={"Card"} style={{width: "100%", maxWidth: 1000}}>
-                {data?.map(config =>
-                    <ConfigCard config={config} key={config.chart} update={update}/>
-                )}
-            </Cards>
+            {data?.map(config =>
+                <ConfigCard config={config} key={config.chart} update={update}/>
+            )}
         </section>
     )
 }

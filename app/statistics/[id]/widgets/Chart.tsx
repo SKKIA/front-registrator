@@ -8,6 +8,7 @@ import {ChartLite} from "@/app/statistics/[id]/page";
 import {DataRange} from "@/shared/ui/input";
 import {convertRelativeDateToMoment} from "@/types/RelativeDate/RelativeDate";
 import ErrorMessage from "@/shared/message/error";
+import {NowBar} from "@/entities/Chart";
 
 const StatisticsLineChart = dynamic(() => import("@/entities/Chart/StatisticsLine"), {
     loading: () => <p>Loading...</p>,
@@ -127,6 +128,64 @@ export const Chart = ({chart, objectId}: { chart: ChartLite, objectId: string })
                     inputData={Object.entries(chartConfig.data).map(([key, value]) => ({
                         utsDate: new Date(key).getTime(), value: value
                     }))}
+                />
+            </section>
+        )
+    } else if (chart.type === "BAR") {
+        return (
+            <section className="flex flex-col gap-2">
+                <Typography className="text-2xl font-semibold text-gray-800">
+                    {chart.name}
+                </Typography>
+                {/* Управляющие элементы */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div className="space-y-2">
+                        <Typography size="p" className="font-medium text-gray-700">Канал</Typography>
+                        <Select
+                            onChange={t => {
+                                const newSettings = {...settings};
+                                newSettings.channel = parseInt(t.value);
+                                setSettings(newSettings);
+                            }}
+                            options={chart.settings.channel.map(t => ({
+                                label: `Канал ${t}`,
+                                value: t.toString()
+                            }))}
+                            className="w-full"
+                        />
+                    </div>
+
+                    <div className="space-y-2">
+                        <Typography size="p" className="font-medium text-gray-700">Интервал</Typography>
+                        <Select
+                            onChange={t => {
+                                const newSettings = {...settings};
+                                newSettings.interval = parseInt(t.value);
+                                setSettings(newSettings);
+                            }}
+                            options={Array.from({length: chart.settings.interval}, (_, i) => i + 1).map(t => ({
+                                label: `Интервал ${t}`,
+                                value: (t - 1).toString()
+                            }))}
+                            className="w-full"
+                        />
+                    </div>
+
+                    <div className="space-y-2">
+                        <Typography size="p" className="font-medium text-gray-700">Диапазон дат</Typography>
+                        <DataRange
+                            setRange={setDateInterval}
+                            defaultValue={[new Date(), new Date()]}
+                        />
+                    </div>
+                </div>
+
+                {errorText && <ErrorMessage text={errorText}/>}
+
+                <NowBar
+                    measurementUnit={chartConfig.messageUnit[0]}
+                    data={Object.entries(chartConfig.data).map(t => t[1])}
+                    columnLabels={Object.entries(chartConfig.data).map(t => t[0])}
                 />
             </section>
         )
