@@ -1,11 +1,7 @@
 'use client'
 
-import {CButton} from "@/shared/ui/button";
-import {IButtonProps} from "@/shared/ui/button/Button";
-import DeviceCard from "@/shared/table/DeviceCard";
-import {ADMIN_CONFIGS_PAGE, ADMIN_OBJECTS_ADD_PAGE, ADMIN_OBJECTS_PAGE, ADMIN_USERS_PAGE} from "@/config/links";
-import CustomTable from "@/shared/table/DeviceCard";
 import './admin.css'
+import DeviceCard from "@/shared/table/DeviceCard";
 import * as React from 'react';
 import { Box, Grid, Typography, Link, Stack } from '@mui/material';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';

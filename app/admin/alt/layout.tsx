@@ -1,6 +1,5 @@
 import type {Metadata} from 'next'
 import React from "react";
-import {HeaderAdmin} from "@/widgets/Header/Header";
 import {Footer} from "@/entities/footer/Footer";
 import {PAGE_DESCRIPTION} from "@/config/text";
 
@@ -15,9 +14,7 @@ export default function RootLayout({children}: {
 }) {
 	return (
 		<div className="h-screen flex flex-col">
-			
 			{children}
-			<Footer/>
 		</div>
 
 	)
