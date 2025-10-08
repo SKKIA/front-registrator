@@ -10,13 +10,12 @@
     "storybook": "storybook dev --ci -p 6006",
     "build-storybook": "storybook build",
     "chromatic": "npx chromatic --project-token=chpt_40935ce206dfcb1",
-    "test": "jest"
+    "test": "vitest"
   },
   "dependencies": {
-    "@amcharts/amcharts5": "^5.10.8",
+    "@amcharts/amcharts5": "^5.14.2",
     "axios": "^1.10.0",
     "classnames": "^2.5.1",
-    "jest-fetch-mock": "^3.0.3",
     "lodash": "^4.17.21",
     "mobx": "^6.12.0",
     "mobx-react-lite": "^4.0.5",
@@ -30,7 +29,6 @@
     "recharts": "^2.12.7"
   },
   "devDependencies": {
-    "@jest/globals": "^29.7.0",
     "@storybook/addon-essentials": "^8.2.7",
     "@storybook/addon-interactions": "^8.2.7",
     "@storybook/addon-links": "^8.2.7",
@@ -47,16 +45,19 @@
     "autoprefixer": "^10.0.1",
     "chromatic": "^10.3.1",
     "css-loader": "^7.1.2",
+    "dotenv": "^17.2.3",
+    "postcss": "^8.5.6",
     "eslint": "^8",
     "eslint-config-next": "14.0.4",
     "eslint-plugin-storybook": "^0.6.15",
-    "jest": "^29.7.0",
-    "postcss": "^8",
     "storybook": "^8.2.7",
     "tailwindcss": "^3.3.0",
-    "ts-jest": "^29.1.2",
     "ts-node": "^10.9.2",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^3.2.4"
+  },
+  "overrides": {
+    "pdfmake": "0.3.0-beta.17"
   },
   "readme": "ERROR: No README data found!",
   "_id": "registrator-mic@0.1.0"
