@@ -12,14 +12,13 @@ export const getApiQueue = (queue: { [key: string]: any } | undefined) => {
 	return queueParams.join("&")
 }
 
-export const getApiQueueMap = (queue: Map<string, string> | undefined) => {
-	if (!queue) return "";
-	const queueParams: string[] = [];
-	queue.forEach((value, key) => {
-		queueParams.push(`${key}=${value}`);
-	});
-	return queueParams.join("&");
-}
+export const getApiQueueMap = (queue: Map<string, string> | undefined): string => {
+	if (!queue || queue.size === 0) return "";
+
+	return Array.from(queue.entries())
+		.map(([key, value]) => `${encodeURIComponent(key)}=${encodeURIComponent(value)}`)
+		.join("&");
+}	
 
 
 export type IApiResponseStatus = 'ok' | 'unlogin' | 'error';

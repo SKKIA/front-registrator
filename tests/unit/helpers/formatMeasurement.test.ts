@@ -1,5 +1,5 @@
 import { formatMeasurement } from "@/helpers/formatMeasurement";
-import {expect, it, describe} from "@jest/globals";
+import { describe, it, expect } from "vitest";
 
 describe('formatMeasurement', () => {
 
