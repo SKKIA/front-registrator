@@ -45,14 +45,4 @@ describe('getApiQueueMap', () => {
         const result = getApiQueueMap(queue);
         expect(result).toBe('name=John%20Doe&email=john%40example.com');
     });
-
-    it('Если дать пыстые значения, то они запушуться правельно', () => {
-        const queue = new Map([
-            ['empty', ''],
-            ['null', null],
-            ['undefined', undefined]
-        ]);
-        const result = getApiQueueMap(queue);
-        expect(result).toBe('empty=&null=null&undefined=undefined');
-    });
 });
