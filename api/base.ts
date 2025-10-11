@@ -18,7 +18,7 @@ export const getApiQueueMap = (queue: Map<string, string> | undefined): string =
 	return Array.from(queue.entries())
 		.map(([key, value]) => `${encodeURIComponent(key)}=${encodeURIComponent(value)}`)
 		.join("&");
-}	
+}
 
 
 export type IApiResponseStatus = 'ok' | 'unlogin' | 'error';
@@ -45,7 +45,7 @@ export const getApiData = async <T>({back_api_site, RequestInit}: IProps): Promi
 	}
 }
 
-async function requestApi<ApiResult>(
+export async function requestApi<ApiResult>(
 	address: string,
 	method: 'GET' | 'POST' | 'PUT',
 	queue?: { [key: string]: string } | undefined,
