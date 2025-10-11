@@ -67,5 +67,4 @@ describe('LoginApi', () => {
         expect(res.status).toEqual("error");
         expect(res.message).toEqual("testMessage")
     });
-
 });
