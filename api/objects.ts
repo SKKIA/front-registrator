@@ -17,9 +17,7 @@ type IGetAllObjectsApiResponse = string[];
 
 
 export const GetAllObjectsApi: IGetAllObjectsApi = async () => {
-	const res = await getApi<IGetAllObjectsApiResponse>(
-		"objects", undefined, undefined
-	);
+	const res = await getApi<IGetAllObjectsApiResponse>("objects");
 
 	return {status: res.status, message: res.message, objects: res.data}
 };
