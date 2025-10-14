@@ -1,14 +1,14 @@
-import { afterEach, beforeEach, describe, expect, it, Mock, vi } from 'vitest';
+import {afterEach, beforeEach, describe, expect, it, Mock, vi} from 'vitest';
+import {IObject} from '@/types/registrator/Object';
 import moment from 'moment';
+import {putApi} from "@/api/base";
+import {UpdateObjectApi} from "@/api/objects";
 
 vi.mock('@/api/base', () => {
     return {
         putApi: vi.fn()
     };
 });
-
-import { putApi } from "@/api/base";
-import { UpdateObjectApi } from "@/api/objects";
 
 describe("UpdateObjectApi", () => {
     const mockObject: IObject = {
@@ -38,7 +38,7 @@ describe("UpdateObjectApi", () => {
 
     it("Если вызвать метод обновления объекта - то он вызовет putApi с парвельными параметрами", async () => {
         // Arrange
-        (putApi as Mock).mockResolvedValue({ status: "ok" });
+        (putApi as Mock).mockResolvedValue({status: "ok"});
 
         // Act
         await UpdateObjectApi(mockObject);
@@ -61,7 +61,7 @@ describe("UpdateObjectApi", () => {
 
     it("Если статус запроса `ok`, должен вернуть `ok`", async () => {
         // Arrange
-        (putApi as Mock).mockResolvedValue({ status: "ok", message: "success" });
+        (putApi as Mock).mockResolvedValue({status: "ok", message: "success"});
 
         // Act
         const res = await UpdateObjectApi(mockObject);
@@ -72,7 +72,7 @@ describe("UpdateObjectApi", () => {
 
     it("Если статус запроса `unlogin`, должен вернуть `unlogin`", async () => {
         // Arrange
-        (putApi as Mock).mockResolvedValue({ status: "unlogin", message: "auth error" });
+        (putApi as Mock).mockResolvedValue({status: "unlogin", message: "auth error"});
 
         // Act
         const res = await UpdateObjectApi(mockObject);
@@ -84,7 +84,7 @@ describe("UpdateObjectApi", () => {
     it("Если статус запроса `error`, должен вернуть `error` и сообщение об ошибке", async () => {
         // Arrange
         const errorMessage = "Update failed";
-        (putApi as Mock).mockResolvedValue({ status: "error", message: errorMessage });
+        (putApi as Mock).mockResolvedValue({status: "error", message: errorMessage});
 
         // Act
         const res = await UpdateObjectApi(mockObject);
@@ -96,7 +96,7 @@ describe("UpdateObjectApi", () => {
 
     it("Не должен передавать поля state, type и memoryState в запросе", async () => {
         // Arrange
-        (putApi as Mock).mockResolvedValue({ status: "ok", message: "success" });
+        (putApi as Mock).mockResolvedValue({status: "ok", message: "success"});
 
         // Act
         await UpdateObjectApi(mockObject);
@@ -111,7 +111,7 @@ describe("UpdateObjectApi", () => {
 
     it("Должен передавать только необходимые поля объекта", async () => {
         // Arrange
-        (putApi as Mock).mockResolvedValue({ status: "ok", message: "success" });
+        (putApi as Mock).mockResolvedValue({status: "ok", message: "success"});
 
         // Act
         await UpdateObjectApi(mockObject);
