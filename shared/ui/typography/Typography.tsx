@@ -53,6 +53,6 @@ export function Typography(props: ITypographyProps) {
 				{children}
 			</p>
 		default:
-			return <p className={className}>{children}</p>
+			return <p className={className} {...other}>{children}</p>
 	}
 }
