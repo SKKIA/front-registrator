@@ -30,8 +30,26 @@ jobs:
           AUTH_LOGIN: ${{ secrets.AUTH_LOGIN }}
           AUTH_PASSWORD: ${{ secrets.AUTH_PASSWORD }}
 
+      - name: CI diagnostics — print environment and vitest config
+        run: |
+          echo "NODE VERSION";
+          node --version || true;
+          echo "NPM VERSION";
+          npm --version || true;
+          echo "WORKDIR: $(pwd)";
+          echo "LIST ROOT";
+          ls -la || true;
+          echo "=== vitest.config.js ===";
+          if [ -f vitest.config.js ]; then
+            sed -n '1,200p' vitest.config.js || true;
+          else
+            echo "vitest.config.js not found";
+          fi
+          echo "=== require('./vitest.config.js') preview ===";
+          node -e "try{console.log(Object.keys(require('./vitest.config.js')))}catch(e){console.error('require failed:',e.message); process.exit(0)}" || true
+
       - name: Run tests
-        run: vitest --run
+        run: npm test
         env:
           CI: true
 
