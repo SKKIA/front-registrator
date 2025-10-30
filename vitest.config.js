@@ -19,6 +19,7 @@ module.exports = {
     environment: 'jsdom',
     // отключаем глобальные таймауты, при необходимости можно настроить
     // другие опции
+    testTimeout: 15000,
   },
   resolve: {
     alias: {

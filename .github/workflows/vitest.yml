@@ -22,6 +22,14 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Create .env for tests (from secrets or defaults)
+        run: |
+          echo "AUTH_LOGIN=${AUTH_LOGIN:-test1}" > .env
+          echo "AUTH_PASSWORD=${AUTH_PASSWORD:-Qwerty111}" >> .env
+        env:
+          AUTH_LOGIN: ${{ secrets.AUTH_LOGIN }}
+          AUTH_PASSWORD: ${{ secrets.AUTH_PASSWORD }}
+
       - name: Run tests
         run: npm test
         env:
@@ -35,4 +43,3 @@ jobs:
           path: |
             ./test-results
             ./coverage
-
