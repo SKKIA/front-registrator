@@ -24,11 +24,17 @@ jobs:
 
       - name: Create .env for tests (from secrets or defaults)
         run: |
-          echo "AUTH_LOGIN=${AUTH_LOGIN:-test1}" > .env
-          echo "AUTH_PASSWORD=${AUTH_PASSWORD:-Qwerty111}" >> .env
+          if [ -z "${AUTH_LOGIN}" ] || [ -z "${AUTH_PASSWORD}" ] || [ -z "${TEST_EXISTING_OBJECT_ID}" ]; then
+            echo "Отсутствуют обязательные секреты: установите AUTH_LOGIN, AUTH_PASSWORD и TEST_EXISTING_OBJECT_ID" >&2
+            exit 1
+          fi
+          echo "AUTH_LOGIN=${AUTH_LOGIN}" > .env
+          echo "AUTH_PASSWORD=${AUTH_PASSWORD}" >> .env
+          echo "TEST_EXISTING_OBJECT_ID=${TEST_EXISTING_OBJECT_ID}" >> .env
         env:
           AUTH_LOGIN: ${{ secrets.AUTH_LOGIN }}
           AUTH_PASSWORD: ${{ secrets.AUTH_PASSWORD }}
+          TEST_EXISTING_OBJECT_ID: ${{ secrets.TEST_EXISTING_OBJECT_ID }}
 
       - name: CI diagnostics — print environment and vitest config
         run: |
