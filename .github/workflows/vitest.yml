@@ -31,7 +31,7 @@ jobs:
           AUTH_PASSWORD: ${{ secrets.AUTH_PASSWORD }}
 
       - name: Run tests
-        run: npm test
+        run: vitest --run
         env:
           CI: true
 
