@@ -1,0 +1,38 @@
+name: Run Vitest
+
+on:
+  push:    # запускается на любой ветке
+  pull_request:
+
+jobs:
+  vitest:
+    name: Run unit tests (vitest)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Use Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: npm test
+        env:
+          CI: true
+
+      - name: Upload test-results (optional)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vitest-fail-logs
+          path: |
+            ./test-results
+            ./coverage
+

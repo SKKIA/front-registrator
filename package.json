@@ -10,7 +10,7 @@
     "storybook": "storybook dev --ci -p 6006",
     "build-storybook": "storybook build",
     "chromatic": "npx chromatic --project-token=chpt_40935ce206dfcb1",
-    "test": "vitest",
+    "test": "vitest --run",
     "e2e": "npx playwright test",
     "e2e:report": "npx playwright show-report",
     "e2e:ci": "npx playwright test --reporter=html"
