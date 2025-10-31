@@ -1,7 +1,6 @@
 import { test, expect } from '@playwright/test';
 import RegisterPage from './RegisterPage';
 
-// Тесты страницы регистрации с моками сетевых запросов
 
 test.describe('Страница регистрации', () => {
   let registerPage: RegisterPage;
@@ -11,7 +10,7 @@ test.describe('Страница регистрации', () => {
     await registerPage.goto();
   });
 
-  test('Если поль��ователь вводит корректные данные, то происходит успешная регистрация и редирект на /login', async ({ page }) => {
+  test('Если пользоователь вводит корректные данные, то происходит успешная регистрация и редирект на /login', async ({ page }) => {
     // Arrange
     await page.route('**/api/register', async route => {
       const request = route.request();
