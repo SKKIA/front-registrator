@@ -1,71 +1,73 @@
 'use client'
 
-import { makeAutoObservable, runInAction } from "mobx";
-import { LoginApi } from "@/api/login";
-import { GetUserApi } from "@/api/profile";
+import {makeAutoObservable, runInAction} from "mobx";
+import {LoginApi} from "@/api/login";
+import {GetUserApi} from "@/api/profile";
 
 interface ISaveUser {
-	login: string;
-	isAdmin: boolean;
+  login: string;
+  isAdmin: boolean;
 }
 
 class UserStore {
-	user: ISaveUser | null = null;
-	isLoading: boolean = true;
-	isAuthenticated: boolean = false;
+  user: ISaveUser | null = null;
+  isLoading: boolean = true;
+  isAuthenticated: boolean = false;
 
-	constructor() {
-		makeAutoObservable(this);
-		this.initializeStore();
-	}
+  constructor() {
+    makeAutoObservable(this);
+    this.initializeStore();
+  }
 
-	private async initializeStore() {
-		try {
-			const res = await GetUserApi();
+  reloadUser = this.initializeStore;
 
-			runInAction(() => {
-				if (res.status === 'ok' && res.data) {
-					this.user = {
-						login: res.data.email,
-						isAdmin: res.data.admin
-					};
-					this.isAuthenticated = true;
-				} else {
-					this.clearUser();
-				}
-			});
-		} catch (error) {
-			runInAction(() => this.clearUser());
-		} finally {
-			runInAction(() => {
-				this.isLoading = false;
-			});
-		}
-	}
+  private async initializeStore() {
+    try {
+      const res = await GetUserApi();
 
-	async loadUser(login: string, password: string) {
-		const res = await LoginApi(login, password);
-		if (res.status === "ok") {
-			await this.initializeStore();
-		}
-		return res;
-	}
+      runInAction(() => {
+        if (res.status === 'ok' && res.data) {
+          this.user = {
+            login: res.data.email,
+            isAdmin: res.data.admin
+          };
+          this.isAuthenticated = true;
+        } else {
+          this.clearUser();
+        }
+      });
+    } catch (error) {
+      runInAction(() => this.clearUser());
+    } finally {
+      runInAction(() => {
+        this.isLoading = false;
+      });
+    }
+  }
 
-	private clearUser() {
-		this.user = null;
-		this.isAuthenticated = false;
-	}
+  async loadUser(login: string, password: string) {
+    const res = await LoginApi(login, password);
+    if (res.status === "ok") {
+      await this.initializeStore();
+    }
+    return res;
+  }
 
-	get isAdmin() {
-		return this.user?.isAdmin || false;
-	}
+  private clearUser() {
+    this.user = null;
+    this.isAuthenticated = false;
+  }
 
-	updateLastCheck() {
-		// Более правильный способ форсировать обновление
-		if (this.user) {
-			this.user = {...this.user};
-		}
-	}
+  get isAdmin() {
+    return this.user?.isAdmin || false;
+  }
+
+  updateLastCheck() {
+    // Более правильный способ форсировать обновление
+    if (this.user) {
+      this.user = {...this.user};
+    }
+  }
 }
 
 export default UserStore;

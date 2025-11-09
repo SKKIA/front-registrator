@@ -4,43 +4,52 @@ import {userStore} from "@/stores";
 import {CButton} from "@/shared/ui/button";
 import Link from "next/link";
 import {LogOutApi} from "@/api/login";
-import {useState} from "react";
+import {useEffect, useState} from "react";
 import {redirect} from "next/navigation";
 import {AUTHORIZATION_SITE} from "@/config/links";
+import SimpleLoader from "@/shared/ui/loader/Simple";
 
 export default function Page() {
 
-	const [redirectToLogin, setRedirectToLogin] = useState(false);
+  useEffect(() => {
+    userStore.reloadUser();
+  }, [])
 
-	const LogOut = async () => {
-		await LogOutApi();
-		setRedirectToLogin(true);
-	}
+  const [redirectToLogin, setRedirectToLogin] = useState(false);
 
-	if (redirectToLogin) {
-		return redirect(AUTHORIZATION_SITE)
-	}
+  const LogOut = async () => {
+    await LogOutApi();
+    setRedirectToLogin(true);
+  }
 
-	return (
-		<main className="h-full w-full flex flex-col mt-20 items-center gap-9 text-center px-3">
-			<div className="flex flex-col gap-5">
-				<Typography size="h1">Профиль</Typography>
-				<Typography className="text-2xl">{userStore.user?.login}</Typography>
-			</div>
-			<div className="flex flex-col justify-center w-full max-w-[400px] gap-5">
-				<Link href="https://skkia.ru/" className="w-full">
-					<CButton className="w-full" size="md" variant="link">Перейти к оплате</CButton>
-				</Link>
-				<Link href="/profile/ChangePassword" className="w-full">
-					<CButton className="w-full" size="md" variant="primary">
-						Сменить пароль
-					</CButton>
-				</Link>
-				<CButton className="w-full" size="md" variant="danger" onClick={LogOut}>
-					Выход
-				</CButton>
+  if (userStore.isLoading) {
+    return <SimpleLoader height={50} width={50}/>
+  }
 
-			</div>
-		</main>
-	)
+  if (redirectToLogin || !userStore.isAuthenticated) {
+    return redirect(AUTHORIZATION_SITE)
+  }
+
+  return (
+    <main className="h-full w-full flex flex-col mt-20 items-center gap-9 text-center px-3">
+      <div className="flex flex-col gap-5">
+        <Typography size="h1">Профиль</Typography>
+        <Typography className="text-2xl" data-testid="profile-login">{userStore.user?.login}</Typography>
+      </div>
+      <div className="flex flex-col justify-center w-full max-w-[400px] gap-5">
+        <Link href="https://skkia.ru/" className="w-full">
+          <CButton className="w-full" size="md" variant="link" data-testid="profile-pay">Перейти к оплате</CButton>
+        </Link>
+        <Link href="/profile/ChangePassword" className="w-full">
+          <CButton className="w-full" size="md" variant="primary" data-testid="profile-change-password">
+            Сменить пароль
+          </CButton>
+        </Link>
+        <CButton className="w-full" size="md" variant="danger" onClick={LogOut} data-testid="profile-logout">
+          Выход
+        </CButton>
+
+      </div>
+    </main>
+  )
 }
