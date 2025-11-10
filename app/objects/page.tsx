@@ -47,19 +47,19 @@ export default function Page() {
 
 	if (toLogin || toLogin1) return redirect(AUTHORIZATION_SITE)
 	if (isLoadingObjects || objectIds.length == 0) return "loading objects"
-	return <main className={"flex row justify-between px-10 md:px-[100px] w-full h-full"}>
+	return <main data-testid="objects-page" className={"flex row justify-between px-10 md:px-[100px] w-full h-full"}>
 		<div className="w-max">
 			<div className="mt-10 text-center sm:text-left">
-				<Typography size="h1">Объекты</Typography>
+				<Typography data-testid="objects-title" size="h1">Объекты</Typography>
 			</div>
-			<div className="mt-5">
+			<div className="mt-5" data-testid="object-select">
 				<ObjectSelectWithStatisticsLink
 					objects={objectIds}
 					onSelect={setSelectedId}
 				/>
 			</div>
 			{selectedObject &&
-          <div className="mt-10">
+          <div className="mt-10" data-testid="device-parameters">
               <DeviceParameters
                   object={selectedObject}
                   setObject={updateObject}

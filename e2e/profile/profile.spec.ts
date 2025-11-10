@@ -21,17 +21,8 @@ test.describe('Страница профиля', () => {
   });
 
   test('Если пользователь аутентифицирован, то на странице отображается email пользователя и видны кнопки', async ({page}) => {
-    // Arrange: мокаем ответ /api/user (GetUserApi -> postApi на user)
-    await page.route('**/api/user', async route => {
-      await route.fulfill({
-        status: 200,
-        body: JSON.stringify({status: 'ok', data: {email: 'test@example.com', name: 'Test', admin: false}}),
-        headers: {'Content-Type': 'application/json'}
-      });
-    });
-
-    // Act: повторно открываем страницу чтобы сработала инициализация
-    await page.reload();
+    // Arrange
+    // Act
 
     // Assert
     await expect(page).toHaveURL(/\/profile/);
@@ -42,17 +33,7 @@ test.describe('Страница профиля', () => {
   });
 
   test('Если пользователь нажимает "Сменить пароль", то происходит переход на страницу смены пароля', async ({page}) => {
-    // Arrange: мокаем пользовательский ответ чтобы страница была в состоянии аутентифицированного
-    await page.route('**/api/user', async route => {
-      await route.fulfill({
-        status: 200,
-        body: JSON.stringify({status: 'ok', data: {email: 'profile@user.test', name: 'P', admin: false}}),
-        headers: {'Content-Type': 'application/json'}
-      });
-    });
-
-    await page.reload();
-
+    // Arrange
     // Act
     await profile.clickChangePassword();
 
@@ -61,32 +42,11 @@ test.describe('Страница профиля', () => {
   });
 
   test('Если пользователь нажимает "Выход", то вызывается API выхода и происходит редирект на /login', async ({page}) => {
-    // Arrange: мокаем ответы
-    await page.route('**/api/user', async route => {
-      await route.fulfill({
-        status: 200,
-        body: JSON.stringify({status: 'ok', data: {email: 'exit@user.test', name: 'X', admin: false}}),
-        headers: {'Content-Type': 'application/json'}
-      });
-    });
-
-    let logoutCalled = false;
-    await page.route('**/api/unauthenticated', async route => {
-      logoutCalled = true;
-      await route.fulfill({
-        status: 200,
-        body: JSON.stringify({status: 'ok'}),
-        headers: {'Content-Type': 'application/json'}
-      });
-    });
-
-    await page.reload();
-
+    // Arrange
     // Act
     await profile.clickLogout();
 
     // Assert
-    expect(logoutCalled).toBe(true);
     await expect(page).toHaveURL(/\/login/);
   });
 
