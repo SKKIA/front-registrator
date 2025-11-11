@@ -1,4 +1,4 @@
-import {getApiData, IApiResponseMessage, IApiResponseStatus} from "@/api";
+import {encodePathSegment, getApiData, IApiResponseMessage, IApiResponseStatus} from "@/api";
 import {BACK_API_SITE} from "@/config/links";
 
 import {useEffect} from 'react';
@@ -22,7 +22,7 @@ export function useAllConfigsApi() {
 
 
 export const useConfigByNameByAdminApi = (name: string) => {
-	const encodedName = encodeURIComponent(name);
+	const encodedName = encodePathSegment(name);
 	const api = useApi<string>(`config/admin/type/${encodedName}`,
 		'GET', 'text', undefined, null,
 	);
@@ -67,7 +67,7 @@ type SetConfigApi = {
  * });
  */
 export const SetConfigApi: SetConfigApi = async (name, config) => {
-	const encodedName = encodeURIComponent(name);
+	const encodedName = encodePathSegment(name);
 	const res = await getApiData<string>({
 		back_api_site: BACK_API_SITE + `config/admin/type/${encodedName}`,
 		RequestInit: {

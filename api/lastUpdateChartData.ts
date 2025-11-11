@@ -1,4 +1,4 @@
-import {IApiResponseMessage, IApiResponseStatus, postApi} from "@/api/base";
+import {encodePathSegment, IApiResponseMessage, IApiResponseStatus, postApi} from "@/api/base";
 import {IObject} from "@/types/registrator/Object";
 
 type GetLastUpdateDataApi = {
@@ -29,7 +29,7 @@ export type GetLastUpdateDataApiResponse = number[];
  * }
  */
 export const GetLastUpdateDataApi: GetLastUpdateDataApi = async (object, segment, channel) => {
-	const encodedId = encodeURIComponent(object.id);
+	const encodedId = encodePathSegment(object.id);
 	const res = await postApi<GetLastUpdateDataApiResponse>(`chart/latest_sensor_spectrum/${encodedId}`, undefined, {
 		chanel: channel,
 		segment: segment,

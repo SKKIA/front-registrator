@@ -1,12 +1,15 @@
 import {afterEach, beforeEach, describe, expect, it, Mock, vi} from 'vitest';
 import moment from 'moment';
 import {GetObjectApi} from "@/api/objects";
+import {encodePathSegment} from "@/api/base";
 import {SdStateFromDto} from "@/types/registrator/sdState";
 import {getApi} from "@/api/base";
 
-vi.mock('@/api/base', () => {
+vi.mock('@/api/base', async () => {
+    const actual = await vi.importActual<typeof import('@/api/base')>('@/api/base');
     return {
-        getApi: vi.fn()
+        ...actual,
+        getApi: vi.fn(),
     };
 });
 
@@ -51,7 +54,7 @@ describe("GetObjectApi", () => {
         await GetObjectApi(mockId);
 
         // Assert
-        expect(getApi).toHaveBeenCalledWith(`object/${encodeURIComponent(mockId)}`, undefined, undefined);
+        expect(getApi).toHaveBeenCalledWith(`object/${encodePathSegment(mockId)}`, undefined, undefined);
     });
 
     it("должен возвращать объект со статусом 'ok' когда запрос успешен", async () => {

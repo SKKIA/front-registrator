@@ -1,12 +1,17 @@
 import {afterEach, beforeEach, describe, expect, it, Mock, vi} from 'vitest';
 
-vi.mock('@/api/base', () => {
+vi.mock('@/api/base', async () => {
+    const actual = await vi.importActual<typeof import('@/api/base')>('@/api/base');
     return {
-        postApi: vi.fn()
+        ...actual,
+        postApi: vi.fn(),
+        storeToken: vi.fn(),
+        getStoredToken: vi.fn(),
+        clearStoredToken: vi.fn(),
     };
 });
 
-import {postApi} from "@/api/base";
+import {getStoredToken, postApi, storeToken} from "@/api/base";
 import {LoginApi} from "@/api/login";
 
 describe('LoginApi', () => {
@@ -16,6 +21,7 @@ describe('LoginApi', () => {
 
     beforeEach(() => {
         vi.clearAllMocks();
+        (getStoredToken as unknown as Mock).mockReturnValue({token: "mockToken", key: "accessToken"});
     });
 
     afterEach(() => {
@@ -66,5 +72,17 @@ describe('LoginApi', () => {
         // Assert
         expect(res.status).toEqual("error");
         expect(res.message).toEqual("testMessage")
+    });
+
+    it("Если ответ содержит токен, то он сохраняется в localStorage", async () => {
+        // Arrange
+        const token = "mockTokenValue";
+        (postApi as Mock).mockResolvedValue({status: "ok", data: {status: "ok", token}});
+
+        // Act
+        await LoginApi(mockLogin, mockPassword);
+
+        // Assert
+        expect(storeToken).toHaveBeenCalledWith(token);
     });
 });

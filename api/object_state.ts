@@ -1,4 +1,4 @@
-import {getApi, IApiResponseMessage, IApiResponseStatus} from "@/api/base";
+import {encodePathSegment, getApi, IApiResponseMessage, IApiResponseStatus} from "@/api/base";
 import {userStore} from "@/stores";
 
 type GetObjectStateApi = {
@@ -15,7 +15,7 @@ interface GetAllObjectsApiResponse {
 }
 
 export const get_checker_state: GetObjectStateApi = async (id) => {
-	const encodedId = encodeURIComponent(id);
+	const encodedId = encodePathSegment(id);
 	const res = await getApi<GetAllObjectsApiResponse>(
 		`object/state_for_neural_network/${encodedId}`
 	);

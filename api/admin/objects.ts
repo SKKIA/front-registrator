@@ -1,4 +1,4 @@
-import {getApi, IApiResponseMessage, IApiResponseStatus} from "@/api";
+import {encodePathSegment, getApi, IApiResponseMessage, IApiResponseStatus} from "@/api";
 import {userStore} from "@/stores";
 
 type IGetAllObjectsApi = {
@@ -47,7 +47,7 @@ interface IGetObjectAdminApiResponse {
 }
 
 export const GetObjectAdminApi: GetObjectAdminApi = async (id) => {
-	const encodedId = encodeURIComponent(id);
+	const encodedId = encodePathSegment(id);
 	const res = await getApi<IGetObjectAdminApiResponse>(
 		`admin/object/${encodedId}`, undefined, undefined
 	);
@@ -82,7 +82,7 @@ type GetIdByMacApiResponse = {
 }
 
 export const GetIdByMacApi: GetIdByMacApi = async (mac: string) => {
-	const encodedMac = encodeURIComponent(mac);
+	const encodedMac = encodePathSegment(mac);
 	const res = await getApi<GetIdByMacApiResponse>(
 		`admin/object/by_mac/${encodedMac}`, undefined, undefined
 	);

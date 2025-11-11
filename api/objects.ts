@@ -1,4 +1,4 @@
-import {getApi, IApiResponseMessage, IApiResponseStatus, putApi} from "@/api/base";
+import {encodePathSegment, getApi, IApiResponseMessage, IApiResponseStatus, putApi} from "@/api/base";
 import {IObject} from "@/types/registrator/Object";
 import {IRegistratorState} from "@/types/registrator/state";
 import moment from "moment";
@@ -47,7 +47,7 @@ interface IGetObjectApiResponse {
 }
 
 export const GetObjectApi: IGetObjectApi = async (id) => {
-	const encodedId = encodeURIComponent(id);
+	const encodedId = encodePathSegment(id);
 	const res = await getApi<{data: IGetObjectApiResponse, status: string, message?: string}>(
 		`object/${encodedId}`, undefined, undefined
 	);
@@ -83,7 +83,7 @@ export const GetObjectApi: IGetObjectApi = async (id) => {
 };
 
 export async function UpdateObjectApi(object: IObject) {
-	const encodedId = encodeURIComponent(object.id);
+	const encodedId = encodePathSegment(object.id);
 	const res = await putApi(
 		`object/${encodedId}`,
 		undefined, {

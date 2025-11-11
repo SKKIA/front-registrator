@@ -1,4 +1,5 @@
 import {GetObjectApi} from "@/api/objects";
+import {encodePathSegment} from "@/api/base";
 import {describe, expect, it} from "vitest";
 import createAuthedClient from "@/tests/_utils/createAuthedClient";
 import {BACK_API_SITE} from "@/config/links";
@@ -22,7 +23,7 @@ describe("GetObjectApi server", async () => {
         }
 
         // Act
-        const encodedId = encodeURIComponent(existingObjectId);
+        const encodedId = encodePathSegment(existingObjectId);
         const res = await client.get(BACK_API_SITE + `object/${encodedId}`);
 
         // Assert
@@ -51,7 +52,7 @@ describe("GetObjectApi server", async () => {
         const nonExistentId = "non-existent-id-12345";
 
         // Act & Assert
-        await expect(client.get(BACK_API_SITE + `object/${encodeURIComponent(nonExistentId)}`))
+        await expect(client.get(BACK_API_SITE + `object/${encodePathSegment(nonExistentId)}`))
             .rejects
             .toThrow("Request failed with status code 404");
     });

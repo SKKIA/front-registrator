@@ -3,10 +3,13 @@ import {IObject} from '@/types/registrator/Object';
 import moment from 'moment';
 import {putApi} from "@/api/base";
 import {UpdateObjectApi} from "@/api/objects";
+import {encodePathSegment} from "@/api/base";
 
-vi.mock('@/api/base', () => {
+vi.mock('@/api/base', async () => {
+    const actual = await vi.importActual<typeof import('@/api/base')>('@/api/base');
     return {
-        putApi: vi.fn()
+        ...actual,
+        putApi: vi.fn(),
     };
 });
 
@@ -45,7 +48,7 @@ describe("UpdateObjectApi", () => {
 
         // Assert
         expect(putApi).toHaveBeenCalledWith(
-            `object/${encodeURIComponent(mockObject.id)}`,
+            `object/${encodePathSegment(mockObject.id)}`,
             undefined,
             {
                 name: mockObject.name,

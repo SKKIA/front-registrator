@@ -1,4 +1,4 @@
-import {IApiResponseMessage, IApiResponseStatus, postApi} from "@/api/base";
+import {getStoredToken, IApiResponseMessage, IApiResponseStatus, postApi} from "@/api/base";
 
 interface IChangePasswordApi {
 	(oldPassword: string, newPassword: string): Promise<{ status: IApiResponseStatus, message?: IApiResponseMessage, }>
@@ -17,8 +17,8 @@ interface IGetUserApi {
 
 export const GetUserApi: IGetUserApi = async () => {
 	// Check if token exists before making request
-	const token = typeof window !== 'undefined' ? localStorage.getItem("accessToken") : null;
-	if (!token) {
+	const tokenInfo = getStoredToken();
+	if (!tokenInfo) {
 		console.log("GetUserApi: No token found, returning unlogin status");
 		return {
 			status: 'unlogin' as IApiResponseStatus,

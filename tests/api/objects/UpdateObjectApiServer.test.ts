@@ -1,5 +1,6 @@
 import {describe, expect, it} from "vitest";
 import {UpdateObjectApi} from "@/api/objects";
+import {encodePathSegment} from "@/api/base";
 import {IObject} from "@/types/registrator/Object";
 import moment from "moment/moment";
 import createAuthedClient from "@/tests/_utils/createAuthedClient";
@@ -38,7 +39,7 @@ describe("UpdateObjectApi server", async () => {
         if (!existingObjectId) {
             throw new Error("TEST_EXISTING_OBJECT_ID environment variable is not set");
         }
-        const encodedId = encodeURIComponent(existingObjectId);
+        const encodedId = encodePathSegment(existingObjectId);
 
         const objectBefore = await client.get(BACK_API_SITE + `object/${encodedId}`);
         expect(objectBefore.status).toEqual(200);

@@ -1,4 +1,11 @@
-import {IApiResponseMessage, IApiResponseStatus, postApi} from "@/api/base";
+import {
+	IApiResponseMessage,
+	IApiResponseStatus,
+	clearStoredToken,
+	getStoredToken,
+	postApi,
+	storeToken
+} from "@/api/base";
 
 
 type ILoginApi = {
@@ -32,9 +39,9 @@ export const LoginApi: ILoginApi = async (login, password) => {
 	// Also check response body status if present (backend returns { status: "ok", token: "..." })
 	if (res.status === "ok" && res.data?.token) {
 		if (typeof window !== 'undefined') {
-			localStorage.setItem("accessToken", res.data.token);
-			const savedToken = localStorage.getItem("accessToken");
-			console.log("Token saved to localStorage. Length:", res.data.token.length, "Verified:", savedToken ? "yes" : "no");
+			storeToken(res.data.token);
+			const savedToken = getStoredToken();
+			console.log("Token saved to localStorage. Length:", res.data.token.length, "Verified:", savedToken ? `yes (key: ${savedToken.key})` : "no");
 			console.log("Token preview:", res.data.token.substring(0, 30) + "...");
 		}
 	} else {
@@ -76,9 +83,9 @@ export const RegisterApi: IRegisterApi = async (login, password) => {
 	// Also check response body status if present (backend returns { status: "ok", token: "..." })
 	if (res.status === "ok" && res.data?.token) {
 		if (typeof window !== 'undefined') {
-			localStorage.setItem("accessToken", res.data.token);
-			const savedToken = localStorage.getItem("accessToken");
-			console.log("Token saved to localStorage. Length:", res.data.token.length, "Verified:", savedToken ? "yes" : "no");
+			storeToken(res.data.token);
+			const savedToken = getStoredToken();
+			console.log("Token saved to localStorage. Length:", res.data.token.length, "Verified:", savedToken ? `yes (key: ${savedToken.key})` : "no");
 			console.log("Token preview:", res.data.token.substring(0, 30) + "...");
 		}
 	} else {
@@ -101,6 +108,6 @@ interface ILogOutApi {
 
 export const LogOutApi: ILogOutApi = async () => {
 	// Remove token from localStorage on logout
-	localStorage.removeItem("accessToken");
+	clearStoredToken();
 	return await postApi<null>("unauthenticated", undefined, undefined);
 };

@@ -1,8 +1,10 @@
 import {afterEach, beforeEach, describe, expect, it, Mock, vi} from 'vitest';
 
-vi.mock('@/api/base', () => {
+vi.mock('@/api/base', async () => {
+    const actual = await vi.importActual<typeof import('@/api/base')>('@/api/base');
     return {
-        getApi: vi.fn()
+        ...actual,
+        getApi: vi.fn(),
     };
 });
 

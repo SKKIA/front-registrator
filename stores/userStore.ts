@@ -1,5 +1,6 @@
 'use client'
 
+import {getStoredToken} from "@/api/base";
 import {makeAutoObservable, runInAction} from "mobx";
 import {LoginApi} from "@/api/login";
 import {GetUserApi} from "@/api/profile";
@@ -17,7 +18,7 @@ class UserStore {
   constructor() {
     makeAutoObservable(this);
     // Only initialize if we have a token (user might be logged in from previous session)
-    if (typeof window !== 'undefined' && localStorage.getItem("accessToken")) {
+    if (typeof window !== 'undefined' && getStoredToken()) {
       this.initializeStore();
     } else {
       runInAction(() => {
@@ -51,7 +52,7 @@ class UserStore {
     } catch (error) {
       runInAction(() => {
         // On error, check if token still exists
-        if (typeof window !== 'undefined' && !localStorage.getItem("accessToken")) {
+        if (typeof window !== 'undefined' && !getStoredToken()) {
           this.clearUser();
         }
       });
@@ -67,12 +68,12 @@ class UserStore {
     if (res.status === "ok") {
       // Verify token was saved before making authenticated request
       if (typeof window !== 'undefined') {
-        const token = localStorage.getItem("accessToken");
+        const token = getStoredToken();
         if (!token) {
           console.error("Token was not saved after login!");
           return { status: 'error', message: 'Token was not saved after login' } as any;
         }
-        console.log("Token verified in localStorage before initializeStore");
+        console.log(`Token verified in localStorage before initializeStore (key: ${token.key})`);
       }
       await this.initializeStore();
     }

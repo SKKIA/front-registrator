@@ -1,4 +1,4 @@
-import {IApiResponseMessage, IApiResponseStatus, postApi} from "@/api/base";
+import {encodePathSegment, IApiResponseMessage, IApiResponseStatus, postApi} from "@/api/base";
 import {IObject} from "@/types/registrator/Object";
 import moment from "moment";
 import {userStore} from "@/stores";
@@ -26,7 +26,7 @@ export const GetStatisticsLineDataApi: GetStatisticsLineDataApi = async (
 	dateInterval
 ) => {
 
-	const encodedId = encodeURIComponent(object.id);
+	const encodedId = encodePathSegment(object.id);
 	const res = await postApi<GetStatisticsLineDataApiApiResponse>(`chart/get_sensor_statistics/${encodedId}`, undefined, {
 		chanel: channel,
 		segment: intervalsCategoryOptionsKey,

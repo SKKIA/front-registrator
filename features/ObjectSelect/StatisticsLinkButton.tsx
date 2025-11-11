@@ -1,4 +1,5 @@
 import {STATISTICS_SITE} from "@/config/links";
+import {encodePathSegment} from "@/api";
 import {CButton} from "@/shared/ui/button";
 import Link from "next/link";
 
@@ -9,7 +10,7 @@ import Link from "next/link";
  * @param object - The ID of the object for which the statistics page is linked.
  */
 export function StatisticsLinkButton({object}: { object: string }) {
-	const encodedObject = encodeURIComponent(object);
+	const encodedObject = encodePathSegment(object);
 	return (
 		<Link href={STATISTICS_SITE + "/" + encodedObject}>
 			<CButton className={"w-[300px]"} variant="link">

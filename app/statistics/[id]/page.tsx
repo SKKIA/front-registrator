@@ -10,7 +10,7 @@ import {IObject} from "@/types/registrator/Object";
 import {ObjectStateForm} from "@/entities/ObjectStateForm/ObjectStateForm";
 import {get_checker_state} from "@/api/object_state";
 import useObjects from "@/helpers/hooks/useObject";
-import {getApi} from "@/api";
+import {encodePathSegment, getApi} from "@/api";
 import {Chart} from "@/app/statistics/[id]/widgets/Chart";
 import { ObjectSelect } from "@/features/ObjectSelect/ObjectSelect";
 
@@ -46,7 +46,7 @@ export default function Page() {
 
     const loadCharts = async () => {
         setIsLoadingCharts(true);
-        const encodedObjectId = encodeURIComponent(objectId);
+        const encodedObjectId = encodePathSegment(objectId);
         const res = await getApi<ChartLite[]>(
             `user_charts/${encodedObjectId}`
         );
@@ -80,7 +80,7 @@ export default function Page() {
     }
 
     if (toLogin || toLogin1) return redirect(AUTHORIZATION_SITE)
-    if (toStatisticsId) return  redirect(`${STATISTICS_SITE}/${encodeURIComponent(toStatisticsId)}`)
+    if (toStatisticsId) return  redirect(`${STATISTICS_SITE}/${encodePathSegment(toStatisticsId)}`)
     if (isLoadingObjects || objectIds.length === 0) return "loading objects";
     return (
         <main className="flex flex-col w-full px-5 md:px-[100px]">

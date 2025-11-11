@@ -20,6 +20,67 @@ export const getApiQueueMap = (queue: Map<string, string> | undefined): string =
 		.join("&");
 }
 
+const TOKEN_STORAGE_KEYS = ["accessToken", "auth_token"] as const;
+
+type StoredTokenInfo = { token: string; key: typeof TOKEN_STORAGE_KEYS[number] };
+
+const isBrowserEnv = () => typeof window !== 'undefined';
+
+export const getStoredToken = (): StoredTokenInfo | null => {
+	if (!isBrowserEnv()) {
+		return null;
+	}
+
+	for (const key of TOKEN_STORAGE_KEYS) {
+		try {
+			const value = localStorage.getItem(key);
+			if (value) {
+				return {token: value, key};
+			}
+		} catch (error) {
+			console.warn(`[tokenStorage] Failed to read token key "${key}":`, error);
+		}
+	}
+
+	return null;
+};
+
+export const storeToken = (token: string) => {
+	if (!isBrowserEnv()) {
+		return;
+	}
+
+	for (const key of TOKEN_STORAGE_KEYS) {
+		try {
+			localStorage.setItem(key, token);
+		} catch (error) {
+			console.error(`[tokenStorage] Failed to persist token under key "${key}":`, error);
+		}
+	}
+};
+
+export const clearStoredToken = () => {
+	if (!isBrowserEnv()) {
+		return;
+	}
+
+	for (const key of TOKEN_STORAGE_KEYS) {
+		try {
+			localStorage.removeItem(key);
+		} catch (error) {
+			console.error(`[tokenStorage] Failed to remove token key "${key}":`, error);
+		}
+	}
+};
+
+export const encodePathSegment = (value: string) => {
+	try {
+		return encodeURIComponent(decodeURIComponent(value));
+	} catch {
+		return encodeURIComponent(value);
+	}
+};
+
 
 export type IApiResponseStatus = 'ok' | 'unlogin' | 'error';
 export type IApiResponseMessage = string | undefined;
@@ -58,12 +119,12 @@ export const getApiData = async <T>({back_api_site, RequestInit}: IProps): Promi
 			if (res.status === 401 && typeof window !== 'undefined') {
 				if (authHeaderSent) {
 					// Token was sent but rejected - invalid token, clear it
-					const tokenBefore = localStorage.getItem("accessToken");
-					const tokenLength = tokenBefore ? tokenBefore.length : 0;
-					localStorage.removeItem("accessToken");
-					const tokenAfter = localStorage.getItem("accessToken");
+					const tokenBefore = getStoredToken();
+					const tokenLength = tokenBefore ? tokenBefore.token.length : 0;
+					clearStoredToken();
+					const tokenAfter = getStoredToken();
 					console.error(`[getApiData] 401 Unauthorized: Token was rejected by server for ${back_api_site}`);
-					console.error(`[getApiData] Token before: ${tokenBefore ? `present (length: ${tokenLength})` : 'missing'}, after clear: ${tokenAfter ? 'still present (ERROR!)' : 'cleared'}`);
+					console.error(`[getApiData] Token before: ${tokenBefore ? `present under ${tokenBefore.key} (length: ${tokenLength})` : 'missing'}, after clear: ${tokenAfter ? `still present under ${tokenAfter.key} (ERROR!)` : 'cleared'}`);
 					console.error(`[getApiData] Response body:`, errorMessage);
 				} else {
 					// No token was sent - this is expected for unauthenticated requests
@@ -91,7 +152,8 @@ export async function requestApi<ApiResult>(
 	body?: Object | undefined,
 ): Promise<IResultApi<ApiResult>> {
 	// Get token from localStorage for Authorization header
-	const token = typeof window !== 'undefined' ? localStorage.getItem("accessToken") : null;
+	const storedTokenInfo = getStoredToken();
+	const token = storedTokenInfo?.token ?? null;
 	
 	const headers: HeadersInit = {
 		'Accept': 'application/json',
@@ -101,7 +163,8 @@ export async function requestApi<ApiResult>(
 	// Add Authorization header if token exists
 	if (token) {
 		headers['Authorization'] = `Bearer ${token}`;
-		console.log(`[requestApi] Adding Authorization header for ${address}, token length: ${token.length}`);
+		const keyInfo = storedTokenInfo ? ` from ${storedTokenInfo.key}` : '';
+		console.log(`[requestApi] Adding Authorization header${keyInfo} for ${address}, token length: ${token.length}`);
 	} else {
 		console.warn(`[requestApi] No token found in localStorage for ${address}. localStorage keys:`, 
 			typeof window !== 'undefined' ? Object.keys(localStorage) : 'N/A');
