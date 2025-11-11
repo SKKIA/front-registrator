@@ -18,7 +18,7 @@ vi.mock('@/types/registrator/sdState', () => {
 
 
 describe("GetObjectApi", () => {
-    const mockId = "test-id-123";
+    const mockId = "0000001mC6rQ0#Ma@front-registrator";
     const mockObjectData = {
         name: "Подсобка 3",
         type: "fft",
@@ -45,18 +45,18 @@ describe("GetObjectApi", () => {
 
     it("должен вызывать getApi с правильным URL", async () => {
         // Arrange
-        (getApi as Mock).mockResolvedValue({status: "ok", data: mockObjectData});
+        (getApi as Mock).mockResolvedValue({status: "ok", data: {data: mockObjectData}});
 
         // Act
         await GetObjectApi(mockId);
 
         // Assert
-        expect(getApi).toHaveBeenCalledWith(`object/${mockId}`, undefined, undefined);
+        expect(getApi).toHaveBeenCalledWith(`object/${encodeURIComponent(mockId)}`, undefined, undefined);
     });
 
     it("должен возвращать объект со статусом 'ok' когда запрос успешен", async () => {
         // Arrange
-        (getApi as Mock).mockResolvedValue({status: "ok", data: mockObjectData});
+        (getApi as Mock).mockResolvedValue({status: "ok", data: {data: mockObjectData}});
 
         // Act
         const res = await GetObjectApi(mockId);
@@ -103,7 +103,7 @@ describe("GetObjectApi", () => {
 
     it("должен корректно преобразовывать данные объекта когда запрос успешен", async () => {
         // Arrange
-        (getApi as Mock).mockResolvedValue({status: "ok", data: mockObjectData});
+        (getApi as Mock).mockResolvedValue({status: "ok", data: {data: mockObjectData}});
         const mockMemoryState = "Ошибка монтирования";
         (SdStateFromDto as Mock).mockReturnValue(mockMemoryState);
 
@@ -131,7 +131,7 @@ describe("GetObjectApi", () => {
 
     it("должен вызывать SdStateFromDto с правильными данными", async () => {
         // Arrange
-        (getApi as Mock).mockResolvedValue({status: "ok", data: mockObjectData});
+        (getApi as Mock).mockResolvedValue({status: "ok", data: {data: mockObjectData}});
         (SdStateFromDto as Mock).mockReturnValue("Ошибка монтирования");
 
         // Act

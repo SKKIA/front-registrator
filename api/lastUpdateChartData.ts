@@ -29,7 +29,8 @@ export type GetLastUpdateDataApiResponse = number[];
  * }
  */
 export const GetLastUpdateDataApi: GetLastUpdateDataApi = async (object, segment, channel) => {
-	const res = await postApi<GetLastUpdateDataApiResponse>(`chart/latest_sensor_spectrum/${object.id}`, undefined, {
+	const encodedId = encodeURIComponent(object.id);
+	const res = await postApi<GetLastUpdateDataApiResponse>(`chart/latest_sensor_spectrum/${encodedId}`, undefined, {
 		chanel: channel,
 		segment: segment,
 		waveletFormat: object.type === "wavelet",

@@ -47,8 +47,9 @@ interface IGetObjectAdminApiResponse {
 }
 
 export const GetObjectAdminApi: GetObjectAdminApi = async (id) => {
+	const encodedId = encodeURIComponent(id);
 	const res = await getApi<IGetObjectAdminApiResponse>(
-		`admin/object/${id}`, undefined, undefined
+		`admin/object/${encodedId}`, undefined, undefined
 	);
 
 	if (!res.data || res.status !== "ok") {
@@ -81,8 +82,9 @@ type GetIdByMacApiResponse = {
 }
 
 export const GetIdByMacApi: GetIdByMacApi = async (mac: string) => {
+	const encodedMac = encodeURIComponent(mac);
 	const res = await getApi<GetIdByMacApiResponse>(
-		`admin/object/by_mac/${mac}`, undefined, undefined
+		`admin/object/by_mac/${encodedMac}`, undefined, undefined
 	);
 
 	if (!res.data || res.status !== "ok") {

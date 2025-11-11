@@ -15,5 +15,47 @@ interface IGetUserApi {
 	}>
 }
 
-export const GetUserApi: IGetUserApi = async () =>
-	await postApi<{ email: string, name: string, admin: boolean }>("user", undefined, undefined);
+export const GetUserApi: IGetUserApi = async () => {
+	// Check if token exists before making request
+	const token = typeof window !== 'undefined' ? localStorage.getItem("accessToken") : null;
+	if (!token) {
+		console.log("GetUserApi: No token found, returning unlogin status");
+		return {
+			status: 'unlogin' as IApiResponseStatus,
+			message: 'No token found',
+			data: undefined
+		};
+	}
+	
+	const response = await postApi<any>("user", undefined, undefined);
+	
+	// The backend returns { status, data, message } structure
+	// postApi returns { status, data, message } where data is the parsed JSON
+	// So we need to extract the data field from the response
+	if (response.status === 'ok' && response.data) {
+		// response.data is the UserInfoResponse object: { status, data: { email, name, admin }, message }
+		// We need to extract the inner data field
+		const userInfoResponse = response.data as any;
+		if (userInfoResponse.data) {
+			return {
+				status: response.status,
+				message: userInfoResponse.message || response.message,
+				data: userInfoResponse.data
+			};
+		}
+		// If the response structure is different, try to use response.data directly
+		if (userInfoResponse.email || userInfoResponse.name !== undefined) {
+			return {
+				status: response.status,
+				message: userInfoResponse.message || response.message,
+				data: userInfoResponse
+			};
+		}
+	}
+	
+	return {
+		status: response.status,
+		message: response.message,
+		data: undefined
+	};
+};

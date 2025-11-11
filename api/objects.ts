@@ -17,9 +17,9 @@ type IGetAllObjectsApiResponse = string[];
 
 
 export const GetAllObjectsApi: IGetAllObjectsApi = async () => {
-	const res = await getApi<IGetAllObjectsApiResponse>("objects");
+	const res = await getApi<{data: string[], status: string, message?: string}>("objects");
 
-	return {status: res.status, message: res.message, objects: res.data}
+	return {status: res.status, message: res.message, objects: Array.isArray(res.data?.data) ? res.data.data : []}
 };
 
 type IGetObjectApi = {
@@ -47,41 +47,45 @@ interface IGetObjectApiResponse {
 }
 
 export const GetObjectApi: IGetObjectApi = async (id) => {
-	const res = await getApi<IGetObjectApiResponse>(
-		`object/${id}`, undefined, undefined
+	const encodedId = encodeURIComponent(id);
+	const res = await getApi<{data: IGetObjectApiResponse, status: string, message?: string}>(
+		`object/${encodedId}`, undefined, undefined
 	);
 
-	if (!res.data) {
+	if (!res.data?.data) {
 		return {status: res.status, message: res.message,}
 	}
 
+	const objectData = res.data.data;
+
 	const state: IRegistratorState = {
-		isOnline: res.data.onlineState.online,
-		onlineUpdateTime: moment(res.data.onlineState.howLong)
+		isOnline: objectData.onlineState?.online ?? false,
+		onlineUpdateTime: moment(objectData.onlineState?.howLong ?? 0)
 	}
 
 	const object: IObject = {
 		id: id,
-		name: res.data.name,
+		name: objectData.name,
 		state: state,
-		type: res.data.type,
+		type: objectData.type,
 
-		comment: res.data.comment,
-		address: res.data.address,
-		memoryState: SdStateFromDto(res.data.memoryState),
-		periodCollectDate: res.data.periodCollectDate,
-		ratio: res.data.ratio,
+		comment: objectData.comment,
+		address: objectData.address,
+		memoryState: SdStateFromDto(objectData.memoryState),
+		periodCollectDate: objectData.periodCollectDate,
+		ratio: objectData.ratio,
 
-		measurementUnit: res.data.measurementUnit,
-		graphUpdateFrequency: res.data.graphUpdateFrequency,
+		measurementUnit: objectData.measurementUnit,
+		graphUpdateFrequency: objectData.graphUpdateFrequency,
 	}
 
 	return {status: res.status, message: res.message, object: object}
 };
 
 export async function UpdateObjectApi(object: IObject) {
+	const encodedId = encodeURIComponent(object.id);
 	const res = await putApi(
-		`object/${object.id}`,
+		`object/${encodedId}`,
 		undefined, {
 			name: object.name,
 			comment: object.comment,

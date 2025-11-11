@@ -29,10 +29,49 @@ type IResultApi<T> = {
 	message?: IApiResponseMessage,
 }
 export const getApiData = async <T>({back_api_site, RequestInit}: IProps): Promise<IResultApi<T>> => {
+	// Track if Authorization header was sent for this request
+	let authHeaderSent = false;
+	if (RequestInit?.headers) {
+		if (RequestInit.headers instanceof Headers) {
+			authHeaderSent = RequestInit.headers.has('Authorization');
+		} else if (Array.isArray(RequestInit.headers)) {
+			authHeaderSent = RequestInit.headers.some(([key]) => key.toLowerCase() === 'authorization');
+		} else if (typeof RequestInit.headers === 'object') {
+			authHeaderSent = 'Authorization' in RequestInit.headers;
+		}
+	}
+	
 	try {
 		const res = await fetch(back_api_site, RequestInit);
-		if (!res.ok)
-			return {data: undefined, status: res.status == 401 ? 'unlogin' : 'error', message: await res.text()}
+		if (!res.ok) {
+			const responseText = await res.text();
+			let errorMessage: string;
+			try {
+				const errorJson = JSON.parse(responseText);
+				errorMessage = errorJson.message || errorJson.status || responseText;
+			} catch {
+				errorMessage = responseText || "Unknown error";
+			}
+			
+			// Only clear token on 401 if Authorization header was sent (token was invalid)
+			// Don't clear token if no token was sent (user not logged in yet)
+			if (res.status === 401 && typeof window !== 'undefined') {
+				if (authHeaderSent) {
+					// Token was sent but rejected - invalid token, clear it
+					const tokenBefore = localStorage.getItem("accessToken");
+					const tokenLength = tokenBefore ? tokenBefore.length : 0;
+					localStorage.removeItem("accessToken");
+					const tokenAfter = localStorage.getItem("accessToken");
+					console.error(`[getApiData] 401 Unauthorized: Token was rejected by server for ${back_api_site}`);
+					console.error(`[getApiData] Token before: ${tokenBefore ? `present (length: ${tokenLength})` : 'missing'}, after clear: ${tokenAfter ? 'still present (ERROR!)' : 'cleared'}`);
+					console.error(`[getApiData] Response body:`, errorMessage);
+				} else {
+					// No token was sent - this is expected for unauthenticated requests
+					console.debug(`[getApiData] 401 Unauthorized: No token was sent for ${back_api_site} (expected for unauthenticated requests)`);
+				}
+			}
+			return {data: undefined, status: res.status == 401 ? 'unlogin' : 'error', message: errorMessage}
+		}
 
 		let json = {} as T;
 		const text = await res.text();
@@ -51,18 +90,34 @@ export async function requestApi<ApiResult>(
 	queue?: { [key: string]: string } | undefined,
 	body?: Object | undefined,
 ): Promise<IResultApi<ApiResult>> {
+	// Get token from localStorage for Authorization header
+	const token = typeof window !== 'undefined' ? localStorage.getItem("accessToken") : null;
+	
+	const headers: HeadersInit = {
+		'Accept': 'application/json',
+		'Content-Type': 'application/json'
+	};
+	
+	// Add Authorization header if token exists
+	if (token) {
+		headers['Authorization'] = `Bearer ${token}`;
+		console.log(`[requestApi] Adding Authorization header for ${address}, token length: ${token.length}`);
+	} else {
+		console.warn(`[requestApi] No token found in localStorage for ${address}. localStorage keys:`, 
+			typeof window !== 'undefined' ? Object.keys(localStorage) : 'N/A');
+	}
+	
+	const requestInit: RequestInit = {
+		method: method,
+		cache: "no-store",
+		credentials: 'include',
+		body: body ? JSON.stringify(body) : undefined,
+		headers: headers,
+	};
+	
 	return getApiData({
 		back_api_site: BACK_API_SITE + address + ((queue === undefined) ? "" : "?" + getApiQueue(queue)),
-		RequestInit: {
-			method: method,
-			cache: "no-store",
-			credentials: 'include',
-			body: JSON.stringify(body),
-			headers: {
-				'Accept': 'application/json',
-				'Content-Type': 'application/json'
-			},
-		}
+		RequestInit: requestInit
 	})
 }
 

@@ -46,8 +46,9 @@ export default function Page() {
 
     const loadCharts = async () => {
         setIsLoadingCharts(true);
+        const encodedObjectId = encodeURIComponent(objectId);
         const res = await getApi<ChartLite[]>(
-            `user_charts/${objectId}`
+            `user_charts/${encodedObjectId}`
         );
         if (res.status === "ok") {
             setCharts(res.data!)
@@ -79,7 +80,7 @@ export default function Page() {
     }
 
     if (toLogin || toLogin1) return redirect(AUTHORIZATION_SITE)
-    if (toStatisticsId) return  redirect(`${STATISTICS_SITE}/${toStatisticsId}`)
+    if (toStatisticsId) return  redirect(`${STATISTICS_SITE}/${encodeURIComponent(toStatisticsId)}`)
     if (isLoadingObjects || objectIds.length === 0) return "loading objects";
     return (
         <main className="flex flex-col w-full px-5 md:px-[100px]">

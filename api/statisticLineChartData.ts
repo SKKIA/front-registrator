@@ -26,7 +26,8 @@ export const GetStatisticsLineDataApi: GetStatisticsLineDataApi = async (
 	dateInterval
 ) => {
 
-	const res = await postApi<GetStatisticsLineDataApiApiResponse>(`chart/get_sensor_statistics/${object.id}`, undefined, {
+	const encodedId = encodeURIComponent(object.id);
+	const res = await postApi<GetStatisticsLineDataApiApiResponse>(`chart/get_sensor_statistics/${encodedId}`, undefined, {
 		chanel: channel,
 		segment: intervalsCategoryOptionsKey,
 		interval: object.type == "fft" ? parseInt(intervalsOptionsKey) : intervalsOptionsKey,

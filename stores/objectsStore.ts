@@ -21,7 +21,7 @@ class ObjectsStore {
 			return "Not authenticated"
 		const res = await GetAllObjectsApi();
 
-		if (res.status == "ok" && res.objects) {
+		if (res.status == "ok" && res.objects && Array.isArray(res.objects)) {
 			this._objects = res.objects.map(o => {
 				return {id: o.toString(), loaded: false, data: undefined}
 			});

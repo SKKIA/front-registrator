@@ -35,12 +35,16 @@ describe("UpdateObjectApi server", async () => {
         // Arrange
         const client = await createAuthedClient();
         const existingObjectId = process.env.TEST_EXISTING_OBJECT_ID;
+        if (!existingObjectId) {
+            throw new Error("TEST_EXISTING_OBJECT_ID environment variable is not set");
+        }
+        const encodedId = encodeURIComponent(existingObjectId);
 
-        const objectBefore = await client.get(BACK_API_SITE + `object/${existingObjectId}`);
+        const objectBefore = await client.get(BACK_API_SITE + `object/${encodedId}`);
         expect(objectBefore.status).toEqual(200);
 
         // Act
-        const updateRes = await client.put(BACK_API_SITE + `object/${existingObjectId}`, {
+        const updateRes = await client.put(BACK_API_SITE + `object/${encodedId}`, {
             name: mockObject.name,
             comment: mockObject.comment,
             address: mockObject.address,
@@ -54,7 +58,7 @@ describe("UpdateObjectApi server", async () => {
         expect(updateRes.status).toEqual(200);
 
         //Assert
-        const objectAfter = await client.get(BACK_API_SITE + `object/${existingObjectId}`);
+        const objectAfter = await client.get(BACK_API_SITE + `object/${encodedId}`);
         expect(objectBefore.status).toEqual(200);
         const { id, state, ...expectedMock } = mockObject;
         expect(objectAfter.data).toMatchObject({
@@ -64,7 +68,7 @@ describe("UpdateObjectApi server", async () => {
         })
 
         // Restore Object
-        const restoreRes = await client.put(BACK_API_SITE + `object/${existingObjectId}`, {
+        const restoreRes = await client.put(BACK_API_SITE + `object/${encodedId}`, {
             name: objectBefore.data.name,
             comment: objectBefore.data.comment,
             address: objectBefore.data.address,

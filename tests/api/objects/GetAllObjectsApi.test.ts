@@ -20,7 +20,7 @@ describe("GetAllObjectsApi", ()=>{
 
     it("Если мы вызываем метод получения всех объектов, то запрос будет с адресом `objects`, без queue и body", async ()=>{
         // Arrange
-        (getApi as Mock).mockResolvedValue({status: "ok", data: []});
+        (getApi as Mock).mockResolvedValue({status: "ok", data: {data: []}});
 
         // Act
         await GetAllObjectsApi();
@@ -31,7 +31,7 @@ describe("GetAllObjectsApi", ()=>{
 
     it("Если статус запроса `ok`, то вернётся `ok`", async ()=>{
         // Arrange
-        (getApi as Mock).mockResolvedValue({status: "ok", data: []});
+        (getApi as Mock).mockResolvedValue({status: "ok", data: {data: []}});
 
         // Act
         const res = await GetAllObjectsApi();
@@ -43,7 +43,7 @@ describe("GetAllObjectsApi", ()=>{
     it("Если статус запроса `ok`, то вернуться id объектов", async ()=>{
         // Arrange
         const objects = [123, 1234, 12345, 12];
-        (getApi as Mock).mockResolvedValue({status: "ok", data: objects});
+        (getApi as Mock).mockResolvedValue({status: "ok", data: {data: objects}});
 
         // Act
         const res = await GetAllObjectsApi();
@@ -54,7 +54,7 @@ describe("GetAllObjectsApi", ()=>{
 
     it("Если статус запроса `unlogin`, то вернётся `unlogin`", async ()=>{
         // Arrange
-        (getApi as Mock).mockResolvedValue({status: "unlogin", data: []});
+        (getApi as Mock).mockResolvedValue({status: "unlogin", data: null});
 
         // Act
         const res = await GetAllObjectsApi();
@@ -65,7 +65,7 @@ describe("GetAllObjectsApi", ()=>{
 
     it("Если статус запроса `error`, то вернётся `error` и пробросит сообщение об ошибке", async ()=>{
         // Arrange
-        (getApi as Mock).mockResolvedValue({status: "error", data: [], message: "testMessage"});
+        (getApi as Mock).mockResolvedValue({status: "error", data: null, message: "testMessage"});
 
         // Act
         const res = await GetAllObjectsApi();

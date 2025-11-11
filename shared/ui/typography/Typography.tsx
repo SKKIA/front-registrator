@@ -40,7 +40,8 @@ export function Typography(props: ITypographyProps) {
 				bold,
 				italic,
 				underline,
-			} = props;
+				...cleanOther
+			} = other;
 			return <p
 				className={
 					(bold ? 'font-bold ' : '') +
@@ -48,7 +49,7 @@ export function Typography(props: ITypographyProps) {
 					(underline ? 'underline ' : '') +
 					" text-[18px] " + className
 				}
-				{...other}
+				{...cleanOther}
 			>
 				{children}
 			</p>

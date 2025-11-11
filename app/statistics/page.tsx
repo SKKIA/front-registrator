@@ -16,6 +16,6 @@ export default function Page() {
 	}, [isLoadingObjects, objectIds])
 
 	if (toLogin) return redirect(AUTHORIZATION_SITE)
-	if (redirectId) return redirect(STATISTICS_SITE + `/${redirectId}`)
+	if (redirectId) return redirect(STATISTICS_SITE + `/${encodeURIComponent(redirectId)}`)
 	return <Typography size="h1">Загрузка</Typography>
 }

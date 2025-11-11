@@ -17,9 +17,13 @@ describe("GetObjectApi server", async () => {
         // Arrange
         const client = await createAuthedClient();
         const existingObjectId = process.env.TEST_EXISTING_OBJECT_ID;
+        if (!existingObjectId) {
+            throw new Error("TEST_EXISTING_OBJECT_ID environment variable is not set");
+        }
 
         // Act
-        const res = await client.get(BACK_API_SITE + `object/${existingObjectId}`);
+        const encodedId = encodeURIComponent(existingObjectId);
+        const res = await client.get(BACK_API_SITE + `object/${encodedId}`);
 
         // Assert
         expect(res.status).toEqual(200);
@@ -47,7 +51,7 @@ describe("GetObjectApi server", async () => {
         const nonExistentId = "non-existent-id-12345";
 
         // Act & Assert
-        await expect(client.get(BACK_API_SITE + `object/${nonExistentId}`))
+        await expect(client.get(BACK_API_SITE + `object/${encodeURIComponent(nonExistentId)}`))
             .rejects
             .toThrow("Request failed with status code 404");
     });

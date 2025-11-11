@@ -1,6 +1,6 @@
 export const INFO_SITE = "https://skkia.ru/predictor.php"
 export const pay_site = "https://skkia.ru/"
-export const BACK_API_SITE = 'https://app.skkia.ru/api/'
+export const BACK_API_SITE = 'http://localhost:8080/api/'
 
 export const PROFILE_SITE = "/profile"
 export const LANDING_PAGE = "/land/1"

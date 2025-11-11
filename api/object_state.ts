@@ -15,8 +15,9 @@ interface GetAllObjectsApiResponse {
 }
 
 export const get_checker_state: GetObjectStateApi = async (id) => {
+	const encodedId = encodeURIComponent(id);
 	const res = await getApi<GetAllObjectsApiResponse>(
-		`object/state_for_neural_network/${id}`
+		`object/state_for_neural_network/${encodedId}`
 	);
 	if (res.status == 'ok') {
 		userStore.updateLastCheck();

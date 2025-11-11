@@ -16,7 +16,15 @@ class UserStore {
 
   constructor() {
     makeAutoObservable(this);
-    this.initializeStore();
+    // Only initialize if we have a token (user might be logged in from previous session)
+    if (typeof window !== 'undefined' && localStorage.getItem("accessToken")) {
+      this.initializeStore();
+    } else {
+      runInAction(() => {
+        this.isLoading = false;
+        this.clearUser();
+      });
+    }
   }
 
   reloadUser = this.initializeStore;
@@ -33,11 +41,20 @@ class UserStore {
           };
           this.isAuthenticated = true;
         } else {
-          this.clearUser();
+          // Only clear user if we got unlogin status (token was invalid)
+          // Don't clear on error if token might still be valid
+          if (res.status === 'unlogin') {
+            this.clearUser();
+          }
         }
       });
     } catch (error) {
-      runInAction(() => this.clearUser());
+      runInAction(() => {
+        // On error, check if token still exists
+        if (typeof window !== 'undefined' && !localStorage.getItem("accessToken")) {
+          this.clearUser();
+        }
+      });
     } finally {
       runInAction(() => {
         this.isLoading = false;
@@ -48,6 +65,15 @@ class UserStore {
   async loadUser(login: string, password: string) {
     const res = await LoginApi(login, password);
     if (res.status === "ok") {
+      // Verify token was saved before making authenticated request
+      if (typeof window !== 'undefined') {
+        const token = localStorage.getItem("accessToken");
+        if (!token) {
+          console.error("Token was not saved after login!");
+          return { status: 'error', message: 'Token was not saved after login' } as any;
+        }
+        console.log("Token verified in localStorage before initializeStore");
+      }
       await this.initializeStore();
     }
     return res;

@@ -45,7 +45,7 @@ describe("UpdateObjectApi", () => {
 
         // Assert
         expect(putApi).toHaveBeenCalledWith(
-            `object/${mockObject.id}`,
+            `object/${encodeURIComponent(mockObject.id)}`,
             undefined,
             {
                 name: mockObject.name,
