@@ -1,9 +1,6 @@
 import {BACK_API_SITE} from "@/config/links";
 import {type NextRequest} from 'next/server';
 import axios from 'axios';
-import * as https from "node:https";
-import path from "node:path";
-import {readFileSync} from "node:fs";
 import {withCache} from "@/helpers/withCache";
 import {GetAuthCookieCacheTTl, GetConfigFromBackendCacheTTl} from "@/config/times";
 
@@ -11,12 +8,9 @@ const username = process.env.AUTH_LOGIN;
 const password = process.env.AUTH_PASSWORD;
 
 
-const certPath = path.join(process.cwd(), 'certs', 'full-chain.pem');
-
-const httpsAgent = new https.Agent({
-	ca: readFileSync(certPath),
-	rejectUnauthorized: true,
-});
+const httpsAgent = process.env.NODE_ENV === 'development'
+	? new (require('node:https').Agent)({rejectUnauthorized: false})
+	: undefined;
 
 const GetAuthCookie = async () => {
 
@@ -28,7 +22,7 @@ const GetAuthCookie = async () => {
 			headers: {
 				'Content-Type': 'application/json',
 			},
-			httpsAgent: httpsAgent,
+			httpsAgent,
 			withCredentials: true,
 		}
 	);
@@ -49,7 +43,7 @@ const GetConfigFromBackend = async (typeName: string) => {
 	const response = await axios.get(
 		BACK_API_SITE + `config/admin/type/${typeName}`,
 		{
-			httpsAgent: httpsAgent,
+			httpsAgent,
 			headers: {
 				'Content-Type': 'application/json',
 				'Accept': '*/*',

@@ -1,6 +1,12 @@
 export const INFO_SITE = "https://skkia.ru/predictor.php"
 export const pay_site = "https://skkia.ru/"
-export const BACK_API_SITE = 'http://localhost:8080/api/'
+const DEFAULT_BACK_API = 'http://localhost:8080/api/';
+
+const normalizeBaseUrl = (url: string) => url.endsWith('/') ? url : `${url}/`;
+
+export const BACK_API_SITE = normalizeBaseUrl(
+	process.env.NEXT_PUBLIC_API_BASE_URL ?? DEFAULT_BACK_API
+);
 
 export const PROFILE_SITE = "/profile"
 export const LANDING_PAGE = "/land/1"
