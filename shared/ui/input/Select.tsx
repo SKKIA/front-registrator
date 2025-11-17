@@ -39,6 +39,15 @@ const SelectInput = ({
 	const [selectIsOpen, setSelectIsOpen] = useState(false);
 	const [value, setValue] = useState(initValue);
 
+	useEffect(() => {
+		if (!initValue) {
+			return;
+		}
+		if (value?.value !== initValue.value || value?.label !== initValue.label) {
+			setValue(initValue);
+		}
+	}, [initValue, value?.label, value?.value]);
+
 	const handleSelect = (option: ISelectOption) => {
 		if (autoSetOnSelect)
 			setValue(option);

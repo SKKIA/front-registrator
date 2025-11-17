@@ -12,6 +12,7 @@ import ErrorMessage from "@/shared/message/error";
 export default function RegisterWidget() {
 
   const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [passwordConfirm, setPasswordConfirm] = useState("");
   const [errorText, setErrorText] = useState<string>();
@@ -26,7 +27,7 @@ export default function RegisterWidget() {
       setErrorText("Пароли не совпадают");
       return
     }
-    const state = await registerUser(username, password)
+    const state = await registerUser(username, email, password)
     if (state != "ok") {
       if (state == "RegisterApi: registration failed with an error: creation of a new user failed") {
         setErrorText("Произошла ошибка, вероятно логин занят");
@@ -47,6 +48,9 @@ export default function RegisterWidget() {
       <div className={"flex flex-col gap-2 text-left"}>
         <TextInput labelText="Логин" className=" " data-testid="username-input"
                    onChange={e => setUsername(e.target.value)}/>
+        <TextInput labelText="Email" className=" " data-testid="email-input"
+                   type="email"
+                   onChange={e => setEmail(e.target.value)}/>
         <PasswordInput labelText="Пароль" className=" " data-testid="password-input"
                        onChange={e => setPassword(e.target.value)}/>
         <PasswordInput labelText="Подтверждение пароля" className=" " data-testid="password-repeat-input"

@@ -59,14 +59,14 @@ export const LoginApi: ILoginApi = async (login, password) => {
 };
 
 type IRegisterApi = {
-	(login: string, password: string): Promise<{ status: IApiResponseStatus, message?: IApiResponseMessage, }>
+	(login: string, email: string, password: string): Promise<{ status: IApiResponseStatus, message?: IApiResponseMessage, }>
 };
 
-export const RegisterApi: IRegisterApi = async (login, password) => {
+export const RegisterApi: IRegisterApi = async (login, email, password) => {
 	const res = await postApi<AuthResponse>(
 		"register",
 		undefined,
-		{username: login, password: password}
+		{username: login, email: email, password: password}
 	);
 	
 	console.log("Register response:", { 

@@ -36,12 +36,13 @@ export function Typography(props: ITypographyProps) {
 		case 'h6':
 			return <h6 className='font-semibold text-xl' {...other}>{children}</h6>
 		case 'p':
+			const paragraphProps = props as ITypographyParagraphProps;
 			const {
 				bold,
 				italic,
 				underline,
 				...cleanOther
-			} = other;
+			} = paragraphProps;
 			return <p
 				className={
 					(bold ? 'font-bold ' : '') +
