@@ -8,8 +8,9 @@ import {useEffect, useState} from "react";
 import {redirect} from "next/navigation";
 import {AUTHORIZATION_SITE} from "@/config/links";
 import SimpleLoader from "@/shared/ui/loader/Simple";
+import {observer} from "mobx-react-lite"
 
-export default function Page() {
+function Page() {
 
   useEffect(() => {
     userStore.reloadUser();
@@ -53,3 +54,5 @@ export default function Page() {
     </main>
   )
 }
+
+export default observer(Page);

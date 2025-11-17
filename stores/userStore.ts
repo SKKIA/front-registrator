@@ -32,6 +32,7 @@ class UserStore {
             isAdmin: res.data.admin
           };
           this.isAuthenticated = true;
+          console.log(this.user)
         } else {
           this.clearUser();
         }
