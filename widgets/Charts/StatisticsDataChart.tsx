@@ -53,7 +53,8 @@ export default function StatisticsDataChart({objectId}: { objectId: string }) {
 			_settings.intervalsCategoryOptionsKey,
 			_settings.intervalsOptionsKey,
 			_settings.chanel,
-			[dateInterval[0], dateInterval[1]]
+			[dateInterval[0], dateInterval[1]],
+			_settings.disableCompression ?? false
 		);
 
 		if (res.status !== "ok" || !res.data) {
@@ -86,7 +87,8 @@ export default function StatisticsDataChart({objectId}: { objectId: string }) {
 			_settings.getDateInterval === settings.getDateInterval &&
 			_settings.chanel === settings.chanel &&
 			_settings.intervalsCategoryOptionsKey === settings.intervalsCategoryOptionsKey &&
-			_settings.intervalsOptionsKey === settings.intervalsOptionsKey
+			_settings.intervalsOptionsKey === settings.intervalsOptionsKey &&
+			_settings.disableCompression === settings.disableCompression
 		) {
 			return;
 		}

@@ -17,6 +17,15 @@ class ObjectsStore {
 	}
 
 	loadObjects = async () => {
+		// Wait for userStore to finish initializing before checking authentication
+		// This prevents false "Not authenticated" on page reload
+		let attempts = 0;
+		const maxAttempts = 100; // 5 seconds max wait
+		while (this.userStore.isLoading && attempts < maxAttempts) {
+			await new Promise(resolve => setTimeout(resolve, 50));
+			attempts++;
+		}
+		
 		if (!this.userStore.isAuthenticated)
 			return "Not authenticated"
 		const res = await GetAllObjectsApi();
@@ -32,6 +41,14 @@ class ObjectsStore {
 	}
 
 	updateObject = async (object: IObject) => {
+		// Wait for userStore to finish initializing before checking authentication
+		let attempts = 0;
+		const maxAttempts = 100; // 5 seconds max wait
+		while (this.userStore.isLoading && attempts < maxAttempts) {
+			await new Promise(resolve => setTimeout(resolve, 50));
+			attempts++;
+		}
+		
 		if (!this.userStore.isAuthenticated)
 			return "unlogin"
 		const res = await UpdateObjectApi(object);
@@ -42,6 +59,14 @@ class ObjectsStore {
 	}
 
 	loadObject = async (id: string) => {
+		// Wait for userStore to finish initializing before checking authentication
+		let attempts = 0;
+		const maxAttempts = 100; // 5 seconds max wait
+		while (this.userStore.isLoading && attempts < maxAttempts) {
+			await new Promise(resolve => setTimeout(resolve, 50));
+			attempts++;
+		}
+		
 		if (!this.userStore.isAuthenticated)
 			return "unlogin"
 

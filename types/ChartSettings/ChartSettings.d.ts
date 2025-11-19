@@ -16,6 +16,7 @@ export type IStatisticsLineSettingsDTO = {
     intervalsCategoryOptionsKey: string;
     intervalsOptionsKey: string;
     dateInterval: [RelativeDate, RelativeDate];
+    disableCompression?: boolean;
 }
 
 export type IStatisticsLineSettings = {
@@ -23,6 +24,7 @@ export type IStatisticsLineSettings = {
     intervalsCategoryOptionsKey: string;
     intervalsOptionsKey: string;
     getDateInterval: () => [Moment, Moment];
+    disableCompression?: boolean;
 }
 
 

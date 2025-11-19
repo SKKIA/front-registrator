@@ -4,7 +4,7 @@ import moment from "moment";
 import {userStore} from "@/stores";
 
 type GetStatisticsLineDataApi = {
-	(object: IObject, intervalsCategoryOptionsKey: string, intervalsOptionsKey: string, channel: number, dateInterval: [moment.Moment, moment.Moment]):
+	(object: IObject, intervalsCategoryOptionsKey: string, intervalsOptionsKey: string, channel: number, dateInterval: [moment.Moment, moment.Moment], disableCompression?: boolean):
 		Promise<{
 			status: IApiResponseStatus,
 			message?: IApiResponseMessage,
@@ -23,7 +23,8 @@ export const GetStatisticsLineDataApi: GetStatisticsLineDataApi = async (
 	intervalsCategoryOptionsKey,
 	intervalsOptionsKey,
 	channel,
-	dateInterval
+	dateInterval,
+	disableCompression = false
 ) => {
 
 	const encodedId = encodePathSegment(object.id);
@@ -33,6 +34,7 @@ export const GetStatisticsLineDataApi: GetStatisticsLineDataApi = async (
 		interval: object.type == "fft" ? parseInt(intervalsOptionsKey) : intervalsOptionsKey,
 		from: dateInterval[0].toISOString(),
 		to: dateInterval[1].toISOString(),
+		disableCompression,
 	})
 
 	if (res.status !== "ok" || !res.data) {

@@ -24,6 +24,7 @@ const WaveletSettingsDTO: IStatisticsLineChartObjectConfigDTO = {
 		intervalsCategoryOptionsKey: "decompositionQuantile",
 		intervalsOptionsKey: "ОУ",
 		dateInterval: ["one_day_ago", "now"],
+		disableCompression: false,
 	},
 	intervalsOptions: [
 		{intervalsCnt: 7, key: "decompositionQuantile", label: "СКЗ"}
@@ -53,6 +54,7 @@ const fftSettingsDTO: IStatisticsLineChartObjectConfigDTO = {
 		intervalsCategoryOptionsKey: "16iv",
 		intervalsOptionsKey: "0",
 		dateInterval: ["one_day_ago", "now"],
+		disableCompression: false,
 	},
 	intervalsOptions: [
 		{intervalsCnt: 16, key: "16iv", label: "16 интервалов"},
@@ -322,6 +324,7 @@ const CheckerSettingsDTO: IStatisticsLineChartObjectConfigDTO = {
 		intervalsCategoryOptionsKey: "signalRms",
 		intervalsOptionsKey: "0",
 		dateInterval: ["one_day_ago", "now"],
+		disableCompression: false,
 	},
 	intervalsOptions: [
 		{intervalsCnt: 1, key: "signalRms", label: "среднеквадратичное значение сигнала"},
