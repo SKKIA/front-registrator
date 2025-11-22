@@ -5,7 +5,7 @@ import {objectsStore} from "@/stores";
 import {useEffect, useState} from "react";
 import {DeviceParameters} from "@/entities/ObjectInfoCards/DeviceParameters";
 import {IObject} from "@/types/registrator/Object";
-import {redirect} from "next/navigation";
+import {useRouter} from "next/navigation";
 import {AUTHORIZATION_SITE} from "@/config/links";
 import Image from "next/image";
 import useObjects from "@/helpers/hooks/useObject";
@@ -16,6 +16,7 @@ export default function Page() {
 	const [selectedId, setSelectedId] = useState<string>();
 	const [selectedObject, setSelectedObject] = useState<IObject>();
 	const [toLogin, setToLogin] = useState(false);
+	const router = useRouter();
 
 	const loadObject = async () => {
 		if (!selectedId)
@@ -45,7 +46,12 @@ export default function Page() {
 		loadObject()
 	}, [selectedId])
 
-	if (toLogin || toLogin1) return redirect(AUTHORIZATION_SITE)
+	if (toLogin || toLogin1) {
+		console.log("Redirecting to login page from profile page");
+		console.log(`toLogin: ${toLogin}, toLogin1: ${toLogin1}`);
+		router.push(AUTHORIZATION_SITE)
+	}
+
 	if (isLoadingObjects || objectIds.length == 0) return "loading objects"
 	return <main data-testid="objects-page" className={"flex row justify-between px-10 md:px-[100px] w-full h-full"}>
 		<div className="w-max">

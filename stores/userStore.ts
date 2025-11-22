@@ -19,10 +19,13 @@ class UserStore {
     this.initializeStore();
   }
 
-  reloadUser = this.initializeStore;
+  async loadUser() {
 
-  private async initializeStore() {
     try {
+      runInAction(() => {
+        this.isLoading = true;
+        this.clearUser();
+      })
       const res = await GetUserApi();
 
       runInAction(() => {
@@ -32,7 +35,6 @@ class UserStore {
             isAdmin: res.data.admin
           };
           this.isAuthenticated = true;
-          console.log(this.user)
         } else {
           this.clearUser();
         }
@@ -46,7 +48,11 @@ class UserStore {
     }
   }
 
-  async loadUser(login: string, password: string) {
+  private async initializeStore() {
+    this.loadUser();
+  }
+
+  async loginUser(login: string, password: string) {
     const res = await LoginApi(login, password);
     if (res.status === "ok") {
       await this.initializeStore();

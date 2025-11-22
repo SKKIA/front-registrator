@@ -5,7 +5,7 @@ import {CButton} from "@/shared/ui/button";
 import Link from "next/link";
 import {LogOutApi} from "@/api/login";
 import {useEffect, useState} from "react";
-import {redirect} from "next/navigation";
+import { useRouter } from 'next/navigation'
 import {AUTHORIZATION_SITE} from "@/config/links";
 import SimpleLoader from "@/shared/ui/loader/Simple";
 import {observer} from "mobx-react-lite"
@@ -13,10 +13,11 @@ import {observer} from "mobx-react-lite"
 function Page() {
 
   useEffect(() => {
-    userStore.reloadUser();
+    userStore.loadUser();
   }, [])
 
   const [redirectToLogin, setRedirectToLogin] = useState(false);
+  const router = useRouter()
 
   const LogOut = async () => {
     await LogOutApi();
@@ -28,7 +29,8 @@ function Page() {
   }
 
   if (redirectToLogin || !userStore.isAuthenticated) {
-    return redirect(AUTHORIZATION_SITE)
+    console.log("Redirecting to login page from profile page");
+    router.push(AUTHORIZATION_SITE)
   }
 
   return (

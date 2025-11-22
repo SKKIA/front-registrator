@@ -22,7 +22,7 @@ export default function LoginWidget() {
   }, [doRedirect])
 
   const onSubmit = async () => {
-    const state = await userStore.loadUser(username, password);
+    const state = await userStore.loginUser(username, password);
     if (state.status == "ok") {
       setErrorText(undefined)
       setDoRedirect(true)

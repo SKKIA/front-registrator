@@ -6,7 +6,7 @@ export const registerUser = async (username: string, password: string) => {
 	if (registerState.status != "ok") {
 		return "RegisterApi: " + registerState.message;
 	}
-	const loginState = await userStore.loadUser(username, password);
+	const loginState = await userStore.loginUser(username, password);
 	if (loginState.status != "ok") {
 		return "LoginApi: " + loginState.message;
 	}
