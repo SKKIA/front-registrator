@@ -1,6 +1,6 @@
 export const INFO_SITE = "https://skkia.ru/predictor.php"
 export const pay_site = "https://skkia.ru/"
-const DEFAULT_BACK_API = 'https://bkmz.pro/api/';
+const DEFAULT_BACK_API = 'https://app.skkia.ru/api/';
 
 const normalizeBaseUrl = (url: string) => url.endsWith('/') ? url : `${url}/`;
 
