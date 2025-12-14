@@ -6,6 +6,7 @@ on:
   push:
     branches:
       - main
+      - new_api
  
 jobs:
   deploy:
@@ -29,7 +30,7 @@ jobs:
  
       - name: Deploy to my server
         env:
-          HOST: 212.60.21.96
+          HOST: 188.225.39.133
           USERNAME: root
           TARGET_DIR: ~/front-registrator
           APP_NAME: front-registrator
