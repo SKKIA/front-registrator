@@ -30,5 +30,10 @@ export default class ObjectsPage {
   async isDeviceParametersVisible() {
     return await this.deviceParameters.isVisible().catch(() => false);
   }
-}
 
+  async selectObjectByIndex(index: number) {
+    const options = this.select.locator('option');
+    const option = options.nth(index);
+    await option.click();
+  }
+}

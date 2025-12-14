@@ -27,5 +27,22 @@ test.describe('Страница объектов (e2e)', () => {
     await expect(objectsPage.deviceParameters).toBeVisible({timeout: 5000});
   });
 
-});
+  test('Проверка редиректа на страницу авторизации при отсутствии авторизации', async ({page}) => {
+    const loginPage = new LoginPage(page);
+    await loginPage.goto();
 
+    // Не вводим данные для входа и проверяем редирект
+    await expect(page).toHaveURL(/\/auth/);
+  });
+
+  test('Проверка отображения параметров устройства при выборе объекта', async ({page}) => {
+    await objectsPage.waitForLoaded();
+
+    // Выбираем первый объект из списка
+    await objectsPage.selectObjectByIndex(0);
+
+    // Проверяем, что параметры устройства отображаются
+    await expect(objectsPage.deviceParameters).toBeVisible();
+  });
+
+});

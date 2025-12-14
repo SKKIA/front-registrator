@@ -11,7 +11,7 @@ const useObjects: IUseObject = () => {
 
   const loadObjects = useCallback(async () => {
     const res = await objectsStore.loadObjects();
-    if (res === "Not authenticated") {
+    if (res === "unlogin") {
       return {objectIds: [], toLoginPage: true};
     } else {
       const ids = objectsStore.objects.map((t) => t.id);
