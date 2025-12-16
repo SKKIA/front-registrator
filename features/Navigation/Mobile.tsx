@@ -17,6 +17,7 @@ export function MobileNavigation({links}: { links: ILink[] }) {
 						<path d="M4 7H26M4 15H26M4 23H26" stroke="#212529" strokeWidth="2"/>
 					</svg>
 				</button>
+				{openMenu && (
 				<div
 					onClick={() => setOpenMenu(!openMenu)}
 					className={`transition origin-right ease-linear delay-300 absolute right-0 top-14 h-full z-10 w-full bg-white px-[12px] pt-[20px] ${openMenu ? ' scale-x-100' : 'scale-x-0'}`}>
@@ -27,7 +28,7 @@ export function MobileNavigation({links}: { links: ILink[] }) {
 							</CLink>
 						)
 					})}
-				</div>
+				</div> )}
 			</div>
 		</nav>
 	);

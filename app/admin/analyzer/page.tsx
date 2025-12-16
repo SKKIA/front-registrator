@@ -14,7 +14,7 @@ export default function AdminMainPage() {
 
 	return <main className="flex flex-col container mx-24 pt-[40px]">
 		<Typography size={"h1"}> Анализатор устройств </Typography>
-		<div className="content mt-10">
+		<div className="content mt-10 fit-content-width">
 			<CustomTable />
 		</div>
 	</main>
