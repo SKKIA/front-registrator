@@ -1,6 +1,6 @@
 "use client"
 import { isMobile } from 'react-device-detect';
-import React, { useState, useEffect } from "react"; // Импортируем хуки
+import React, { useState, useEffect } from "react";
 import { ILink } from "@/features/Navigation/types";
 import { InlineNavigation } from "@/features/Navigation/Inline";
 import { MobileNavigation } from "@/features/Navigation/Mobile";
