@@ -14,6 +14,8 @@ export type IObject = {
 
 	measurementUnit: string;
 	graphUpdateFrequency: number; // seconds
+	channelCount: number;
+	intervalCount: number;
 }
 
 export const IObjectKeyToRussianLabel: { [key in keyof IObject]: string } = {
@@ -30,4 +32,6 @@ export const IObjectKeyToRussianLabel: { [key in keyof IObject]: string } = {
 
 	measurementUnit: "Единицы измерения",
 	graphUpdateFrequency: "Частота обновления графика",
+	channelCount: "Количество каналов",
+	intervalCount: "Количество интервалов",
 };

@@ -44,6 +44,8 @@ interface IGetObjectApiResponse {
 	"ratio": number, // 10,
 	"measurementUnit": string, // "Вт",
 	"graphUpdateFrequency": number, // 30
+	"channelCount"?: number,
+	"intervalCount"?: number,
 }
 
 export const GetObjectApi: IGetObjectApi = async (id) => {
@@ -77,6 +79,8 @@ export const GetObjectApi: IGetObjectApi = async (id) => {
 
 		measurementUnit: objectData.measurementUnit,
 		graphUpdateFrequency: objectData.graphUpdateFrequency,
+		channelCount: objectData.channelCount ?? 1,
+		intervalCount: objectData.intervalCount ?? 40,
 	}
 
 	return {status: res.status, message: res.message, object: object}
@@ -95,6 +99,8 @@ export async function UpdateObjectApi(object: IObject) {
 			ratio: object.ratio,
 			measurementUnit: object.measurementUnit,
 			graphUpdateFrequency: object.graphUpdateFrequency,
+			channelCount: object.channelCount,
+			intervalCount: object.intervalCount,
 		}
 	);
 	return {status: res.status, message: res.message}

@@ -68,6 +68,16 @@ export function DeviceParameters({object, setObject}: {
 				label={IObjectKeyToRussianLabel.graphUpdateFrequency}
 				value={object.graphUpdateFrequency.toString()}
 				setNewValueCallback={v => updateParameters("graphUpdateFrequency", parseInt(v))}/>
+
+			<Typography size={"h3"} style={HeaderStyle}>Аппаратные параметры</Typography>
+			<DataRowEdit
+				label={IObjectKeyToRussianLabel.channelCount}
+				value={object.channelCount.toString()}
+				setNewValueCallback={v => updateParameters("channelCount", parseInt(v))}/>
+			<DataRowEdit
+				label={IObjectKeyToRussianLabel.intervalCount}
+				value={object.intervalCount.toString()}
+				setNewValueCallback={v => updateParameters("intervalCount", parseInt(v))}/>
 		</div>
 	)
 }
