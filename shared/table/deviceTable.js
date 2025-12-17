@@ -12,7 +12,7 @@ import {
   OpenInNew as OpenInNewIcon,
   UnfoldMore as UnfoldMoreIcon
 } from '@mui/icons-material';
-import TableActions from './TableActions';
+import TableActions from './tableActions';
 import CustomPagination from './CustomPagination';
 
 const allRows = [
