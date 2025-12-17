@@ -1,13 +1,48 @@
 import React, { useState, useEffect } from 'react';
 import { createTheme, ThemeProvider } from '@mui/material/styles';
-import {Table,TableBody,TableCell,TableContainer,TableHead,TableRow,Paper,Box,Typography,Checkbox,TextField,IconButton,
-  Link,Button,Select,MenuItem,FormControl,Radio,RadioGroup,FormControlLabel,InputLabel,OutlinedInput,ListItemText,Accordion,AccordionSummary,AccordionDetails,
+import {
+  Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper, Box, Typography, Checkbox, TextField, IconButton,
+  Link, Button, Select, MenuItem, FormControl, Radio, RadioGroup, FormControlLabel, InputLabel, OutlinedInput, ListItemText, Accordion, AccordionSummary, AccordionDetails,
+  SelectChangeEvent, RadioGroupProps, TextFieldProps,
 } from '@mui/material';
-import {ArrowDropDown as ArrowDropDownIcon,UnfoldMore as UnfoldMoreIcon,ArrowBackIosNew as ArrowBackIosNewIcon,ArrowForwardIos as ArrowForwardIosIcon,OpenInNew as OpenInNewIcon,
-  MoreHoriz as MoreHorizIcon,GetApp as GetAppIcon,FileUpload as FileUploadIcon,FilterList as FilterListIcon,RouterOutlined as RouterOutlinedIcon,ExpandMore as ExpandMoreIcon,
+import {
+  ArrowDropDown as ArrowDropDownIcon, UnfoldMore as UnfoldMoreIcon, ArrowBackIosNew as ArrowBackIosNewIcon, ArrowForwardIos as ArrowForwardIosIcon, OpenInNew as OpenInNewIcon,
+  MoreHoriz as MoreHorizIcon, GetApp as GetAppIcon, FileUpload as FileUploadIcon, FilterList as FilterListIcon, RouterOutlined as RouterOutlinedIcon, ExpandMore as ExpandMoreIcon,
 } from '@mui/icons-material';
 
-const allRows = [
+// --- ИНТЕРФЕЙСЫ И ТИПЫ ДАННЫХ ---
+
+interface Parameter {
+  name: string;
+  int: number;
+  amp: number;
+  state: number;
+}
+
+interface RowData {
+  id: number;
+  registrator: string;
+  link: string;
+  parameters: Parameter[];
+}
+
+type SortKey = 'registrator' | 'parameterName' | 'parameterAmp' | null;
+type SortDirection = 'asc' | 'desc';
+
+interface SortConfig {
+  key: SortKey;
+  direction: SortDirection;
+}
+
+interface SearchQueries {
+  registrator: string;
+  parameterNameOrInt: string;
+  valueAmpOrState: string;
+}
+
+// --- ДАННЫЕ ---
+
+const allRows: RowData[] = [
   {
     id: 1,
     registrator: 'Reg1',
@@ -30,7 +65,7 @@ const allRows = [
     ]
   },
 ];
-const allParameters = [
+const allParameters: string[] = [
   'signalRms',
   'peakValue',
   'frequency',
@@ -38,13 +73,12 @@ const allParameters = [
   'averagePower',
   'secondAvgPower'
 ];
-const allValue = [
+const allValue: string[] = [
   'Напряжение(В)',
   'Сила тока(А)',
   'Мощность(Вт)',
   'Виброускорение(м/с2)'
 ];
-
 
 const theme = createTheme({
   typography: {
@@ -52,11 +86,18 @@ const theme = createTheme({
   },
 });
 
+// --- КОМПОНЕНТЫ ---
 
-export const ParametersSelect = ({ parameters, label, initialValue = [] }) => {
-  const [selectedParameters, setSelectedParameters] = useState(initialValue);
+interface ParametersSelectProps {
+  parameters: string[];
+  label: string;
+  initialValue?: string[];
+}
 
-  const handleChange = (event) => {
+export const ParametersSelect: React.FC<ParametersSelectProps> = ({ parameters, label, initialValue = [] }) => {
+  const [selectedParameters, setSelectedParameters] = useState<string[]>(initialValue);
+
+  const handleChange = (event: SelectChangeEvent<string[]>) => {
     const {
       target: { value },
     } = event;
@@ -67,10 +108,9 @@ export const ParametersSelect = ({ parameters, label, initialValue = [] }) => {
 
   return (
     <Box>
-
       <FormControl sx={{ m: 1, ml: 0, width: 250 }} size="small">
         <InputLabel id="parameters-checkbox-label">{label}</InputLabel>
-        <Select
+        <Select<string[]>
           labelId="parameters-checkbox-label"
           multiple
           value={selectedParameters}
@@ -78,7 +118,6 @@ export const ParametersSelect = ({ parameters, label, initialValue = [] }) => {
           input={<OutlinedInput label={label} />}
           renderValue={(selected) => selected.join(', ')}
         >
-
           {parameters.map((param) => (
             <MenuItem key={param} value={param}>
               <Checkbox checked={selectedParameters.indexOf(param) > -1} />
@@ -91,11 +130,13 @@ export const ParametersSelect = ({ parameters, label, initialValue = [] }) => {
   );
 };
 
-export const DisplayOptions = () => {
-  const [displayMode, setDisplayMode] = React.useState('value');
+type DisplayMode = 'value' | 'chart';
 
-  const handleChange = (event) => {
-    setDisplayMode(event.target.value);
+export const DisplayOptions: React.FC = () => {
+  const [displayMode, setDisplayMode] = React.useState<DisplayMode>('value');
+
+  const handleChange: RadioGroupProps['onChange'] = (event) => {
+    setDisplayMode(event.target.value as DisplayMode);
   };
 
   return (
@@ -104,7 +145,7 @@ export const DisplayOptions = () => {
         Отображать:
       </Typography>
       <RadioGroup
-        column
+        row
         aria-labelledby="display-mode-radio-buttons-group-label"
         name="row-radio-buttons-group"
         value={displayMode}
@@ -141,9 +182,11 @@ export const DisplayOptions = () => {
   );
 };
 
+interface AmpProgressBarProps {
+  amp: number;
+}
 
-
-const AmpProgressBar = ({ amp }) => {
+const AmpProgressBar: React.FC<AmpProgressBarProps> = ({ amp }) => {
   const maxAmpValue = 5;
   const progressPercentage = (amp / maxAmpValue) * 100;
 
@@ -193,11 +236,18 @@ const AmpProgressBar = ({ amp }) => {
   );
 };
 
+interface TableHeaderCellWithSearchProps {
+  label: string;
+  onSearch: (searchTerm: string) => void;
+  onSort: () => void;
+  sortDirection: SortDirection;
+  sortActive: boolean;
+}
 
-// Компонент заголовка с поиском и сортировкой
-const TableHeaderCellWithSearch = ({ label, onSearch, onSort, sortDirection, sortActive }) => {
-  const [searchTerm, setSearchTerm] = useState('');
-  const handleSearchChange = (event) => {
+const TableHeaderCellWithSearch: React.FC<TableHeaderCellWithSearchProps> = ({ label, onSearch, onSort, sortDirection, sortActive }) => {
+  const [searchTerm, setSearchTerm] = useState<string>('');
+
+  const handleSearchChange: TextFieldProps['onChange'] = (event) => {
     const value = event.target.value;
     setSearchTerm(value);
     onSearch(value);
@@ -235,19 +285,26 @@ const TableHeaderCellWithSearch = ({ label, onSearch, onSort, sortDirection, sor
   );
 };
 
-// Компонент селекта действий
-const TableActions = ({ selectedRows, onAction }) => {
-  const [action, setAction] = useState('');
-  const handleActionChange = (event) => {
+interface TableActionsProps {
+  selectedRows: number[];
+  onAction: (action: string, selectedRows: number[]) => void;
+}
+
+const TableActions: React.FC<TableActionsProps> = ({ selectedRows, onAction }) => {
+  const [action, setAction] = useState<string>('');
+  
+  const handleActionChange = (event: SelectChangeEvent<string>) => {
     const selectedAction = event.target.value;
     setAction(selectedAction);
-    onAction(selectedAction, selectedRows);
-    setAction('');
+    if (selectedAction) {
+      onAction(selectedAction, selectedRows);
+      setAction('');
+    }
   };
 
   return (
     <FormControl size="small" sx={{ minWidth: 120 }}>
-      <Select
+      <Select<string>
         value={action}
         onChange={handleActionChange}
         displayEmpty
@@ -261,22 +318,29 @@ const TableActions = ({ selectedRows, onAction }) => {
   );
 };
 
+interface CustomPaginationProps {
+  count: number;
+  page: number;
+  onPageChange: (event: unknown, newPage: number) => void;
+  rowsPerPage: number;
+  onRowsPerPageChange: (event: SelectChangeEvent<number>) => void;
+}
 
-const CustomPagination = ({ count, page, onPageChange, rowsPerPage, onRowsPerPageChange }) => {
-  const [inputPage, setInputPage] = useState(page + 1);
+const CustomPagination: React.FC<CustomPaginationProps> = ({ count, page, onPageChange, rowsPerPage, onRowsPerPageChange }) => {
   const totalPages = Math.ceil(count / rowsPerPage);
+  const [inputPage, setInputPage] = useState<string | number>(page + 1);
 
   useEffect(() => {
     setInputPage(page + 1);
   }, [page]);
 
-  const handleInputChange = (event) => {
+  const handleInputChange: TextFieldProps['onChange'] = (event) => {
     const value = event.target.value;
     setInputPage(value);
   };
 
   const handleInputBlur = () => {
-    let newPage = parseInt(inputPage, 10);
+    let newPage = parseInt(inputPage as string, 10);
     if (isNaN(newPage) || newPage < 1) {
       newPage = 1;
     } else if (newPage > totalPages) {
@@ -333,7 +397,7 @@ const CustomPagination = ({ count, page, onPageChange, rowsPerPage, onRowsPerPag
           Строк на странице
         </Typography>
         <FormControl variant="outlined" size="small">
-          <Select
+          <Select<number>
             value={rowsPerPage}
             onChange={onRowsPerPageChange}
             sx={{ fontSize: '0.875rem' }}
@@ -350,35 +414,38 @@ const CustomPagination = ({ count, page, onPageChange, rowsPerPage, onRowsPerPag
 
 
 export default function NewTable() {
-  const [selectedRows, setSelectedRows] = useState([]);
-  const [filteredRows, setFilteredRows] = useState(allRows);
-  const [page, setPage] = useState(0);
-  const [rowsPerPage, setRowsPerPage] = useState(5);
-  const [expandedRows, setExpandedRows] = useState({});
+  const [selectedRows, setSelectedRows] = useState<number[]>([]);
+  const [filteredRows, setFilteredRows] = useState<RowData[]>(allRows);
+  const [page, setPage] = useState<number>(0);
+  const [rowsPerPage, setRowsPerPage] = useState<number>(5);
+  const [expandedRows, setExpandedRows] = useState<{ [key: number]: boolean }>({});
 
-  const [sortedParameters, setSortedParameters] = useState({});
+  const [sortedParameters, setSortedParameters] = useState<{ [key: number]: Parameter[] }>({});
 
-  const [searchQueries, setSearchQueries] = useState({
+  const [searchQueries, setSearchQueries] = useState<SearchQueries>({
     registrator: '',
     parameterNameOrInt: '',
     valueAmpOrState: ''
   });
 
-  const [sortConfig, setSortConfig] = useState({
+  const [sortConfig, setSortConfig] = useState<SortConfig>({
     key: null,
     direction: 'asc',
   });
 
-  const handleChangePage = (event, newPage) => {
+  const [displayMode, setDisplayMode] = useState<'table' | 'simplified'>('table');
+
+  const handleChangePage = (event: unknown, newPage: number) => {
     setPage(newPage);
   };
-  const handleChangeRowsPerPage = (event) => {
-    setRowsPerPage(parseInt(event.target.value, 10));
+  
+  const handleChangeRowsPerPage = (event: SelectChangeEvent<number>) => {
+    setRowsPerPage(parseInt(String(event.target.value), 10));
     setPage(0);
   };
 
 
-  const handleSelectAllClick = (event) => {
+  const handleSelectAllClick = (event: React.ChangeEvent<HTMLInputElement>) => {
     if (event.target.checked) {
       const newSelecteds = filteredRows.map((n) => n.id);
       setSelectedRows(newSelecteds);
@@ -387,9 +454,9 @@ export default function NewTable() {
     setSelectedRows([]);
   };
 
-  const handleRowClick = (event, id) => {
+  const handleRowClick = ( id: number) => {
     const selectedIndex = selectedRows.indexOf(id);
-    let newSelected = [];
+    let newSelected: number[] = [];
     if (selectedIndex === -1) {
       newSelected = newSelected.concat(selectedRows, id);
     } else if (selectedIndex === 0) {
@@ -404,16 +471,17 @@ export default function NewTable() {
     }
     setSelectedRows(newSelected);
   };
-  const isItemSelected = (id) => selectedRows.indexOf(id) !== -1;
+  const isItemSelected = (id: number): boolean => selectedRows.indexOf(id) !== -1;
 
-  const handleSearchChange = (field) => (searchTerm) => {
+  const handleSearchChange = (field: keyof SearchQueries) => (searchTerm: string) => {
     setSearchQueries(prevQueries => ({
       ...prevQueries,
       [field]: searchTerm
     }));
   };
-  const handleSort = (key) => {
-    let direction = 'asc';
+  
+  const handleSort = (key: SortKey) => {
+    let direction: SortDirection = 'asc';
     if (sortConfig.key === key && sortConfig.direction === 'asc') {
       direction = 'desc';
     }
@@ -426,15 +494,12 @@ export default function NewTable() {
     setSelectedRows([]);
   };
 
-  //функция для переключения состояния разворачивания
-  const toggleExpand = (id) => {
+  const toggleExpand = (id: number) => {
     setExpandedRows(prev => ({
       ...prev,
       [id]: !prev[id]
     }));
   };
-
-  const [displayMode, setDisplayMode] = useState('table'); // 'table' или 'simplified'
 
   const handleToggleDisplayMode = () => {
     setDisplayMode(prevMode => (prevMode === 'table' ? 'simplified' : 'table'));
@@ -443,7 +508,7 @@ export default function NewTable() {
 
   useEffect(() => {
     setPage(0);
-    let tempRows = [...allRows];
+    let tempRows: RowData[] = [...allRows];
 
     // Логика фильтрации
     tempRows = tempRows.filter(row => {
@@ -465,7 +530,7 @@ export default function NewTable() {
     });
 
 
-    const newSortedParameters = {};
+    const newSortedParameters: { [key: number]: Parameter[] } = {};
     tempRows.forEach(row => {
       let sortedParams = [...row.parameters];
       if (sortConfig.key === 'parameterName') {
@@ -506,7 +571,7 @@ export default function NewTable() {
   return (
     <ThemeProvider theme={theme}>
       <Typography variant="body2" sx={{ mb: 2, display: 'flex', gap: 2, alignItems: 'center', fontWeight: 'bold', fontSize: 20, color: '#000000', mr: 1 }}>
-        Список фильтров <FilterListIcon></FilterListIcon>
+        Список фильтров <FilterListIcon />
       </Typography>
       <Box
         sx={{
@@ -518,7 +583,7 @@ export default function NewTable() {
           mb: 2,
           borderBottom: '1px solid #EDEDED',
           borderLeft: '1px solid #EDEDED',
-          justifyContent: 'flex-start'
+          
         }}
       >
         <Box><DisplayOptions /></Box>
@@ -557,7 +622,7 @@ export default function NewTable() {
 
       {displayMode === 'table' ? (
         // ТАБЛИЧНОЕ ОТОБРАЖЕНИЕ
-        <TableContainer component={Paper} sx={{ fontFamily: "'Open Sans', sans-serif", boxShadow: 'none', border: 'none' }}>
+        <TableContainer component={Paper} sx={{ fontFamily: "'Open Sans', sans-serif", boxShadow: 'none',overflowX:'visible', border: 'none' }}>
           <Table stickyHeader aria-label="analyze table">
             <TableHead>
               <TableRow>
@@ -595,7 +660,7 @@ export default function NewTable() {
               {filteredRows
                 .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
                 .map((row) => {
-                  const currentParameters = sortedParameters[row.id] || row.parameters;
+                  const currentParameters: Parameter[] = sortedParameters[row.id] || row.parameters;
                   const isRowSelected = isItemSelected(row.id);
                   const isExpanded = expandedRows[row.id];
                   const parametersToShow = isExpanded || currentParameters.length <= 3 ? currentParameters : currentParameters.slice(0, 3);
@@ -605,7 +670,7 @@ export default function NewTable() {
                       <TableCell padding="checkbox">
                         <Checkbox
                           checked={isRowSelected}
-                          onChange={(event) => handleRowClick(event, row.id)}
+                          onChange={(event) => handleRowClick( row.id)} // event теперь имеет правильный тип
                         />
                       </TableCell>
                       <TableCell component="th" scope="row">
@@ -631,7 +696,7 @@ export default function NewTable() {
                       </TableCell>
                       <TableCell sx={{ pr: 0 }}>
                         {parametersToShow.map((param, index) => (
-                          <Box key={index} sx={{ pb: 1, mb: 2, borderBottom: '1px solid #C9CFDA', height: 53 }}>
+                          <Box key={index} sx={{ pb: 1, mb: 2, borderBottom: '1px solid #C9CFDA',width:240, height: 53 }}>
                             <Typography variant="body1">
                               {param.name}
                             </Typography>
@@ -652,7 +717,7 @@ export default function NewTable() {
                       <TableCell sx={{ pl: 0 }}>
                         {parametersToShow.map((param, index) => (
                           <Box key={index} sx={{ gap: 5, display: 'flex', justifyContent: 'space-between', alignItems: 'center', pb: 1, mb: 2, borderBottom: '1px solid #C9CFDA', height: 53 }}>
-                            <Box sx={{ width: 50 }}>
+                            <Box sx={{ width: 70 }}>
                               <Typography variant="body2" >
                                 {param.amp} A
                               </Typography>
@@ -683,22 +748,20 @@ export default function NewTable() {
 
       ) : (
         // УПРОЩЕННОЕ ОТОБРАЖЕНИЕ
-        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2, p: 2, justifyContent: 'flex-stars' }}>
+        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2, p: 2, justifyContent: 'flex-start' }}>
           {filteredRows.map((row) => (
             <Paper key={row.id} sx={{ p: 2, flex: '1 1 300px', maxWidth: 400 }}>
-
-
-
               <Box sx={{ display: 'flex', alignItems: 'center', mb: 1, pb: 1 }}>
                 <IconButton size="small" sx={{ ml: 'auto' }}>
                   <MoreHorizIcon fontSize="small" sx={{ color: 'text.secondary' }} />
                 </IconButton>
               </Box>
               <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', }}>
-                <RouterOutlinedIcon sx={{ fontSize: '10rem' }}></RouterOutlinedIcon>
-                <Box sx={{ mb: 2 }}> <Typography variant="h6" sx={{ fontWeight: 'bold' }}>
-                  {row.registrator}
-                </Typography>
+                <RouterOutlinedIcon sx={{ fontSize: '10rem' }} />
+                <Box sx={{ mb: 2 }}>
+                  <Typography variant="h6" sx={{ fontWeight: 'bold' }}>
+                    {row.registrator}
+                  </Typography>
                   <Typography variant="body2" color="text.secondary">
                     ID:
                     <Link href="#" underline="hover" sx={{ ml: 0.5 }}>
